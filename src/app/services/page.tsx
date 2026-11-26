@@ -459,8 +459,13 @@ export default function ServicesPage() {
                     <div className="text-center max-w-3xl mx-auto">
                         <motion.h2 initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="heading-lg mb-6">Ready to Transform <span className="text-gradient-neon">Your Business</span>?</motion.h2>
                         <motion.p initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.1 }} className="text-white/60 text-lg mb-8">Let&apos;s discuss how I can help, and what it would cost.</motion.p>
-                        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.2 }}>
+                        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.2 }} className="flex flex-wrap justify-center gap-4">
                             <Link href="/contact" className="btn-primary group">Get in Touch<ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" /></Link>
+                            {/* The pillar page. Linked from here because someone reading the
+                                price ladder and not seeing themselves in it is exactly who
+                                that page is written for — the owner who wants AI doing a job
+                                rather than a named engagement. */}
+                            <Link href="/ai-for-small-business" className="btn-secondary group">AI for small business<ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" /></Link>
                         </motion.div>
                     </div>
                 </div>

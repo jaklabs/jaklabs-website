@@ -43,6 +43,14 @@ frontend:
         # built HTML, so it could run preBuild -- it sits with the others so there is
         # one place to look for "what gates a publish".
         - npm run check:pricing
+        # The city pages, checked on the path that actually publishes. Amplify
+        # builds main independently of GitHub Actions, so a red CI has never
+        # blocked a deploy here -- which is how /payments once went live with no
+        # social card while the check that would have caught it was failing in
+        # another system. A doorway-page demotion is slower and quieter than a
+        # missing card, so it needs the gate more, not less.
+        - node scripts/check-cities.mjs --self-test
+        - npm run check:cities
         # ⚠️ check:mobile is deliberately NOT here. It drives a headless browser
         # against a RUNNING server on :3999, so in a build phase with nothing
         # listening it fails every time — and a guard that always fails is worse

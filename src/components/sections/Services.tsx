@@ -172,13 +172,38 @@ export function Services() {
                     transition={{ duration: 0.6, delay: 0.8 }}
                     className="text-center mt-16"
                 >
-                    <Link
-                        href="/services"
-                        className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-white/10 text-white/80 hover:text-white hover:border-neon-purple/50 hover:bg-neon-purple/5 transition-all group"
-                    >
-                        View All Services
-                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                    </Link>
+                    {/* ⚠️ TWO LINKS, NOT A NEW SECTION, AND SIZED TO FIT ONE LINE.
+                        The homepage lost WhyChooseUs in October specifically to
+                        cut mobile height — it was 1.5 phone screens — so a whole
+                        band advertising /ai-for-small-business would undo a
+                        decision JD made on purpose.
+
+                        ⚠️ THE SMALLER PADDING AND `All Services` RATHER THAN
+                        `View All Services` ARE LOAD-BEARING, NOT TIDYING. Two
+                        full-size buttons WRAP at 393px, and the wrap cost 66px
+                        — measured, against the 84px of headroom the page had
+                        under check:mobile's 7,200px budget. That would have left
+                        18px, so the next person to edit any copy on this page
+                        would fail the build and have no reason to suspect this
+                        link. Narrower gap and padding below `sm:` keeps them on
+                        one line; re-run `npm run check:mobile` if you change
+                        either label. */}
+                    <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4">
+                        <Link
+                            href="/services"
+                            className="inline-flex items-center gap-1.5 px-4 sm:px-6 py-3 rounded-lg border border-white/10 text-sm sm:text-base text-white/80 hover:text-white hover:border-neon-purple/50 hover:bg-neon-purple/5 transition-all group"
+                        >
+                            All Services
+                            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                        </Link>
+                        <Link
+                            href="/ai-for-small-business"
+                            className="inline-flex items-center gap-1.5 px-4 sm:px-6 py-3 rounded-lg border border-neon-purple/30 text-sm sm:text-base text-white/80 hover:text-white hover:border-neon-purple/60 hover:bg-neon-purple/5 transition-all group"
+                        >
+                            AI for small business
+                            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                        </Link>
+                    </div>
                 </motion.div>
             </div>
         </section>

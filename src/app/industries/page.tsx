@@ -164,6 +164,22 @@ export default function IndustriesPage() {
                 See pricing
               </Link>
             </div>
+            {/* The other axis. This page sorts by what a business DOES; the
+                AI pages sort by where it is and what it wants built. A visitor
+                who did not find themselves in a vertical above is better served
+                by the city page for their town than by a category that nearly
+                fits. */}
+            <p className="text-sm text-white/40 mt-8">
+              Looking for AI specifically, rather than a category?{' '}
+              <Link
+                href="/ai-for-small-business"
+                className="text-neon-purple hover:text-neon-pink"
+              >
+                AI for small business
+              </Link>{' '}
+              covers what I actually build, and there is a page for each Michigan city I
+              work in.
+            </p>
           </div>
         </div>
       </section>

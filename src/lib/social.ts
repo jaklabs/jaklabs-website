@@ -157,6 +157,38 @@ const CARDS = {
     '/images/og-ind-technology-and-ai-products.png',
     'technology & AI — AI reliability audits and embedded engineering for software teams',
   ],
+  // The AI-for-small-business pillar and its five Michigan city pages.
+  //
+  // ⚠️ SIX DISTINCT CARDS, NOT ONE SHARED ONE, AND check-og.mjs ENFORCES IT.
+  // A shared card is a build failure on this site — 15 marketing pages once used
+  // the same image, so posting /quarry and posting /telehealth put the identical
+  // picture in the feed. City pages are the most tempting place to reuse one and
+  // the worst: the whole proposition is that Detroit and Grand Rapids are
+  // different pages, and a feed showing one image for both says they are not.
+  'ai-for-small-business': [
+    '/images/og-ai-for-small-business.png',
+    'not another workshop — AI that actually runs part of your business. A build, not a seat.',
+  ],
+  'city-lansing': [
+    '/images/og-city-lansing.png',
+    'AI help in Lansing — I live here, and my own service business runs on what I build.',
+  ],
+  'city-detroit': [
+    '/images/og-city-detroit.png',
+    'AI help in Detroit — The car companies have it. The shops supplying them do not.',
+  ],
+  'city-grand-rapids': [
+    '/images/og-city-grand-rapids.png',
+    'AI help in Grand Rapids — Wholesale orders arriving three different ways, turned into one list.',
+  ],
+  'city-ann-arbor': [
+    '/images/og-city-ann-arbor.png',
+    'AI help in Ann Arbor — Four subscriptions, nothing joined up. The fix is wiring, not another tool.',
+  ],
+  'city-kalamazoo': [
+    '/images/og-city-kalamazoo.png',
+    'AI help in Kalamazoo — The paperwork that proves the work, filed without anyone retyping it.',
+  ],
 } as const
 
 export type CardName = keyof typeof CARDS
@@ -176,6 +208,28 @@ export function industryCard(slug: string): CardName {
     throw new Error(
       `No social card for industry "${slug}". Add 'ind-${slug}' to CARDS in ` +
       `marketing/scripts/make-page-cards.py, regenerate, and copy the PNG into public/images.`,
+    )
+  }
+  return key as CardName
+}
+
+
+/**
+ * The card for one city page under /ai-for-small-business.
+ *
+ * ⚠️ THROWS rather than falling back, exactly like `industryCard` above and for
+ * the same reason: generateMetadata runs during the prerender, so a city added
+ * to ai-smb-cities.ts without a card fails the BUILD with the fix in the
+ * message. A fallback would ship Detroit's page wearing Lansing's card, and
+ * nothing would say so — which is the failure this whole file exists to prevent.
+ */
+export function cityCard(slug: string): CardName {
+  const key = `city-${slug}`
+  if (!(key in CARDS)) {
+    throw new Error(
+      `No social card for city "${slug}". Add 'city-${slug}' to CARDS in ` +
+      `marketing/scripts/make-page-cards.py, regenerate, copy the PNG into ` +
+      `public/images, and add it to CARDS here.`,
     )
   }
   return key as CardName

@@ -46,6 +46,17 @@ const nextConfig = {
       // /services now describes it, and two pages competing for the same words
       // beat each other rather than the competition.
       { source: '/app-development', destination: '/services', permanent: true },
+      // The AI-for-small-business pillar lives at the top level, alongside
+      // /industries, rather than under /services — it has five city pages
+      // beneath it and a child route wants its parent in the path, so that a
+      // breadcrumb, a crawler and a human reading the URL all agree about what
+      // is under what.
+      //
+      // This redirect exists because /services/ai-for-small-business is the
+      // obvious guess and was the URL in the brief, so it is the one that will
+      // get typed into a post or an email. A link JD pastes somewhere has to
+      // land, and finding out it 404s after it is published is too late.
+      { source: '/services/ai-for-small-business', destination: '/ai-for-small-business', permanent: true },
     ]
   },
 };

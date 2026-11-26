@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { getBlogPosts } from '@/lib/blog-data'
 import { industrySlugs } from '@/lib/industries'
+import { citySlugs } from '@/lib/ai-smb-cities'
 
 /**
  * The sitemap, with blog posts in it.
@@ -70,6 +71,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // second active sales motion, and because it publishes its rates: the
     // search this page answers is someone looking up what a payment costs.
     { url: `${BASE}/payments`, changeFrequency: 'monthly', priority: 0.85 },
+    // The AI-for-small-business pillar. Ranked with the active sales motions
+    // rather than the product pages: it is the page the city pages all point
+    // back to, so a crawler that reaches it early finds five more by following
+    // links rather than by waiting for the sitemap to be re-read.
+    { url: `${BASE}/ai-for-small-business`, changeFrequency: 'monthly', priority: 0.9 },
   ] as const).map((p) => ({ ...p, lastModified: new Date() }))
 
   // A blog API outage must not produce a sitemap missing every post — better to
@@ -83,6 +89,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // added to the site and left out of the sitemap.
     ...industrySlugs().map((slug) => ({
       url: `${BASE}/industries/${slug}`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    })),
+    // Generated from the city list, for the same reason the industries are:
+    // a city added to the data and left out of the sitemap is a page nobody
+    // asked for and nobody finds. These are the pages whose whole job is being
+    // found for a local search, so being missing here costs more than elsewhere.
+    ...citySlugs().map((slug) => ({
+      url: `${BASE}/ai-for-small-business/${slug}`,
       lastModified: new Date(),
       changeFrequency: 'monthly' as const,
       priority: 0.8,

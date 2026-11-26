@@ -176,3 +176,121 @@ The admin is live in the CRM. **The website does not yet read from it** — the
 blog index still renders a hardcoded array from January, and the article page
 renders Lorem ipsum rather than post content. Connecting it is the next build,
 and until it is done, publishing changes nothing a visitor can see.
+
+---
+
+# AI for small business — the pillar and the city pages
+
+Added 26 November 2026. This section is about `/ai-for-small-business` and the
+five Michigan city pages under it, which are a different play from the blog
+above: the blog earns a visitor who has a problem, these earn a visitor who has
+already decided AI might be the answer and is looking for someone local.
+
+## Why now
+
+On 23 November 2026 OpenAI launched **OpenWorks**, which pays local partners to
+give independent small businesses free in-person AI help plus a monthly
+workshop, and hands each business a few months of ChatGPT Business. Anthropic
+runs a parallel programme that trains volunteer trainers rather than paying
+them. Between them, two of the largest companies in the world are now spending
+money to convince Main Street that AI is worth having.
+
+**That is demand generation somebody else is paying for.** They sell seats; the
+thing after the workshop — AI actually built into the business, running when the
+owner is not watching — is what JAK Labs sells, and Haslett Handyman is the
+proof already owned.
+
+OpenWorks launched in 20 US cities. **None is in Michigan.** The nearest are
+South Bend, Cleveland and Chicago, all out of state.
+
+Full sourcing: `~/vault/Research/Research Desk/2026-11-26 - OpenAI OpenWorks vs
+Anthropic's small business programs.md`.
+
+> ⚠️ The widely-quoted "about four in five US businesses don't use AI" figure is
+> **deliberately not used anywhere**. The Research Desk could not confirm the
+> Census attribution and listed it under Unknowns. It is the most quotable line
+> available and it is the one that would be quoted back, so it stays out until
+> somebody can source it.
+
+## The pages
+
+| URL | Primary target | Secondary |
+|---|---|---|
+| `/ai-for-small-business` | ai for small business | ai consultant for small business · ai setup for small business · done with you ai |
+| `/ai-for-small-business/lansing` | ai consultant for small business lansing | ai help for my business lansing mi · ai for contractors lansing |
+| `/ai-for-small-business/detroit` | ai consultant for small business detroit | ai for machine shops detroit · ai help for my restaurant detroit |
+| `/ai-for-small-business/grand-rapids` | ai consultant for small business grand rapids | ai for small manufacturers grand rapids · ai for breweries michigan |
+| `/ai-for-small-business/ann-arbor` | ai consultant for small business ann arbor | connect ai tools ann arbor · ai automation for professional services |
+| `/ai-for-small-business/kalamazoo` | ai consultant for small business kalamazoo | ai for small manufacturers kalamazoo · automate compliance paperwork michigan |
+
+The canonical list lives in `KEYWORDS` in `src/lib/ai-smb.ts`, next to the words
+that have to earn them. It is a record of intent, not an instruction to stuff —
+every phrase is there because the copy is genuinely about that thing, which is
+the only version of this that works.
+
+## The doorway-page problem, and what was done about it
+
+Google's search-spam policy names near-identical location pages as **doorway
+pages** and demotes them. The mechanism is not a punishment somebody applies by
+hand: a page whose only difference from its neighbour is the city name carries
+no information, and the ranking reflects that honestly.
+
+So the **layout** is templated and the **words** are not. Each city carries its
+own business mix, one worked example that could only be written about that city,
+an honest delivery promise with the actual drive time, where the nearest free AI
+programme is *from there*, and three questions in that city's terms.
+
+**That intention is enforced rather than stated.** `scripts/check-cities.mjs`
+reads the prerendered HTML and measures, per page, the share of its text that
+appears on no other city page. Measured 69.1–70.9% when written; the build fails
+below 55%. It is wired into CI *and* into `amplify.yml`, because Amplify builds
+`main` independently of GitHub Actions and a red CI has never blocked a deploy
+here.
+
+## Why only five cities
+
+The brief asked for the 20 OpenWorks cities as well, served remotely. They are
+not built, for two reasons that are both blockers rather than preferences:
+
+1. **JD has not said he will take remote clients.** Every city page promises I
+   turn up in person. A page promising that in Fargo is false.
+2. **There is no honest local paragraph available** for a city nobody here knows.
+   Twenty invented local paragraphs is precisely the doorway farm the section
+   above forbids.
+
+The list is kept as `REMOTE_CANDIDATES` in `src/lib/ai-smb-cities.ts` so it stays
+a decision rather than something that got lost. If JD says yes, each city still
+needs real local content before it gets a page — and the ones that cannot get it
+do not get one.
+
+## Attribution
+
+There is **no analytics on this site at all** — no GA4, no tag manager, nothing
+— and adding one is JD's call, not something to slip into a page build. What
+already works end to end is the campaign field: `?c=AI_DETROIT` is captured on
+arrival, carried in sessionStorage for the visit, posted with the contact form,
+and written onto the CRM lead, where `howIKnowThem` reads "campaign AI_DETROIT".
+
+So *"which city page produced this enquiry"* is answerable today, in the system
+JD actually reads, with no new third party and no change to a live Lambda.
+
+> ⚠️ A separate `source` field was the obvious design and would have been
+> **discarded in silence**: the contact Lambda destructures exactly
+> `{name, email, phone, subject, message, campaign}` and is hand-deployed
+> outside the CDK app. Every page would have claimed to track city attribution
+> while nothing recorded it — a guard whose failure looks exactly like its
+> success.
+
+## Rules this content is written under
+
+- **Every figure comes from `jaklabs-crm/web/public/facts.json`**, and
+  `PROOF` in `src/lib/ai-smb.ts` names the fact id beside each one.
+- **Never imply an affiliation.** OpenWorks and ChatGPT Business are named,
+  with no logo, and *"JAK Labs is independent and not affiliated with OpenAI or
+  Anthropic"* is rendered on the page rather than left to inference. There is an
+  FAQ entry answering it outright, because that is the misreading that costs
+  most.
+- **Third-party facts carry an as-of date.** What somebody else's programme
+  offers is true on a date and not after it.
+- **No fake local presence.** No address, no local phone number, and
+  `LocalBusiness` structured data on Lansing only, which is where JD actually is.

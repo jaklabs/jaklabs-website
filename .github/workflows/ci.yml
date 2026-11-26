@@ -68,6 +68,17 @@ jobs:
       - name: JSON-LD survives the script tag
         run: node scripts/check-jsonld.mjs
 
+      # The five city pages must not be doorway pages. After the build, and for
+      # the same reason as the two checks above: the doorway problem is a
+      # property of the rendered PAGE, which is data plus template, and the most
+      # likely way it regresses is a paragraph hard-coded into the component
+      # where a source check would never see it. --self-test first, because a
+      # check never observed failing is a rumour.
+      - name: City pages are not doorway pages
+        run: |
+          node scripts/check-cities.mjs --self-test
+          node scripts/check-cities.mjs
+
       - name: Test if tests exist
         run: npm test --if-present
 
