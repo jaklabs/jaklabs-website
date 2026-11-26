@@ -65,7 +65,7 @@ const artifacts = [
         icon: ShieldCheck,
         title: 'A public endpoint that fetches arbitrary URLs',
         summary:
-            'The free website audit on this site runs headless Chromium in Lambda against any address a stranger types in. That is an SSRF liability unless the boundary is real: link-local metadata, private ranges, credentials in the URL and non-HTTP schemes are all refused. 14 attack vectors, tested against the deployed endpoint.',
+            'The free website audit on this site runs headless Chromium in Lambda against any address a stranger types in. That is an SSRF liability unless the boundary is real: link-local metadata, private ranges, credentials in the URL and non-HTTP schemes are all refused. 36 tests cover that boundary, run against the deployed endpoint rather than a local mock.',
         note: 'Security judgement on an unauthenticated endpoint.',
         href: '/website-audit',
         linkLabel: 'Try the audit',

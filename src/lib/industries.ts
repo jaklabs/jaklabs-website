@@ -403,7 +403,7 @@ export const INDUSTRIES: Industry[] = [
     ],
     proof:
       'A public multi-tenant platform reference with the isolation tests that enforce it, and a '
-      + 'public unauthenticated endpoint with 14 SSRF vectors blocked and tested.',
+      + 'public unauthenticated endpoint with 36 tests covering its SSRF boundary.',
     offer: 'audit',
     tier: 2,
     faq: [

@@ -157,7 +157,7 @@ export default function ContactPage() {
                   transition={{ duration: 0.6 }}
                   className="text-sm tracking-[0.3em] text-neon-purple font-medium mb-6"
               >
-                CONTACT US
+                CONTACT
               </motion.p>
               <motion.h1
                   initial={{ opacity: 0, y: 30 }}
@@ -176,7 +176,7 @@ export default function ContactPage() {
                   transition={{ duration: 0.6, delay: 0.2 }}
                   className="text-lg text-white/60 max-w-2xl mx-auto"
               >
-                Ready to transform your business? We&apos;re here to help you achieve your goals.
+                Tell me what is getting in the way and I&apos;ll tell you what I would do about it.
               </motion.p>
             </div>
           </div>
@@ -288,15 +288,15 @@ export default function ContactPage() {
                 </h2>
 
                 <p className="text-white/50 text-lg leading-relaxed mb-8">
-                  Tell me what is slow, manual or falling through the cracks. strategy, or custom application,
-                  we&apos;re here to bring your and what it would cost.
+                  Tell me what is slow, manual or falling through the cracks. I&apos;ll tell you
+                  whether I can fix it, how I&apos;d build it, and what it would cost.
                 </p>
 
                 {/* Feature points */}
                 <div className="space-y-4">
                   {[
                     'Free 30-minute Operations Audit, no pitch',
-                    'A straight answer, including &quot;you don&apos;t need this&quot;',
+                    'A straight answer, including “you don’t need this”',
                     'One senior engineer — the person you talk to builds it',
                   ].map((point, index) => (
                       <motion.div
@@ -339,7 +339,7 @@ export default function ContactPage() {
                         </motion.div>
                         <h3 className="text-2xl font-bold text-white mb-2">Message Sent!</h3>
                         <p className="text-white/60">
-                          Thank you for reaching out. We&apos;ll get back to you within 24 hours.
+                          Thank you for reaching out. I&apos;ll get back to you within 24 hours.
                         </p>
                       </motion.div>
                   ) : (
@@ -441,7 +441,7 @@ export default function ContactPage() {
                                       ? 'border-neon-blue shadow-[0_0_20px_rgba(0,136,255,0.3)]'
                                       : 'border-white/10 hover:border-white/20'
                               }`}
-                              placeholder="How can we help?"
+                              placeholder="What do you need built?"
                           />
                         </div>
 
