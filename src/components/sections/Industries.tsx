@@ -74,7 +74,7 @@ const INDUSTRIES = [
 
 export function Industries() {
     return (
-        <section className="relative overflow-hidden border-t border-white/[0.06] bg-[#07070b] py-12 md:py-28">
+        <section className="relative overflow-hidden border-t border-white/[0.06] bg-[#07070b] py-10 md:py-28">
             <div className="container-custom">
                 <div className="max-w-2xl">
                     <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">
@@ -92,7 +92,7 @@ export function Industries() {
                 {/* ---- The argument: three problems, numbered ---- */}
                 <ol className="mt-9 grid gap-px md:mt-12 overflow-hidden rounded-xl bg-white/[0.07] sm:grid-cols-3">
                     {PROBLEMS.map((p) => (
-                        <li key={p.n} className="bg-[#0a0a10] p-4 sm:p-6">
+                        <li key={p.n} className="bg-[#0a0a10] p-3.5 sm:p-6">
                             <span className="font-mono text-[11px] tracking-[0.12em] text-primary/70">
                                 {p.n}
                             </span>
@@ -115,7 +115,7 @@ export function Industries() {
                                 <span className="block text-sm font-semibold leading-tight text-white/90">
                                     {i.name}
                                 </span>
-                                <span className="mt-0.5 block text-xs leading-tight text-white/35">
+                                <span className="mt-0.5 hidden text-xs leading-tight text-white/35 sm:block">
                                     {i.detail}
                                 </span>
                             </li>

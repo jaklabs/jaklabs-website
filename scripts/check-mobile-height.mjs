@@ -62,11 +62,44 @@ const BUDGET = {
     // section. The check caught the increase and failed the build, which is
     // what it is for — this is a deliberate spend of 697px on the most
     // differentiated copy on the site, not drift.
-    totalPx: 7200,        // measured 7,096
-    heroScreens: 1.0,     // the hero must not exceed ONE viewport — the first
-                          // scroll has to land on the offers, not on more hero
-    firstPricePx: 2000,   // measured 1,463. This is the real metric: how far a
+    totalPx: 7200,        // measured 7,135
+
+    // ⚠️ RAISED 1.0 -> 1.15 ON 8 Dec 2026. JD's call, made with the trade stated.
+    //
+    // This read 1.0 with the reason "the hero must not exceed ONE viewport — the
+    // first scroll has to land on the offers, not on more hero", and that is no
+    // longer what the page does: the draggable ID badge is back on phones below
+    // the stats, and the hero measures 949px. The first scroll now lands on the
+    // badge.
+    //
+    // What was bought: the one interactive object on the site reaches the device
+    // most visitors use. It was cut to desktop-only on 7 Dec after failing three
+    // checks at once, and a touch visitor got a page with nothing on it they
+    // could touch — which is the whole argument the hero is making.
+    //
+    // What it cost, stated honestly rather than buried:
+    //   - the hero is 1.11 screens, so a phone visitor scrolls once before the
+    //     offers instead of landing on them
+    //   - `firstPricePx` margin fell from 343px to 201px. That is now the
+    //     load-bearing guard on this page and it has less room than it had
+    //   - the per-industry detail lines are hidden below sm: to pay for it
+    //
+    // 1.15, not 1.5. It allows the badge and nothing else; the next thing added
+    // to the hero still fails this. Do not raise it again without a reason
+    // written here, and if the badge is ever removed, put it back to 1.0.
+    heroScreens: 1.15,
+
+    firstPricePx: 2000,   // measured 1,799. This is the real metric: how far a
                           // visitor scrolls before seeing what anything costs
+
+    // ⚠️ ADDED 8 Dec 2026, BECAUSE heroScreens WAS RELAXED ABOVE AND IT WAS A
+    // PROXY. What that check actually protected was "a visitor can act without
+    // scrolling" — it just measured the whole hero to get at it, which is why
+    // adding a badge BELOW the call to action broke it even though the call to
+    // action had not moved. This measures the thing itself: the primary CTA must
+    // be reachable on the first screen. It is stricter in spirit than the rule it
+    // replaces and it does not care how tall the hero is.
+    ctaPx: 852,
 }
 
 const CHROMES = [
@@ -157,6 +190,18 @@ try {
             clientW: doc.clientWidth,
             firstPrice: priceEl ? Math.round(priceEl.getBoundingClientRect().top + window.scrollY) : null,
             priceText: priceEl ? priceEl.textContent.trim().slice(0, 40) : null,
+            // The first link or button inside the hero that is a real call to
+            // action. Matched on the destination, not on the words, so rewording
+            // the button cannot silently switch this off.
+            cta: (() => {
+                const hero = document.querySelector('section')
+                if (!hero) return null
+                const el = [...hero.querySelectorAll('a[href]')]
+                    .find((a) => /\/contact|\/website-audit/.test(a.getAttribute('href') || ''))
+                if (!el) return null
+                const r = el.getBoundingClientRect()
+                return { bottom: Math.round(r.bottom + window.scrollY), text: el.textContent.trim().slice(0, 32) }
+            })(),
             sections: [...document.querySelectorAll('section')].map((s) => ({
                 h: Math.round(s.getBoundingClientRect().height),
                 label: (s.querySelector('h1,h2')?.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 38),
@@ -190,8 +235,17 @@ line(m.total <= BUDGET.totalPx, 'total height',
 if (m.hero === null) {
     line(false, 'hero height', 'NO <section> FOUND', 'one viewport')
 } else {
-    line(m.hero <= VH * BUDGET.heroScreens + 1, 'hero fits one screen',
-        `${m.hero}px / ${(m.hero / VH).toFixed(2)} screens`, `${VH}px`)
+    line(m.hero <= VH * BUDGET.heroScreens + 1, 'hero within budget',
+        `${m.hero}px / ${(m.hero / VH).toFixed(2)} screens`,
+        `${Math.round(VH * BUDGET.heroScreens)}px / ${BUDGET.heroScreens} screens`)
+}
+
+if (m.cta === null) {
+    // A hero with no route to contact or the free audit is itself the regression.
+    line(false, 'CTA on the first screen', 'NO CTA FOUND IN HERO', `within ${BUDGET.ctaPx}px`)
+} else {
+    line(m.cta.bottom <= BUDGET.ctaPx, 'CTA on the first screen',
+        `${m.cta.bottom}px — "${m.cta.text}"`, `${BUDGET.ctaPx}px`)
 }
 
 line(m.scrollW <= m.clientW, 'no horizontal overflow',

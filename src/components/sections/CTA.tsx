@@ -47,7 +47,7 @@ import { EMAIL, MAILTO } from '@/lib/business'
  */
 export function CTA() {
     return (
-        <section className="relative overflow-hidden border-t border-white/[0.06] bg-[#07070b] py-12 md:py-28">
+        <section className="relative overflow-hidden border-t border-white/[0.06] bg-[#07070b] py-10 md:py-28">
             <div
                 aria-hidden="true"
                 className="pointer-events-none absolute left-1/2 top-[-30%] h-[56rem] w-[56rem] -translate-x-1/2 rounded-full opacity-60"

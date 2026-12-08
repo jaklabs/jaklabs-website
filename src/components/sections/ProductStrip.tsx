@@ -76,7 +76,7 @@ const products = [
 
 export function ProductStrip() {
     return (
-        <section className="border-t border-white/[0.06] bg-[#07070b] py-12 md:py-20">
+        <section className="border-t border-white/[0.06] bg-[#07070b] py-10 md:py-20">
             <div className="container-custom">
                 <h2 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/35">
                     Also from JAK Labs

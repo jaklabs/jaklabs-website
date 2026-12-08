@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { useCallback, useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 /**
  * The hero's one piece of furniture: an ID badge on a lanyard that you can
@@ -54,11 +54,21 @@ export function Lanyard({ className = '' }: { className?: string }) {
     const grabDx = useRef(0)
     const grabDy = useRef(0)
     const reduced = useRef(false)
+    /** The strap is drawn in SVG user units, so it does not inherit the badge's
+     *  responsive width — it gets measured once from the wrapper instead. */
+    const [strapW, setStrapW] = useState(17)
 
     /** Build the chain hanging from the anchor, with a small lean so it has somewhere to settle from. */
     const build = useCallback((w: number, h: number) => {
         const anchorX = w * 0.5
-        const ropeLen = Math.max(120, h * 0.46)
+        // ⚠️ THE ROPE IS A FRACTION OF THE WRAPPER, SO IT DOES NOT SURVIVE A SIZE
+        // CHANGE BY ITSELF. At 0.46 on the 268px phone wrapper the rope came out
+        // at 123px and the badge — about 190px tall — hung 45px past the bottom,
+        // straight over the "Drag the badge" hint, which is the one line telling
+        // a touch visitor the thing is interactive at all. The badge must END
+        // inside the wrapper, so the phone ratio is set from the badge height
+        // rather than copied from the desktop one.
+        const ropeLen = w < 420 ? Math.max(56, h * 0.24) : Math.max(120, h * 0.46)
         seg.current = ropeLen / (SEGMENTS - 1)
         const lean = reduced.current ? 0 : 14
         pts.current = Array.from({ length: SEGMENTS }, (_, i) => {
@@ -157,6 +167,7 @@ export function Lanyard({ className = '' }: { className?: string }) {
 
         const size = () => {
             const r = wrap.getBoundingClientRect()
+            setStrapW(r.width < 420 ? 11 : 17)
             build(r.width, r.height)
             paint()
             wake()
@@ -222,7 +233,7 @@ export function Lanyard({ className = '' }: { className?: string }) {
     return (
         <div
             ref={wrapRef}
-            className={`relative h-[clamp(380px,46vw,560px)] w-full select-none ${className}`}
+            className={`relative h-[248px] w-full select-none md:h-[clamp(380px,46vw,560px)] ${className}`}
             style={{ perspective: '1200px' }}
         >
             <svg className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
@@ -234,7 +245,7 @@ export function Lanyard({ className = '' }: { className?: string }) {
                     </linearGradient>
                 </defs>
                 {/* The strap: one thick stroke, with the webbing printed along it. */}
-                <path ref={pathRef} fill="none" stroke="url(#strapFill)" strokeWidth="17" strokeLinecap="round" />
+                <path ref={pathRef} fill="none" stroke="url(#strapFill)" strokeWidth={strapW} strokeLinecap="round" />
                 <path id="strapCentre" ref={textGuideRef} fill="none" stroke="none" />
                 <text
                     className="fill-white/45"
@@ -254,24 +265,24 @@ export function Lanyard({ className = '' }: { className?: string }) {
                 onPointerCancel={onUp}
                 role="img"
                 aria-label="JAK Labs identification badge: JD Kemp, Engineer, Lansing, Michigan"
-                className="absolute left-0 top-0 w-[clamp(132px,16.5vw,178px)] cursor-grab active:cursor-grabbing"
+                className="absolute left-0 top-0 w-[108px] cursor-grab active:cursor-grabbing md:w-[clamp(132px,16.5vw,178px)]"
                 style={{ touchAction: 'none', transformStyle: 'preserve-3d', willChange: 'transform' }}
             >
                 {/* Clip hardware — the badge hangs from this, not from the card edge. */}
-                <div className="mx-auto h-3 w-9 rounded-sm bg-gradient-to-b from-zinc-400 to-zinc-600 shadow-md" />
-                <div className="mx-auto -mt-px h-2.5 w-4 rounded-b-sm bg-zinc-500/80" />
+                <div className="mx-auto h-2.5 w-7 rounded-sm bg-gradient-to-b from-zinc-400 to-zinc-600 shadow-md md:h-3 md:w-9" />
+                <div className="mx-auto -mt-px h-2 w-3.5 rounded-b-sm bg-zinc-500/80 md:h-2.5 md:w-4" />
 
                 <div className="relative mt-[-2px] overflow-hidden rounded-xl border border-white/15 bg-[#0d0b14] shadow-[0_24px_60px_-12px_rgba(0,0,0,0.85)]">
                     {/* Slot punch */}
-                    <div className="mx-auto mt-2.5 h-1.5 w-10 rounded-full bg-white/15" />
+                    <div className="mx-auto mt-2 h-1 w-8 rounded-full bg-white/15 md:mt-2.5 md:h-1.5 md:w-10" />
 
-                    <div className="px-3 pb-3 pt-2.5">
-                        <div className="mb-2 flex items-center justify-between">
+                    <div className="px-2.5 pb-2.5 pt-2 md:px-3 md:pb-3 md:pt-2.5">
+                        <div className="mb-1.5 flex items-center justify-between md:mb-2">
                             <span className="text-[8px] font-bold uppercase tracking-[0.2em] text-primary">JAK Labs</span>
                             <span className="text-[8px] font-medium uppercase tracking-[0.14em] text-white/35">MI</span>
                         </div>
 
-                        <div className="relative aspect-[4/5] overflow-hidden rounded-md">
+                        <div className="relative aspect-square overflow-hidden rounded-md md:aspect-[4/5]">
                             <Image
                                 src="/images/badge-jd.jpg"
                                 alt=""
@@ -284,11 +295,11 @@ export function Lanyard({ className = '' }: { className?: string }) {
                         </div>
 
                         <div className="mt-2.5">
-                            <div className="text-[13px] font-bold leading-tight tracking-tight text-white">JD Kemp</div>
-                            <div className="mt-0.5 text-[8.5px] font-semibold uppercase tracking-[0.18em] text-primary">Engineer</div>
+                            <div className="text-[11px] font-bold leading-tight tracking-tight text-white md:text-[13px]">JD Kemp</div>
+                            <div className="mt-0.5 text-[7px] font-semibold uppercase tracking-[0.18em] text-primary md:text-[8.5px]">Engineer</div>
                         </div>
 
-                        <div className="mt-2 flex items-end justify-between border-t border-white/10 pt-2">
+                        <div className="mt-2 hidden items-end justify-between border-t border-white/10 pt-2 md:flex">
                             <span className="text-[7.5px] uppercase tracking-[0.14em] text-white/40">Lansing, MI</span>
                             <span className="text-[7.5px] font-mono text-white/30">001</span>
                         </div>

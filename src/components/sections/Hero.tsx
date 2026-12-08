@@ -59,10 +59,10 @@ export function Hero() {
             />
 
             <div className="container-custom relative z-10">
-                <div className="grid items-center gap-8 pb-12 pt-20 md:grid-cols-[1.05fr_0.95fr] md:gap-6 md:pb-24 md:pt-36">
+                <div className="grid items-center gap-4 pb-8 pt-12 md:grid-cols-[1.05fr_0.95fr] md:gap-6 md:pb-24 md:pt-36">
                     {/* ---- The argument ---- */}
                     <div className="max-w-2xl">
-                        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5">
+                        <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 md:mb-6">
                             <span className="h-1.5 w-1.5 rounded-full bg-primary" />
                             <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-white/55">
                                 Lansing, Michigan
@@ -74,13 +74,13 @@ export function Hero() {
                             <span className="text-primary">without its owner</span>
                         </h1>
 
-                        <p className="mt-6 max-w-lg text-base leading-relaxed text-white/55 sm:text-lg">
+                        <p className="mt-5 max-w-lg text-base leading-relaxed text-white/55 sm:text-lg md:mt-6">
                             Scheduling, quoting, invoicing and follow-up — the work that currently lives in a
                             group chat and your head. I&apos;m JD Kemp, one senior engineer, and I built this
                             for my own business first.
                         </p>
 
-                        <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+                        <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center md:mt-9">
                             <Link
                                 href="/contact"
                                 className="group inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-primary-light"
@@ -97,16 +97,16 @@ export function Hero() {
                         </div>
 
                         {/* The registered facts, stated rather than advertised. */}
-                        <dl className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-white/[0.08] pt-6">
+                        <dl className="mt-8 grid grid-cols-3 gap-x-3 border-t border-white/[0.08] pt-5 md:mt-12 md:flex md:flex-wrap md:items-center md:gap-x-8 md:gap-y-4 md:pt-6">
                             {[
                                 { v: '456', l: 'Michigan sites audited' },
                                 { v: '1', l: 'Engineer on your project' },
                                 { v: BUILD_RANGE_SHORT, l: 'Typical build' },
                             ].map((s) => (
-                                <div key={s.l} className="flex items-baseline gap-2">
+                                <div key={s.l} className="md:flex md:items-baseline md:gap-2">
                                     <dt className="sr-only">{s.l}</dt>
-                                    <dd className="text-base font-semibold text-white">{s.v}</dd>
-                                    <span aria-hidden="true" className="text-sm text-white/40">
+                                    <dd className="text-sm font-semibold text-white md:text-base">{s.v}</dd>
+                                    <span aria-hidden="true" className="mt-0.5 block text-[11px] leading-tight text-white/40 md:mt-0 md:inline md:text-sm">
                                         {s.l}
                                     </span>
                                 </div>
@@ -115,17 +115,23 @@ export function Hero() {
                     </div>
 
                     {/* ---- The one object on the page you can touch ----
-                        ⚠️ DESKTOP ONLY, AND THAT IS A MEASUREMENT, NOT A PREFERENCE.
-                        `npm run check:mobile` budgets the hero at ONE 393x852 screen.
-                        The copy alone is ~830px there; the lanyard added ~430px more,
-                        failing at 1287px and pushing the first price on the page from
-                        ~1760px down to 2162px against a 2000px budget. Three checks
-                        went red at once. A touch visitor loses the badge and keeps a
-                        hero that fits their screen — the right trade, but a real loss.
-                        If it ever comes back to mobile it needs a smaller badge AND a
-                        shorter rope AND a re-run of check:mobile, not just deleting
-                        `hidden`. */}
-                    <div className="relative hidden md:block">
+                        ⚠️ IT IS ON PHONES AGAIN AS OF 8 Dec 2026, AND THAT COST SOMETHING
+                        SPECIFIC. It was desktop-only from 7 Dec because it failed three
+                        mobile checks at once: the hero hit 1287px against an 852px budget
+                        and it pushed the first price on the page from ~1760px to 2162px
+                        against a 2000px limit.
+
+                        JD's call, 8 Dec: bring it back and pay for it. What that bought
+                        and what it cost is recorded in scripts/check-mobile-height.mjs
+                        next to the raised budget — read that before trimming anything
+                        here, because the margin on `firstPricePx` is now thin and it is
+                        the metric that actually matters.
+
+                        The phone version is NOT the desktop one scaled down: a shorter
+                        rope, a 108px badge, a square photo instead of 4:5, and the
+                        Lansing/001 footer hidden — see Lanyard.tsx. A badge that is all
+                        chrome and no face is not worth the pixels. */}
+                    <div className="relative">
                         <Lanyard />
                         <p className="mt-1 text-center text-[11px] uppercase tracking-[0.18em] text-white/25">
                             Drag the badge
