@@ -131,9 +131,21 @@ export function Hero() {
                         rope, a 108px badge, a square photo instead of 4:5, and the
                         Lansing/001 footer hidden — see Lanyard.tsx. A badge that is all
                         chrome and no face is not worth the pixels. */}
-                    <div className="relative">
+                    {/* ⚠️ THE HINT SITS ABOVE THE BADGE ON PHONES, AND THAT IS A FIX, NOT a
+                        preference. Below it, the resting badge cleared the text by 5px —
+                        so every swing after a drag dropped a corner over the one line
+                        telling a touch visitor the badge is interactive. Caught on the
+                        live site, not locally, because at rest it passed and it is only
+                        the swing that collides.
+
+                        Moving it rather than adding margin costs no height, and the hero
+                        has 31px of room against a budget that was just raised on purpose.
+                        A badge hangs DOWN from its anchor, so it can never reach a line
+                        placed above the anchor — the collision is gone by construction
+                        rather than by 12px of padding somebody will later reclaim. */}
+                    <div className="relative flex flex-col-reverse md:flex-col">
                         <Lanyard />
-                        <p className="mt-1 text-center text-[11px] uppercase tracking-[0.18em] text-white/25">
+                        <p className="mb-2 text-center text-[11px] uppercase tracking-[0.18em] text-white/25 md:mb-0 md:mt-1">
                             Drag the badge
                         </p>
                     </div>
