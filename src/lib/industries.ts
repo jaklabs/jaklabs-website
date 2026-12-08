@@ -65,11 +65,13 @@ export const INDUSTRIES: Industry[] = [
     headline: 'Software for home service and trade businesses',
     includes:
       'Plumbing, electrical, HVAC, roofing, landscaping, cleaning, remodeling, pest control, '
-      + 'restoration and the trades around them.',
+      + 'restoration and the trades around them — and especially the companies that invoice '
+      + 'several of those in the same month.',
     pain:
-      'Quotes live in the owner’s head, jobs live in a group chat, and invoices go out when '
-      + 'somebody remembers. Nothing is broken exactly — it just all depends on one person being '
-      + 'available.',
+      'The software you pay for describes one of the four things you actually invoice, and '
+      + 'everything else lives in a spreadsheet beside it. Or there is no system at all: quotes '
+      + 'live in the owner’s head, jobs live in a group chat, and invoices go out when somebody '
+      + 'remembers. Either way it depends on one person being available.',
     builds: [
       {
         title: 'Work comes in without you',
@@ -78,10 +80,12 @@ export const INDUSTRIES: Industry[] = [
           + 'already attached. Nothing sits in an inbox waiting for someone to notice it.',
       },
       {
-        title: 'Scheduling and crews in one place',
+        title: 'The work your software has no name for',
         detail:
-          'Who is doing what, where, today. Work orders the crew can actually use on a phone in '
-          + 'a driveway, not a desktop system nobody opens.',
+          'A property manager’s work-order email read and turned into a scheduled job. A mow or '
+          + 'maintenance season billed as a weekly ledger rather than a hundred one-off jobs. A '
+          + 'quote routed to a second owner for approval. A crew work list with every price '
+          + 'stripped out. This is the half that is not on anybody’s price list.',
       },
       {
         title: 'Invoicing and getting paid',
@@ -98,16 +102,19 @@ export const INDUSTRIES: Industry[] = [
     faq: [
       {
         q: 'Do I need to replace the software I already use?',
-        a: 'Usually not. Most trade businesses have one tool that works — often the accounting '
-          + 'or the invoicing — and three that do not. I build around what works and replace what '
-          + 'does not, because a migration you did not need is the fastest way to lose a month.',
+        a: 'Usually not, and that is the point. Most trade businesses have one tool that works — '
+          + 'often the accounting or the invoicing — and three that do not. Keep what works and I '
+          + 'build the half it has no name for: the work orders arriving by email, the recurring '
+          + 'billing, the approvals, the crew lists. A migration you did not need is the fastest '
+          + 'way to lose a month, and you have already paid for the part that works.',
       },
       {
         q: 'How is this different from ServiceTitan or Jobber?',
-        a: 'Those are good products that you bend your business around, priced per user per '
-          + 'month forever. I build the system around how you already work, you own it, and there '
-          + 'is no seat count. If an off-the-shelf tool genuinely fits you better, I will tell you '
-          + 'that instead of selling you a build.',
+        a: 'Those are good products, and they are built one trade at a time — a product page and '
+          + 'a rate card per trade. If you invoice one trade, one of them probably fits you '
+          + 'better than anything I would build, and I will say so. If you invoice four, the '
+          + 'product describes about a quarter of your business and the rest is in a spreadsheet '
+          + 'next to it. That gap is what I build.',
       },
       {
         q: 'What does it cost?',
