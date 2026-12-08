@@ -249,7 +249,7 @@ export default function EngineeringPage() {
       {/* Artifacts */}
       <section className="relative section-padding">
         <div className="fx-lamp fx-lamp-l top-1/4" aria-hidden="true"
-             style={{ background: 'radial-gradient(circle, rgba(191,90,242,0.13), transparent 62%)' }} />
+             style={{ background: 'radial-gradient(circle, rgba(124,58,237,0.13), transparent 62%)' }} />
         <div className="container-custom max-w-4xl">
           <div className="mb-16 fx-reveal">
             <p className="subheading mb-4 text-center">Read the code</p>

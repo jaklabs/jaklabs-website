@@ -530,8 +530,8 @@
   transition: opacity 700ms ease;
   background: radial-gradient(
     38rem 38rem at var(--fx-x, 50%) var(--fx-y, 40%),
-    rgba(168, 85, 247, 0.13),
-    rgba(191, 90, 242, 0.05) 42%,
+    rgba(124, 58, 237, 0.14),
+    rgba(124, 58, 237, 0.05) 42%,
     transparent 68%
   );
 }

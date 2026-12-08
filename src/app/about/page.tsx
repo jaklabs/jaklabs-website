@@ -1,36 +1,79 @@
-'use client'
-
-import { useRef } from 'react'
-import { motion, useInView, useScroll, useTransform } from 'framer-motion'
-import { Target, Lightbulb, Users, Award, ArrowRight, Github, ShieldCheck, Database, Workflow } from 'lucide-react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { Card } from '@/components/ui'
+import { ArrowRight, Github } from 'lucide-react'
+
+/**
+ * ⚠️ WHAT WAS REMOVED HERE, AND THE ONE THING THAT WAS NOT (8 Dec 2026).
+ *
+ * ⚠️⚠️ THE TWO PHOTOGRAPHS OF JD STAY, AND THIS NOTE EXISTS BECAUSE I ALMOST
+ * DELETED THEM. `about-hero.jpg` and `founder-standing.jpg` look like stock
+ * photography at a glance and are not — they are JD, from the same shoot the
+ * homepage lanyard badge is cropped out of (same shirt, same trail, same
+ * person). On a one-person agency's About page a real photograph of the one
+ * person is the most valuable asset on the page. Do not swap them for
+ * something that "looks more professional".
+ *
+ * `working-laptop.jpg` WAS generic stock — anonymous hands on a keyboard
+ * beside a coffee cup, alt text "Working at JAKLabs" — and is gone. The test
+ * is not "is it a photo", it is "is it this business". One photograph of the
+ * actual person beats three of nobody.
+ *
+ * Also removed:
+ *   - A full-width scroll-linked marquee reading "Achieve Business Growth",
+ *     two lines sliding in opposite directions off scroll position. Same
+ *     pattern cut from the homepage and /services; a reader called it "a page
+ *     scroll of doom".
+ *   - A logo plate that scaled 0.5 -> 1 and faded in on scroll, inside an
+ *     80px violet glow. The wordmark is in the navbar on every page.
+ *   - Decorative `glowColor` shadows on the value and artifact cards. These
+ *     were the LAST place the deleted neon palette survived, written as raw
+ *     rgba(255,45,146) / rgba(0,255,255) / rgba(0,136,255) — invisible to a
+ *     token sweep, which is why a sweep is not a proof.
+ *   - Stock icons on the four values: Target, Lightbulb, Users, Award. Chosen
+ *     by vibe; numbers say the same thing and cannot contradict the text.
+ *   - 39 framer-motion references. This is a server component again.
+ *
+ * ⚠️ THE COPY AND EVERY FIGURE ARE UNCHANGED. `values`, `milestones`,
+ * `artifacts`, the four engineering figures and all the prose came across
+ * verbatim. The comment on `milestones` records that an earlier version of
+ * this page claimed a 100th project, a team of specialists, an enterprise
+ * partnership and clients worldwide — none of which had happened. On a page
+ * whose only job is to make a stranger trust you, that is the most expensive
+ * possible thing to be caught in. Nothing goes in here that is not checkable.
+ *
+ * ⚠️ The telehealth platform is BUILT AND OWNED with NO LIVE CLIENT and is
+ * described that way on purpose. Never word it as a client engagement.
+ */
+
+/* ⚠️ NO `metadata` EXPORT HERE ON PURPOSE. It lives in about/layout.tsx, which
+   also carries the canonical URL and the OpenGraph/Twitter tags via social().
+   A page-level export WINS over the layout's, so adding a plain title+description
+   here would silently drop the canonical and every OG tag — the page would still
+   build, still render, and just stop sharing properly. */
+
+const FIGURES = [
+    { figure: '$216K', label: 'invoiced through software I wrote and operate' },
+    { figure: '3,235', label: 'transactions categorised without anyone touching them' },
+    { figure: '~140 hrs', label: 'of admin taken out of my own week' },
+    { figure: '1', label: 'engineer — start to production, including the infrastructure' },
+]
 
 const values = [
     {
-        icon: Target,
         title: 'Results First',
         description: 'If it does not save you time or make you money, I will say so rather than build it.',
-        glowColor: 'shadow-[0_0_30px_rgba(168,85,247,0.3),0_0_60px_rgba(168,85,247,0.1)]',
     },
     {
-        icon: Lightbulb,
         title: 'Plain answers',
         description: 'Published pricing, honest scope, and "you do not need this" when that is the answer.',
-        glowColor: 'shadow-[0_0_30px_rgba(255,45,146,0.3),0_0_60px_rgba(255,45,146,0.1)]',
     },
     {
-        icon: Users,
         title: 'One person',
         description: 'The person you talk to is the person building it. Nothing gets handed to a junior.',
-        glowColor: 'shadow-[0_0_30px_rgba(0,255,255,0.3),0_0_60px_rgba(0,255,255,0.1)]',
     },
     {
-        icon: Award,
         title: 'Built it myself first',
         description: 'My own service business runs on software I wrote. I would not sell you something I would not run.',
-        glowColor: 'shadow-[0_0_30px_rgba(0,136,255,0.3),0_0_60px_rgba(0,136,255,0.1)]',
     },
 ]
 
@@ -52,174 +95,99 @@ const milestones = [
 // described that way here deliberately and must never be worded otherwise.
 const artifacts = [
     {
-        icon: Database,
         title: 'Multi-tenant clinical platform',
         summary:
             'Many separately branded clinics on one system, patient data isolated by PostgreSQL row-level security rather than by application code, and a swappable clinical-network adapter. 95 TypeScript source files, 29 test files, 36 migrations, four subdomains from one deployment.',
         note: 'Designed and built solo. I own it; it has no live client.',
         href: 'https://github.com/jaklabs/telehealth-platform-reference',
         linkLabel: 'Architecture reference',
-        glowColor: 'shadow-[0_0_30px_rgba(168,85,247,0.25)]',
     },
     {
-        icon: ShieldCheck,
         title: 'A public endpoint that fetches arbitrary URLs',
         summary:
             'The free website audit on this site runs headless Chromium in Lambda against any address a stranger types in. That is an SSRF liability unless the boundary is real: link-local metadata, private ranges, credentials in the URL and non-HTTP schemes are all refused. 36 tests cover that boundary, run against the deployed endpoint rather than a local mock.',
         note: 'Security judgement on an unauthenticated endpoint.',
         href: '/website-audit',
         linkLabel: 'Try the audit',
-        glowColor: 'shadow-[0_0_30px_rgba(0,255,255,0.25)]',
     },
     {
-        icon: Workflow,
         title: 'An end-to-end prospecting pipeline',
         summary:
             'Places API to enrichment to headless audit to scoring to CRM, with idempotent writes, a do-not-contact gate and the compliance rules encoded in the scorer rather than left to whoever runs it. It is how I find my own clients, which is the point — I build tools for myself first.',
         note: 'Ranking runs in code. No model call, so the result is reproducible.',
         href: 'https://github.com/jaklabs/web-browse',
         linkLabel: 'One piece of it, public',
-        glowColor: 'shadow-[0_0_30px_rgba(255,45,146,0.25)]',
     },
 ]
 
 export default function AboutPage() {
-    const heroRef = useRef(null)
-    const scrollTextRef = useRef(null)
-    const founderRef = useRef(null)
-    const missionRef = useRef(null)
-    const logoRef = useRef(null)
-    const valuesRef = useRef(null)
-    const storyRef = useRef(null)
-    const engineeringRef = useRef(null)
-
-    const heroInView = useInView(heroRef, { once: true })
-    const founderInView = useInView(founderRef, { once: true, margin: '-100px' })
-    const missionInView = useInView(missionRef, { once: true, margin: '-100px' })
-    // logoRef is used for scroll animations via useScroll below
-    const valuesInView = useInView(valuesRef, { once: true, margin: '-100px' })
-    const storyInView = useInView(storyRef, { once: true, margin: '-100px' })
-    const engineeringInView = useInView(engineeringRef, { once: true, margin: '-100px' })
-
-    // Scrolling text animation
-    const { scrollYProgress: textScrollProgress } = useScroll({
-        target: scrollTextRef,
-        offset: ['start end', 'end start'],
-    })
-    const achieveX = useTransform(textScrollProgress, [0, 1], [300, -300])
-    const growthX = useTransform(textScrollProgress, [0, 1], [-300, 300])
-
-    // Logo reveal scroll animation
-    const { scrollYProgress } = useScroll({
-        target: logoRef,
-        offset: ['start end', 'center center'],
-    })
-    const logoScale = useTransform(scrollYProgress, [0, 1], [0.5, 1])
-    const logoOpacity = useTransform(scrollYProgress, [0, 0.5], [0, 1])
-
     return (
         <>
-            {/* Hero Section */}
-            <section ref={heroRef} className="relative pt-32 pb-32 overflow-hidden">
-                <div className="absolute inset-0 z-0">
-                    <Image
-                        src="/images/about-hero.jpg"
-                        alt="JAKLabs Office"
-                        fill
-                        className="object-cover"
-                        priority
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/70 to-background" />
-                </div>
-
-                <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl animate-pulse " />
-                <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-primary/20 rounded-full blur-3xl animate-pulse delay-1000 " />
-
+            {/* ---- Hero. Copy left, the real photograph right — the same asymmetry as
+                   the homepage. It was a full-bleed background at opacity-40 first, and
+                   that was wrong for the reason the photo is here at all: JD sat behind
+                   the headline, dimmed to texture. If the argument is "this is a real
+                   person you will actually talk to", the person has to be legible. ---- */}
+            <section className="relative overflow-hidden bg-[#07070b]">
+                <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -left-[12%] -top-[28%] h-[60rem] w-[60rem] rounded-full opacity-[0.5]"
+                    style={{
+                        background:
+                            'radial-gradient(closest-side, rgba(124,58,237,0.26), rgba(124,58,237,0.08) 55%, transparent 78%)',
+                    }}
+                />
                 <div className="container-custom relative z-10">
-                    <div className="max-w-4xl mx-auto text-center">
-                        <motion.p
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={heroInView ? { opacity: 1, y: 0 } : {}}
-                            transition={{ duration: 0.6 }}
-                            className="subheading mb-4"
-                        >
-                            About JD Kemp
-                        </motion.p>
-                        <motion.h1
-                            initial={{ opacity: 0, y: 30 }}
-                            animate={heroInView ? { opacity: 1, y: 0 } : {}}
-                            transition={{ duration: 0.6, delay: 0.1 }}
-                            className="heading-xl mb-6"
-                        >
-                            I Build the Systems a Business{' '}
-                            <span className="text-gradient-neon">Actually Runs On</span>
-                        </motion.h1>
-                        <motion.p
-                            initial={{ opacity: 0, y: 30 }}
-                            animate={heroInView ? { opacity: 1, y: 0 } : {}}
-                            transition={{ duration: 0.6, delay: 0.2 }}
-                            className="text-xl text-white/70"
-                        >
-                            One engineer. I write production software for local service businesses,
-                            and I embed with companies that need someone who can learn a customer&apos;s
-                            world fast and ship into it.
-                        </motion.p>
+                    <div className="grid items-center gap-10 pb-14 pt-20 md:grid-cols-[1.05fr_0.95fr] md:gap-12 md:pb-24 md:pt-32">
+                        <div className="max-w-xl">
+                            <span className="eyebrow">About</span>
+                            <h1 className="mt-4 font-heading text-[2.6rem] font-bold leading-[1.04] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
+                                I build the systems a business{' '}
+                                <span className="text-primary">actually runs on</span>
+                            </h1>
+                            <p className="mt-6 text-base leading-relaxed text-white/60 sm:text-lg">
+                                One engineer. I write production software for local service businesses,
+                                and I embed with companies that need someone who can learn a
+                                customer&apos;s world fast and ship into it.
+                            </p>
+                        </div>
+
+                        <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-white/[0.08] md:aspect-[5/4]">
+                            <Image
+                                src="/images/about-hero.jpg"
+                                alt="JD Kemp"
+                                fill
+                                priority
+                                sizes="(max-width: 768px) 100vw, 45vw"
+                                className="object-cover object-[38%_32%]"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-tr from-[#07070b]/55 via-transparent to-transparent" />
+                        </div>
                     </div>
                 </div>
             </section>
 
-            {/* Scrolling Text Section */}
-            <section ref={scrollTextRef} className="py-24 md:py-32 overflow-hidden bg-secondary/30">
-                <div className="space-y-4 md:space-y-6">
-                    <motion.div style={{ x: achieveX }} className="whitespace-nowrap will-change-transform">
-                        <h2 className="text-6xl md:text-8xl lg:text-9xl font-bold text-white/90 tracking-tight">
-                            Achieve Business
-                        </h2>
-                    </motion.div>
-                    <motion.div style={{ x: growthX }} className="whitespace-nowrap will-change-transform">
-                        <h2 className="text-6xl md:text-8xl lg:text-9xl font-bold tracking-tight">
-                            <span className="text-gradient-neon">✦ Growth</span>
-                        </h2>
-                    </motion.div>
-                </div>
-            </section>
-
-            {/* Founder Section */}
-            <section ref={founderRef} className="section-padding bg-secondary/30">
+            {/* ---- Who ---- */}
+            <section className="border-t border-white/[0.07] bg-[#07070b] py-12 md:py-24">
                 <div className="container-custom">
-                    <div className="grid lg:grid-cols-2 gap-16 items-center">
-                        <motion.div
-                            initial={{ opacity: 0, x: -50 }}
-                            animate={founderInView ? { opacity: 1, x: 0 } : {}}
-                            transition={{ duration: 0.8 }}
-                            className="relative"
-                        >
-                            <div className="relative aspect-[3/4] rounded-2xl overflow-hidden shadow-[0_0_60px_rgba(168,85,247,0.3),0_0_100px_rgba(168,85,247,0.1)]">
-                                <Image
-                                    src="/images/founder-standing.jpg"
-                                    alt="JD Kemp - Founder of JAKLabs"
-                                    fill
-                                    className="object-cover"
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-background/50 to-transparent" />
-                            </div>
-                            <div className="absolute -top-4 -right-4 w-24 h-24 border-2 border-primary/50 rounded-2xl" />
-                            <div className="absolute -bottom-4 -left-4 w-32 h-32 border-2 border-primary/50 rounded-2xl" />
-                        </motion.div>
+                    <div className="grid items-start gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+                        <div className="relative aspect-[3/4] overflow-hidden rounded-xl border border-white/[0.08]">
+                            <Image
+                                src="/images/founder-standing.jpg"
+                                alt="JD Kemp, founder of JAK Labs"
+                                fill
+                                className="object-cover"
+                                sizes="(max-width: 1024px) 100vw, 33vw"
+                            />
+                        </div>
 
-                        <motion.div
-                            initial={{ opacity: 0, x: 50 }}
-                            animate={founderInView ? { opacity: 1, x: 0 } : {}}
-                            transition={{ duration: 0.8, delay: 0.2 }}
-                        >
-                            <p className="subheading mb-4">Meet the Founder</p>
-                            <h2 className="heading-lg mb-4">
-                                JD <span className="text-gradient-neon">Kemp</span>
-                            </h2>
-                            <p className="text-primary font-medium mb-6">
+                        <div>
+                            <span className="eyebrow">JD Kemp</span>
+                            <h2 className="heading-lg mt-4">Engineer, and the owner of a business that runs on this</h2>
+                            <p className="mt-3 text-sm font-medium text-primary">
                                 Engineer · Owner, Haslett Handyman
                             </p>
-                            <div className="space-y-4 text-white/70">
+                            <div className="mt-6 space-y-4 text-base leading-relaxed text-white/60">
                                 <p>
                                     I build production software, and I run a home-services business that
                                     depends on it. Those are not two careers. The second is why I am any
@@ -236,183 +204,102 @@ export default function AboutPage() {
                                     the code, and nothing gets handed to a junior.
                                 </p>
                             </div>
-                        </motion.div>
-                    </div>
-                </div>
-            </section>
-
-            {/* Mission Section */}
-            <section ref={missionRef} className="section-padding">
-                <div className="container-custom">
-                    <div className="grid lg:grid-cols-2 gap-16 items-center">
-                        <motion.div
-                            initial={{ opacity: 0, x: -50 }}
-                            animate={missionInView ? { opacity: 1, x: 0 } : {}}
-                            transition={{ duration: 0.8 }}
-                        >
-                            <p className="subheading mb-4">Why I do this</p>
-                            <h2 className="heading-lg mb-6">
-                                Empowering Service Businesses to{' '}
-                                <span className="text-gradient-neon">Reach Their Full Potential</span>
-                            </h2>
-                            <div className="space-y-4 text-white/70">
-                                <p>
-                                    Every local service business deserves software that fits how it
-                                    actually works, not a platform it has to bend around. Most of them are
-                                    running on spreadsheets and memory because the alternative was priced
-                                    for someone bigger.
-                                </p>
-                                <p>
-                                    That is the gap I build into. Not a website — the operational software
-                                    behind it: how work comes in, how it gets scheduled, and how you get
-                                    paid without chasing anyone.
-                                </p>
-                            </div>
-                        </motion.div>
-
-                        <motion.div
-                            initial={{ opacity: 0, x: 50 }}
-                            animate={missionInView ? { opacity: 1, x: 0 } : {}}
-                            transition={{ duration: 0.8, delay: 0.2 }}
-                            className="relative"
-                        >
-                            <div className="relative aspect-video rounded-2xl overflow-hidden shadow-[0_0_60px_rgba(0,255,255,0.2)]">
-                                <Image
-                                    src="/images/working-laptop.jpg"
-                                    alt="Working at JAKLabs"
-                                    fill
-                                    className="object-cover"
-                                />
-                            </div>
-                        </motion.div>
-                    </div>
-                </div>
-            </section>
-
-            {/* Logo Reveal */}
-            <section ref={logoRef} className="py-32 bg-secondary/30">
-                <div className="container-custom">
-                    <motion.div style={{ scale: logoScale, opacity: logoOpacity }} className="max-w-md mx-auto">
-                        {/* The logo is now the transparent wordmark, so this plate needs
-    its own dark ground: without one the glow would sit around nothing,
-    and a 5.5:1 wordmark stranded in a square left most of the card
-    empty. Same reveal, sized to what it actually holds. */}
-                        <div className="relative aspect-[5/2] rounded-3xl overflow-hidden bg-secondary-dark shadow-[0_0_80px_rgba(168,85,247,0.4)]">
-                            <Image
-                                src="/images/jaklabs-logo.png"
-                                alt="JAK Labs"
-                                fill
-                                sizes="(max-width: 768px) 100vw, 448px"
-                                className="object-contain p-10"
-                            />
                         </div>
-                    </motion.div>
-                </div>
-            </section>
-
-            {/* Story / Timeline */}
-            <section ref={storyRef} className="section-padding">
-                <div className="container-custom">
-                    <div className="grid lg:grid-cols-2 gap-16 items-center">
-                        <motion.div
-                            initial={{ opacity: 0, x: -30 }}
-                            animate={storyInView ? { opacity: 1, x: 0 } : {}}
-                            transition={{ duration: 0.6 }}
-                        >
-                            <p className="subheading mb-4">How this started</p>
-                            <h2 className="heading-lg mb-6">
-                                From My Own Business to <span className="text-gradient-neon">Yours</span>
-                            </h2>
-                            <div className="space-y-4 text-white/70">
-                                <p>It started with my own business, not a business plan.</p>
-                            </div>
-                        </motion.div>
-
-                        <motion.div
-                            initial={{ opacity: 0, x: 30 }}
-                            animate={storyInView ? { opacity: 1, x: 0 } : {}}
-                            transition={{ duration: 0.6, delay: 0.2 }}
-                            className="relative"
-                        >
-                            <div className="absolute left-8 top-0 bottom-0 w-px bg-gradient-to-b from-primary/70 to-transparent" />
-                            <div className="space-y-8">
-                                {milestones.map((milestone, index) => (
-                                    <motion.div
-                                        key={index}
-                                        initial={{ opacity: 0, x: 20 }}
-                                        animate={storyInView ? { opacity: 1, x: 0 } : {}}
-                                        transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
-                                        className="relative pl-20"
-                                    >
-                                        <div className="absolute left-4 top-1 w-8 h-8 rounded-full bg-primary/20 border-2 border-primary flex items-center justify-center">
-                                            <div className="w-2 h-2 rounded-full bg-primary" />
-                                        </div>
-                                        <div className="text-sm text-primary font-medium mb-1">{milestone.year}</div>
-                                        <div className="font-semibold mb-1">{milestone.title}</div>
-                                        <div className="text-sm text-white/60">{milestone.description}</div>
-                                    </motion.div>
-                                ))}
-                            </div>
-                        </motion.div>
                     </div>
                 </div>
             </section>
 
-            {/* Values */}
-            <section ref={valuesRef} className="section-padding bg-secondary/30">
+            {/* ---- How it started ---- */}
+            <section className="border-t border-white/[0.07] bg-[#07070b] py-12 md:py-24">
                 <div className="container-custom">
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        animate={valuesInView ? { opacity: 1, y: 0 } : {}}
-                        transition={{ duration: 0.6 }}
-                        className="text-center max-w-3xl mx-auto mb-16"
-                    >
-                        <p className="subheading mb-4">How I work</p>
-                        <h2 className="heading-lg mb-6">
-                            What I <span className="text-gradient-neon">Refuse to Fake</span>
-                        </h2>
-                    </motion.div>
-
-                    <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                        {values.map((value, index) => (
-                            <motion.div
-                                key={index}
-                                initial={{ opacity: 0, y: 30 }}
-                                animate={valuesInView ? { opacity: 1, y: 0 } : {}}
-                                transition={{ duration: 0.5, delay: 0.1 + index * 0.1 }}
-                            >
-                                <Card className={`h-full text-center ${value.glowColor}`}>
-                                    <div className="w-14 h-14 mx-auto mb-4 rounded-xl bg-primary/10 flex items-center justify-center">
-                                        <value.icon className="w-7 h-7 text-primary" />
-                                    </div>
-                                    <h3 className="font-semibold mb-2">{value.title}</h3>
-                                    <p className="text-sm text-white/60">{value.description}</p>
-                                </Card>
-                            </motion.div>
+                    <div className="max-w-2xl">
+                        <span className="eyebrow">How this started</span>
+                        <h2 className="heading-lg mt-4">It started with my own business, not a business plan</h2>
+                    </div>
+                    <ol className="mt-10 grid gap-px bg-white/[0.07] md:grid-cols-2">
+                        {milestones.map((m, i) => (
+                            <li key={m.title} className="bg-[#0a0a10] p-6 sm:p-7">
+                                <div className="flex items-baseline gap-3">
+                                    <span aria-hidden="true" className="index-num">
+                                        {String(i + 1).padStart(2, '0')}
+                                    </span>
+                                    <span className="text-sm font-medium text-primary">{m.year}</span>
+                                </div>
+                                <h3 className="mt-3 font-heading text-lg font-semibold text-white">
+                                    {m.title}
+                                </h3>
+                                <p className="mt-2 text-sm leading-relaxed text-white/55">
+                                    {m.description}
+                                </p>
+                            </li>
                         ))}
+                    </ol>
+                </div>
+            </section>
+
+            {/* ---- Why ---- */}
+            <section className="border-t border-white/[0.07] bg-[#07070b] py-12 md:py-24">
+                <div className="container-custom">
+                    <div className="max-w-3xl">
+                        <span className="eyebrow">Why I do this</span>
+                        <h2 className="heading-lg mt-4">
+                            Software priced for someone bigger is why most of them run on memory
+                        </h2>
+                        <div className="mt-6 space-y-4 text-base leading-relaxed text-white/60 sm:text-lg">
+                            <p>
+                                Every local service business deserves software that fits how it
+                                actually works, not a platform it has to bend around. Most of them are
+                                running on spreadsheets and memory because the alternative was priced
+                                for someone bigger.
+                            </p>
+                            <p>
+                                That is the gap I build into. Not a website — the operational software
+                                behind it: how work comes in, how it gets scheduled, and how you get
+                                paid without chasing anyone.
+                            </p>
+                        </div>
                     </div>
                 </div>
             </section>
 
-            {/* Forward-deployed engineering — the second audience.
-                A local owner reads this as credibility and moves on. An engineering
-                lead evaluating me for an embedded contract reads it as the whole
-                pitch, which is why it names the artifacts and links to the code. */}
-            <section ref={engineeringRef} className="section-padding">
+            {/* ---- Values ---- */}
+            <section className="border-t border-white/[0.07] bg-[#07070b] py-12 md:py-24">
                 <div className="container-custom">
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        animate={engineeringInView ? { opacity: 1, y: 0 } : {}}
-                        transition={{ duration: 0.6 }}
-                        className="max-w-3xl mb-16"
-                    >
-                        <p className="subheading mb-4">The other half of the work</p>
-                        <h2 className="heading-lg mb-6">
-                            Forward-deployed{' '}
-                            <span className="text-gradient-neon">engineering</span>
-                        </h2>
-                        <div className="space-y-4 text-white/70">
-                            <p className="text-xl text-white/80">
+                    <div className="max-w-2xl">
+                        <span className="eyebrow">How I work</span>
+                        <h2 className="heading-lg mt-4">What I refuse to fake</h2>
+                    </div>
+                    <dl className="mt-10 grid gap-x-12 gap-y-7 sm:grid-cols-2">
+                        {values.map((v, i) => (
+                            <div key={v.title} className="border-t border-white/[0.09] pt-5">
+                                <div className="flex items-baseline gap-3">
+                                    <span aria-hidden="true" className="index-num">
+                                        {String(i + 1).padStart(2, '0')}
+                                    </span>
+                                    <dt className="font-heading text-lg font-semibold text-white">
+                                        {v.title}
+                                    </dt>
+                                </div>
+                                <dd className="mt-2.5 text-sm leading-relaxed text-white/55">
+                                    {v.description}
+                                </dd>
+                            </div>
+                        ))}
+                    </dl>
+                </div>
+            </section>
+
+            {/* ---- Forward-deployed engineering — the second audience.
+                   A local owner reads this as credibility and moves on. An engineering
+                   lead evaluating me for an embedded contract reads it as the whole
+                   pitch, which is why it names the artifacts and links to the code. ---- */}
+            <section className="border-t border-white/[0.07] bg-[#07070b] py-12 md:py-24">
+                <div className="container-custom">
+                    <div className="max-w-3xl">
+                        <span className="eyebrow">The other half of the work</span>
+                        <h2 className="heading-lg mt-4">Forward-deployed engineering</h2>
+                        <div className="mt-6 space-y-4 text-base leading-relaxed text-white/60">
+                            <p className="text-lg text-white/75 sm:text-xl">
                                 I embed with a company, learn the customer&apos;s business fast, and ship
                                 the production system that makes the product work in their world.
                             </p>
@@ -430,107 +317,93 @@ export default function AboutPage() {
                                 arrives wrong are the work, not an obstacle to it.
                             </p>
                         </div>
-                    </motion.div>
+                    </div>
 
                     {/* Proof, not adjectives. */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={engineeringInView ? { opacity: 1, y: 0 } : {}}
-                        transition={{ duration: 0.6, delay: 0.15 }}
-                        className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16"
-                    >
-                        {[
-                            { figure: '$216K', label: 'invoiced through software I wrote and operate' },
-                            { figure: '3,235', label: 'transactions categorised without anyone touching them' },
-                            { figure: '~140 hrs', label: 'of admin taken out of my own week' },
-                            { figure: '1', label: 'engineer — start to production, including the infrastructure' },
-                        ].map((stat) => (
-                            <Card key={stat.figure} className="text-center">
-                                <div className="text-3xl font-bold text-gradient-neon mb-2">
-                                    {stat.figure}
-                                </div>
-                                <div className="text-sm text-white/60">{stat.label}</div>
-                            </Card>
+                    <dl className="mt-10 grid grid-cols-2 gap-px bg-white/[0.07] lg:grid-cols-4">
+                        {FIGURES.map((s) => (
+                            <div key={s.figure} className="bg-[#0a0a10] p-5 sm:p-6">
+                                <dd className="font-heading text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                                    {s.figure}
+                                </dd>
+                                <dt className="mt-2 text-xs leading-snug text-white/40 sm:text-sm">
+                                    {s.label}
+                                </dt>
+                            </div>
                         ))}
-                    </motion.div>
+                    </dl>
 
-                    <div className="grid md:grid-cols-3 gap-6 mb-12">
-                        {artifacts.map((artifact, index) => (
-                            <motion.div
-                                key={artifact.title}
-                                initial={{ opacity: 0, y: 30 }}
-                                animate={engineeringInView ? { opacity: 1, y: 0 } : {}}
-                                transition={{ duration: 0.5, delay: 0.25 + index * 0.1 }}
-                            >
-                                <Card className={`h-full flex flex-col ${artifact.glowColor}`}>
-                                    <div className="w-12 h-12 mb-4 rounded-xl bg-primary/10 flex items-center justify-center">
-                                        <artifact.icon className="w-6 h-6 text-primary" />
-                                    </div>
-                                    <h3 className="font-semibold mb-3">{artifact.title}</h3>
-                                    <p className="text-sm text-white/60 mb-4 flex-grow">
-                                        {artifact.summary}
-                                    </p>
-                                    <p className="text-xs text-white/40 mb-4 italic">{artifact.note}</p>
-                                    <Link
-                                        href={artifact.href}
-                                        className="text-sm text-primary hover:text-primary-light transition-colors inline-flex items-center group"
-                                        {...(artifact.href.startsWith('http')
-                                            ? { target: '_blank', rel: 'noopener noreferrer' }
-                                            : {})}
-                                    >
-                                        {artifact.linkLabel}
-                                        <ArrowRight className="ml-1 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                                    </Link>
-                                </Card>
-                            </motion.div>
+                    <div className="mt-10 grid gap-px bg-white/[0.07] md:grid-cols-3">
+                        {artifacts.map((a, i) => (
+                            <article key={a.title} className="flex flex-col bg-[#0a0a10] p-6">
+                                <span aria-hidden="true" className="index-num">
+                                    {String(i + 1).padStart(2, '0')}
+                                </span>
+                                <h3 className="mt-3 font-heading text-lg font-semibold leading-snug text-white">
+                                    {a.title}
+                                </h3>
+                                <p className="mt-3 flex-grow text-sm leading-relaxed text-white/55">
+                                    {a.summary}
+                                </p>
+                                <p className="mt-4 border-l border-primary/40 pl-3 text-xs italic text-white/40">
+                                    {a.note}
+                                </p>
+                                <Link
+                                    href={a.href}
+                                    className="group mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-primary-light"
+                                    {...(a.href.startsWith('http')
+                                        ? { target: '_blank', rel: 'noopener noreferrer' }
+                                        : {})}
+                                >
+                                    {a.linkLabel}
+                                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                                </Link>
+                            </article>
                         ))}
                     </div>
 
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={engineeringInView ? { opacity: 1 } : {}}
-                        transition={{ duration: 0.6, delay: 0.5 }}
-                        className="max-w-3xl"
-                    >
-                        <p className="text-sm text-white/40 mb-2">What I work in</p>
-                        <p className="text-white/70 mb-8">
+                    <div className="mt-10 max-w-3xl border-t border-white/[0.07] pt-8">
+                        <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/35">
+                            What I work in
+                        </h3>
+                        <p className="mt-4 text-sm leading-relaxed text-white/60 sm:text-base">
                             TypeScript and Python · React and React Native · AWS — Lambda, DynamoDB,
                             Postgres/RDS, Cognito, SES, CloudFront · Terraform and CDK · Claude and the
                             evaluation layer that decides whether its answer is good enough to show
                             anyone.
                         </p>
-                        <div className="flex flex-wrap gap-4">
+                        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                            <Link href="/contact" className="btn-primary">
+                                Talk about an engagement
+                                <ArrowRight className="h-4 w-4" />
+                            </Link>
                             <Link
                                 href="https://github.com/jaklabs"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="btn-secondary group inline-flex items-center"
+                                className="btn-secondary"
                             >
-                                <Github className="mr-2 w-5 h-5" />
+                                <Github className="h-4 w-4" />
                                 Read the code
                             </Link>
-                            <Link href="/contact" className="btn-primary group inline-flex items-center">
-                                Talk about an engagement
-                                <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                            </Link>
                         </div>
-                    </motion.div>
+                    </div>
                 </div>
             </section>
 
-            {/* CTA */}
-            <section className="section-padding bg-secondary/30">
+            {/* ---- The ask ---- */}
+            <section className="border-t border-white/[0.07] bg-[#07070b] py-12 md:py-20">
                 <div className="container-custom">
-                    <div className="text-center max-w-2xl mx-auto">
-                        <h2 className="heading-lg mb-6">
-                            Ready to Work <span className="text-gradient-neon">Together</span>?
-                        </h2>
-                        <p className="text-white/60 mb-8">
-                            I will show you how I can help — or tell you honestly that you do not need me.
+                    <div className="max-w-2xl">
+                        <span className="eyebrow">Next step</span>
+                        <h2 className="heading-lg mt-4">Start with the free Operations Audit</h2>
+                        <p className="standfirst mt-5">
+                            Thirty minutes, no charge. I will show you how I can help — or tell you
+                            honestly that you do not need me.
                         </p>
-                        <Link href="/contact" className="btn-primary group">
-                            Get in Touch
-                            <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                        <Link href="/contact" className="btn-primary mt-8">
+                            Book the audit
+                            <ArrowRight className="h-4 w-4" />
                         </Link>
                     </div>
                 </div>

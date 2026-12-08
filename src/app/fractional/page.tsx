@@ -275,7 +275,7 @@ export default function FractionalPage() {
         <div
           className="fx-lamp fx-lamp-l top-1/3"
           aria-hidden="true"
-          style={{ background: 'radial-gradient(circle, rgba(191,90,242,0.13), transparent 62%)' }}
+          style={{ background: 'radial-gradient(circle, rgba(124,58,237,0.13), transparent 62%)' }}
         />
         <div className="container-custom max-w-4xl">
           <div className="mb-10 fx-reveal">
