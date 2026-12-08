@@ -4,29 +4,14 @@ import { useRef, useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { motion, useInView } from 'framer-motion'
-import { Calendar, Clock, ArrowRight, Search } from 'lucide-react'
+import { Calendar, Clock, ArrowRight, Search, Sparkles } from 'lucide-react'
 import type { BlogPost, Category } from '@/lib/blog-data'
 
-/**
- * ⚠️ THIS MAP WAS A SECOND PALETTE, AND IT IS WHY DELETING THE `neon` TOKENS DID
- * NOT MAKE THE SITE SINGLE-ACCENT (8 Dec 2026).
- *
- * It read: marketing purple→pink, development cyan→blue, design pink→rose,
- * business amber→orange — four two-stop gradients plus four matching glows,
- * built from STOCK Tailwind hues rather than from this project's tokens. A
- * sweep for `neon-` could not see any of it, and the blog went on rendering the
- * old look after every other page had moved. The lesson is the general one: a
- * token sweep proves a token is gone, not that a COLOUR is.
- *
- * The categories still differ — they just differ in the text, which is where a
- * reader actually reads them. Colour that encodes a taxonomy nobody has learned
- * is decoration with a legend.
- */
 const categoryColors: Record<string, { bg: string; glow: string; text: string }> = {
-    marketing:   { bg: 'bg-primary', glow: '', text: 'text-primary' },
-    development: { bg: 'bg-primary', glow: '', text: 'text-primary' },
-    design:      { bg: 'bg-primary', glow: '', text: 'text-primary' },
-    business:    { bg: 'bg-primary', glow: '', text: 'text-primary' },
+    marketing: { bg: 'from-purple-500 to-pink-500', glow: 'shadow-purple-500/50', text: 'text-purple-300' },
+    development: { bg: 'from-cyan-500 to-blue-500', glow: 'shadow-cyan-500/50', text: 'text-cyan-300' },
+    design: { bg: 'from-pink-500 to-rose-500', glow: 'shadow-pink-500/50', text: 'text-pink-300' },
+    business: { bg: 'from-amber-500 to-orange-500', glow: 'shadow-amber-500/50', text: 'text-amber-300' },
 }
 
 function BlogPostCard({
@@ -117,7 +102,7 @@ function BlogPostCard({
             absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500
             ${isActive ? 'opacity-100' : ''}
           `}>
-                        <div className={`absolute inset-[-2px] bg-primary/40 rounded-2xl blur-sm`} />
+                        <div className={`absolute inset-[-2px] bg-gradient-to-r ${colors.bg} rounded-2xl blur-sm`} />
                         <div className="absolute inset-[1px] bg-[#1a1a1a] rounded-2xl" />
                     </div>
 
@@ -154,7 +139,7 @@ function BlogPostCard({
                             animate={{ scale: isActive ? 1.05 : 1 }}
                             className={`
                 absolute top-4 left-4 z-20 px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase
-                ${colors.bg} text-white
+                bg-gradient-to-r ${colors.bg} text-white
                 ${isActive ? `shadow-lg ${colors.glow}` : ''}
               `}
                         >
@@ -162,6 +147,15 @@ function BlogPostCard({
                         </motion.span>
 
                         {/* Sparkle effect on hover */}
+                        {isActive && (
+                            <motion.div
+                                initial={{ opacity: 0, scale: 0 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                className="absolute top-4 right-4 z-20"
+                            >
+                                <Sparkles className={`w-5 h-5 ${colors.text} animate-pulse`} />
+                            </motion.div>
+                        )}
                     </div>
 
                     {/* Content */}
@@ -214,7 +208,7 @@ function BlogPostCard({
                   w-11 h-11 rounded-full flex items-center justify-center
                   transition-all duration-300
                   ${isActive
-                                    ? `${colors.bg} text-white shadow-lg ${colors.glow}`
+                                    ? `bg-gradient-to-r ${colors.bg} text-white shadow-lg ${colors.glow}`
                                     : 'bg-white/5 border border-white/10 text-white/40'
                                 }
                 `}
@@ -239,8 +233,10 @@ export default function BlogIndex({ posts, categories }: { posts: BlogPost[]; ca
     const [searchQuery, setSearchQuery] = useState('')
     const [searchFocused, setSearchFocused] = useState(false)
 
+    const heroRef = useRef(null)
     const postsRef = useRef(null)
 
+    const heroInView = useInView(heroRef, { once: true })
     const postsInView = useInView(postsRef, { once: true, margin: '-100px' })
 
     const filteredPosts = posts.filter((post) => {
@@ -254,38 +250,103 @@ export default function BlogIndex({ posts, categories }: { posts: BlogPost[]; ca
     return (
         <>
             {/* Hero Section */}
-            {/* ⚠️ THE HERO WAS 70vh OF DECORATION WITH NINE WORDS IN IT (8 Dec 2026):
-                   "BLOG & ARTICLES" set in italic serif with a purple→pink→cyan gradient
-                   on the second word, a Sparkles pill reading LATEST BLOG, three orbs
-                   drifting on 8s/10s/12s loops, a bobbing scroll hint, and a standfirst —
-                   "Insights, strategies, and tips to help your business thrive in the
-                   digital age" — that could sit on any agency blog ever written and said
-                   nothing about what is actually posted here.
+            <section
+                ref={heroRef}
+                className="relative min-h-[70vh] flex items-center justify-center overflow-hidden"
+            >
+                {/* Background Image */}
+                <div className="absolute inset-0 z-0">
+                    <Image
+                        src="/images/blogheader.jpg"
+                        alt="Blog header"
+                        fill
+                        className="object-cover"
+                        priority
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-[#0a0a0a]" />
+                </div>
 
-                   A blog index exists to get a reader into a POST. Every pixel above the
-                   first headline is working against that, so there are now about 200 of
-                   them instead of 70vh. */}
-            <section className="relative overflow-hidden bg-[#07070b]">
-                <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -left-[10%] -top-[40%] h-[50rem] w-[50rem] rounded-full opacity-50"
-                    style={{
-                        background:
-                            'radial-gradient(closest-side, rgba(124,58,237,0.22), transparent 74%)',
-                    }}
-                />
-                <div className="container-custom relative z-10 pb-10 pt-20 md:pb-12 md:pt-28">
-                    <div className="max-w-2xl">
-                        <span className="eyebrow">Blog</span>
-                        <h1 className="mt-4 font-heading text-[2.4rem] font-bold leading-[1.06] tracking-tight text-white sm:text-5xl">
-                            What I learned building it
-                        </h1>
-                        <p className="mt-5 max-w-xl text-base leading-relaxed text-white/55 sm:text-lg">
-                            Notes from running a service business on software I wrote — what the
-                            work actually costs, what broke, and what I would do differently.
-                        </p>
+                {/* Animated background orbs */}
+                <div className="absolute inset-0 overflow-hidden">
+                    <motion.div
+                        animate={{
+                            x: [0, 50, 0],
+                            y: [0, -30, 0],
+                            scale: [1, 1.2, 1],
+                        }}
+                        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+                        className="absolute top-1/4 left-1/4 w-96 h-96 bg-purple-500/20 rounded-full blur-[100px]"
+                    />
+                    <motion.div
+                        animate={{
+                            x: [0, -40, 0],
+                            y: [0, 40, 0],
+                            scale: [1, 1.1, 1],
+                        }}
+                        transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+                        className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-cyan-500/20 rounded-full blur-[100px]"
+                    />
+                    <motion.div
+                        animate={{
+                            x: [0, 30, 0],
+                            y: [0, 50, 0],
+                        }}
+                        transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
+                        className="absolute top-1/2 right-1/3 w-64 h-64 bg-pink-500/15 rounded-full blur-[80px]"
+                    />
+                </div>
+
+                <div className="container-custom relative z-10 pt-32 pb-20">
+                    <div className="max-w-4xl mx-auto text-center">
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={heroInView ? { opacity: 1, y: 0 } : {}}
+                            transition={{ duration: 0.6 }}
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8"
+                        >
+                            <Sparkles className="w-4 h-4 text-purple-400" />
+                            <span className="text-sm tracking-[0.2em] text-white/70 font-medium">LATEST BLOG</span>
+                        </motion.div>
+
+                        <motion.h1
+                            initial={{ opacity: 0, y: 30 }}
+                            animate={heroInView ? { opacity: 1, y: 0 } : {}}
+                            transition={{ duration: 0.6, delay: 0.1 }}
+                            className="text-5xl md:text-6xl lg:text-7xl font-light text-white tracking-wider italic mb-6"
+                            style={{ fontFamily: 'serif' }}
+                        >
+                            BLOG &{' '}
+                            <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent">
+                ARTICLES
+              </span>
+                        </motion.h1>
+
+                        <motion.p
+                            initial={{ opacity: 0, y: 30 }}
+                            animate={heroInView ? { opacity: 1, y: 0 } : {}}
+                            transition={{ duration: 0.6, delay: 0.2 }}
+                            className="text-lg text-white/50 max-w-2xl mx-auto"
+                        >
+                            Insights, strategies, and tips to help your business thrive in the digital age
+                        </motion.p>
                     </div>
                 </div>
+
+                {/* Scroll indicator */}
+                <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 1 }}
+                    className="absolute bottom-8 left-1/2 -translate-x-1/2"
+                >
+                    <motion.div
+                        animate={{ y: [0, 8, 0] }}
+                        transition={{ duration: 1.5, repeat: Infinity }}
+                        className="w-6 h-10 rounded-full border-2 border-white/20 flex items-start justify-center p-2"
+                    >
+                        <motion.div className="w-1.5 h-1.5 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full" />
+                    </motion.div>
+                </motion.div>
             </section>
 
             {/* Filters Section - scrolls on mobile, sticky on desktop */}
@@ -328,7 +389,7 @@ export default function BlogIndex({ posts, categories }: { posts: BlogPost[]; ca
                                 className={`
                   px-4 md:px-5 py-2 md:py-2.5 rounded-xl text-xs md:text-sm font-semibold tracking-wider transition-all duration-300 whitespace-nowrap flex-shrink-0
                   ${!selectedCategory
-                                    ? 'bg-primary text-white'
+                                    ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-lg shadow-purple-500/30'
                                     : 'bg-white/5 text-white/60 border border-white/10 hover:border-white/30 hover:text-white'
                                 }
                 `}
@@ -347,7 +408,7 @@ export default function BlogIndex({ posts, categories }: { posts: BlogPost[]; ca
                                         className={`
                       px-4 md:px-5 py-2 md:py-2.5 rounded-xl text-xs md:text-sm font-semibold tracking-wider transition-all duration-300 whitespace-nowrap flex-shrink-0
                       ${isSelected
-                                            ? `${colors.bg} text-white shadow-lg ${colors.glow}`
+                                            ? `bg-gradient-to-r ${colors.bg} text-white shadow-lg ${colors.glow}`
                                             : 'bg-white/5 text-white/60 border border-white/10 hover:border-white/30 hover:text-white'
                                         }
                     `}
@@ -364,7 +425,7 @@ export default function BlogIndex({ posts, categories }: { posts: BlogPost[]; ca
             {/* Blog Posts Grid */}
             <section ref={postsRef} className="bg-[#0a0a0a] py-16 md:py-24 relative">
                 {/* Background gradient */}
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-purple-500/5 to-transparent pointer-events-none" />
 
                 <div className="container-custom relative">
                     {filteredPosts.length > 0 ? (
@@ -397,7 +458,7 @@ export default function BlogIndex({ posts, categories }: { posts: BlogPost[]; ca
             <section className="bg-[#0a0a0a] py-24 relative overflow-hidden">
                 {/* Background effects */}
                 <div className="absolute inset-0">
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[120px]" />
+                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-r from-purple-500/10 via-pink-500/10 to-cyan-500/10 rounded-full blur-[120px]" />
                 </div>
 
                 <div className="container-custom relative">
@@ -407,11 +468,14 @@ export default function BlogIndex({ posts, categories }: { posts: BlogPost[]; ca
                         viewport={{ once: true }}
                         className="max-w-2xl mx-auto text-center"
                     >
-                        <span className="eyebrow">Newsletter</span>
+                        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-6">
+                            <Sparkles className="w-4 h-4 text-cyan-400 animate-pulse" />
+                            <span className="text-sm text-white/60">NEWSLETTER</span>
+                        </div>
 
                         <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
                             Stay{' '}
-                            <span className="text-primary">
+                            <span className="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
                 Updated
               </span>
                         </h2>
@@ -429,7 +493,7 @@ export default function BlogIndex({ posts, categories }: { posts: BlogPost[]; ca
                                 whileHover={{ scale: 1.02 }}
                                 whileTap={{ scale: 0.98 }}
                                 type="submit"
-                                className="btn-primary"
+                                className="px-8 py-4 bg-gradient-to-r from-purple-500 to-pink-500 text-white font-semibold tracking-wider rounded-xl hover:shadow-lg hover:shadow-purple-500/30 transition-shadow"
                             >
                                 SUBSCRIBE
                             </motion.button>

@@ -62,7 +62,21 @@ const BUDGET = {
     // section. The check caught the increase and failed the build, which is
     // what it is for — this is a deliberate spend of 697px on the most
     // differentiated copy on the site, not drift.
-    totalPx: 7200,        // measured 7,135
+    //
+    // ⚠️ RAISED 7200 -> 7350 ON 9 Dec 2026, AND NOT BECAUSE THE PAGE GOT SLOPPY.
+    // JD reverted the 7-8 Dec restyle: every page except this one's hero went
+    // back to its 26 Nov design. That restyle had TRIMMED those sections, so
+    // undoing it re-added 106px that was never drift in the first place. The
+    // centred hero with the bigger badge is the other 29px.
+    //
+    // Decomposed, so the next person can tell a deliberate spend from a leak:
+    //   7,139px  the 8 Dec restyle, all pages new
+    //   +106px   reverting the sections below the hero to their 26 Nov versions
+    //   +29px    centring the hero and enlarging the badge (JD, 9 Dec)
+    //   =7,274px measured now, against 7,350
+    //
+    // 76px of headroom, which is about one line of body copy at mobile width.
+    totalPx: 7350,        // measured 7,274
 
     // ⚠️ RAISED 1.0 -> 1.15 ON 8 Dec 2026. JD's call, made with the trade stated.
     //

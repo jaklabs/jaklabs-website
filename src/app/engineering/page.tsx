@@ -249,7 +249,7 @@ export default function EngineeringPage() {
       {/* Artifacts */}
       <section className="relative section-padding">
         <div className="fx-lamp fx-lamp-l top-1/4" aria-hidden="true"
-             style={{ background: 'radial-gradient(circle, rgba(124,58,237,0.13), transparent 62%)' }} />
+             style={{ background: 'radial-gradient(circle, rgba(191,90,242,0.13), transparent 62%)' }} />
         <div className="container-custom max-w-4xl">
           <div className="mb-16 fx-reveal">
             <p className="subheading mb-4 text-center">Read the code</p>
@@ -270,7 +270,7 @@ export default function EngineeringPage() {
                 className="fx-reveal rounded-2xl border border-white/10 bg-secondary-dark/40 p-6 sm:p-8"
               >
                 <div className="flex items-baseline gap-4 mb-4 flex-wrap">
-                  <span className="text-sm text-primary font-mono">
+                  <span className="text-sm text-neon-purple font-mono">
                     {String(i + 1).padStart(2, '0')}
                   </span>
                   <h3 className="text-2xl font-semibold">{a.name}</h3>
@@ -281,7 +281,7 @@ export default function EngineeringPage() {
                     <p className="text-sm text-white/40 italic mb-4">{a.honest}</p>
                     <Link
                       href={a.href}
-                      className="text-primary hover:text-primary-light transition-colors text-sm font-medium"
+                      className="text-neon-purple hover:text-neon-pink transition-colors text-sm font-medium"
                       {...(a.href.startsWith('http')
                         ? { target: '_blank', rel: 'noopener noreferrer' }
                         : {})}
@@ -292,7 +292,7 @@ export default function EngineeringPage() {
                   <ul className="space-y-3">
                     {a.decisions.map((d) => (
                       <li key={d} className="text-sm text-white/60 flex gap-3">
-                        <span className="text-primary mt-1 shrink-0">▸</span>
+                        <span className="text-neon-purple mt-1 shrink-0">▸</span>
                         <span>{d}</span>
                       </li>
                     ))}
@@ -325,7 +325,7 @@ export default function EngineeringPage() {
             {BUGS.map((b, i) => (
               <div
                 key={b.symptom}
-                className="border-l-2 border-primary/40 pl-6"
+                className="border-l-2 border-neon-purple/40 pl-6"
                 style={{ '--i': i } as React.CSSProperties}
               >
                 <div className="text-xs uppercase tracking-wide text-white/40 mb-2">Symptom</div>
@@ -424,7 +424,7 @@ export default function EngineeringPage() {
             </p>
             <p className="text-white/50 mb-8 text-sm">
               If you are a developer rather than someone hiring one, I also run a school —{' '}
-              <Link href="/hood-dev" className="text-primary hover:text-primary-light">
+              <Link href="/hood-dev" className="text-neon-purple hover:text-neon-pink">
                 Hood Dev
               </Link>
               , which teaches the messy half of this job. Free while I build it.

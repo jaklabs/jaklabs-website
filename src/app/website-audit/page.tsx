@@ -110,7 +110,7 @@ export default function WebsiteAuditPage() {
           </span>
           <h1 className="mt-6 text-4xl font-bold leading-tight text-white md:text-6xl">
             See your website the way{' '}
-            <span className="text-primary">
+            <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
               a customer on a phone
             </span>{' '}
             does

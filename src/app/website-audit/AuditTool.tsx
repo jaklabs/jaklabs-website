@@ -78,7 +78,7 @@ export default function AuditTool() {
         <button
           type="submit"
           disabled={busy || !url.trim()}
-          className="rounded-lg bg-primary transition-colors hover:bg-primary-light px-8 py-4 font-semibold
+          className="rounded-xl bg-gradient-to-r from-purple-500 to-pink-500 px-8 py-4 font-semibold
                      text-white transition hover:opacity-90 disabled:opacity-40"
         >
           {busy ? 'Checking…' : 'Check my site'}
@@ -180,7 +180,7 @@ export default function AuditTool() {
               no pitch.
             </p>
             <Link href="/contact"
-              className="mt-5 inline-block rounded-lg bg-primary transition-colors hover:bg-primary-light px-6 py-3 font-semibold text-white transition hover:opacity-90">
+              className="mt-5 inline-block rounded-xl bg-gradient-to-r from-purple-500 to-pink-500 px-6 py-3 font-semibold text-white transition hover:opacity-90">
               Book the Operations Audit
             </Link>
           </div>

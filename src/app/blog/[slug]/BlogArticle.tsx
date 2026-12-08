@@ -15,13 +15,10 @@ import type { BlogPost } from '@/lib/blog-data'
  */
 
 const categoryColors: Record<string, { bg: string; glow: string; text: string }> = {
-    // ⚠️ The same four-hue second palette BlogIndex carried, built from stock
-    // Tailwind colours so a `neon-` sweep could not see it. One accent now; the
-    // category is told in words, which is where a reader reads it anyway.
-    marketing:   { bg: 'bg-primary', glow: '', text: 'text-primary' },
-    development: { bg: 'bg-primary', glow: '', text: 'text-primary' },
-    design:      { bg: 'bg-primary', glow: '', text: 'text-primary' },
-    business:    { bg: 'bg-primary', glow: '', text: 'text-primary' },
+    marketing: { bg: 'from-purple-500 to-pink-500', glow: 'shadow-purple-500/50', text: 'text-purple-400' },
+    development: { bg: 'from-cyan-500 to-blue-500', glow: 'shadow-cyan-500/50', text: 'text-cyan-400' },
+    design: { bg: 'from-pink-500 to-rose-500', glow: 'shadow-pink-500/50', text: 'text-pink-400' },
+    business: { bg: 'from-amber-500 to-orange-500', glow: 'shadow-amber-500/50', text: 'text-amber-400' },
 }
 
 // More Articles Card Component
@@ -132,7 +129,7 @@ function MoreArticleCard({
           absolute inset-0 rounded-2xl transition-opacity duration-500
           ${isActive ? 'opacity-100' : 'opacity-0'}
         `}>
-                    <div className={`absolute inset-[-2px] ${colors.bg} rounded-2xl blur-sm opacity-50`} />
+                    <div className={`absolute inset-[-2px] bg-gradient-to-r ${colors.bg} rounded-2xl blur-sm opacity-50`} />
                 </div>
 
                 {/* Category badge */}
@@ -140,7 +137,7 @@ function MoreArticleCard({
                     animate={{ scale: isActive ? 1.05 : 1, y: isActive ? -4 : 0 }}
                     className={`
             absolute top-4 left-4 z-20 px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase
-            ${colors.bg} text-white
+            bg-gradient-to-r ${colors.bg} text-white
             ${isActive ? `shadow-lg ${colors.glow}` : ''}
           `}
                 >
@@ -200,7 +197,7 @@ function MoreArticleCard({
               inline-flex items-center justify-center w-14 h-14 rounded-full
               transition-all duration-300
               ${isActive
-                            ? `${colors.bg} text-white shadow-lg ${colors.glow}`
+                            ? `bg-gradient-to-r ${colors.bg} text-white shadow-lg ${colors.glow}`
                             : 'border border-white/20 text-white/40'
                         }
             `}
@@ -248,13 +245,31 @@ export default function BlogArticle({ post, relatedPosts }: { post: BlogPost; re
 
                 {/* Animated background orbs */}
                 <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                    {/* One still light. Three orbs drifted here on 8s/10s/12s infinite
-                        loops — purple, cyan and pink — behind an article a reader is
-                        trying to read. */}
-                    <div
-                        aria-hidden="true"
-                        className="absolute -left-[8%] -top-[30%] h-[48rem] w-[48rem] rounded-full"
-                        style={{ background: 'radial-gradient(closest-side, rgba(124,58,237,0.20), transparent 74%)' }}
+                    <motion.div
+                        animate={{
+                            x: [0, 30, 0],
+                            y: [0, -20, 0],
+                            scale: [1, 1.2, 1],
+                        }}
+                        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+                        className="absolute top-1/4 left-1/4 w-96 h-96 bg-purple-500/20 rounded-full blur-[120px]"
+                    />
+                    <motion.div
+                        animate={{
+                            x: [0, -40, 0],
+                            y: [0, 30, 0],
+                            scale: [1, 1.1, 1],
+                        }}
+                        transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+                        className="absolute bottom-1/3 right-1/4 w-80 h-80 bg-cyan-500/15 rounded-full blur-[100px]"
+                    />
+                    <motion.div
+                        animate={{
+                            x: [0, 20, 0],
+                            y: [0, 40, 0],
+                        }}
+                        transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
+                        className="absolute top-1/2 right-1/3 w-64 h-64 bg-pink-500/15 rounded-full blur-[80px]"
                     />
                 </div>
 
@@ -269,7 +284,7 @@ export default function BlogArticle({ post, relatedPosts }: { post: BlogPost; re
                         >
               <span className={`
                 inline-flex items-center gap-2 px-5 py-2 rounded-full text-sm font-semibold tracking-wider
-                ${colors.bg} text-white shadow-lg ${colors.glow}
+                bg-gradient-to-r ${colors.bg} text-white shadow-lg ${colors.glow}
               `}>
                 <Sparkles className="w-4 h-4" />
                   {post.category?.toUpperCase()}
@@ -304,7 +319,7 @@ export default function BlogArticle({ post, relatedPosts }: { post: BlogPost; re
                             {post.title.split(' ').map((word, i, arr) => (
                                 <span key={i}>
                   {i === Math.floor(arr.length / 2) ? (
-                      <span className={`${colors.bg} bg-clip-text text-transparent`}>
+                      <span className={`bg-gradient-to-r ${colors.bg} bg-clip-text text-transparent`}>
                       {word}
                     </span>
                   ) : (
@@ -340,7 +355,7 @@ export default function BlogArticle({ post, relatedPosts }: { post: BlogPost; re
                         transition={{ duration: 1.5, repeat: Infinity }}
                         className="w-6 h-10 rounded-full border-2 border-white/20 flex items-start justify-center p-2"
                     >
-                        <motion.div className={`w-1.5 h-1.5 ${colors.bg} rounded-full`} />
+                        <motion.div className={`w-1.5 h-1.5 bg-gradient-to-r ${colors.bg} rounded-full`} />
                     </motion.div>
                 </motion.div>
             </section>
@@ -348,7 +363,7 @@ export default function BlogArticle({ post, relatedPosts }: { post: BlogPost; re
             {/* Content Section */}
             <section className="bg-[#0a0a0a] py-16 md:py-24 relative">
                 {/* Subtle background gradient */}
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-purple-500/5 to-transparent pointer-events-none" />
 
                 <div className="container-custom relative">
                     <div className="max-w-3xl mx-auto">
@@ -451,7 +466,7 @@ export default function BlogArticle({ post, relatedPosts }: { post: BlogPost; re
                             </div>
 
                             <div className="flex items-center gap-3">
-                                <div className={`w-2 h-2 rounded-full ${colors.bg} animate-pulse`} />
+                                <div className={`w-2 h-2 rounded-full bg-gradient-to-r ${colors.bg} animate-pulse`} />
                                 <span className="text-white/40 text-sm">{post.readingTime} min read</span>
                             </div>
                         </motion.div>
@@ -464,7 +479,7 @@ export default function BlogArticle({ post, relatedPosts }: { post: BlogPost; re
                 <section className="bg-[#0a0a0a] py-24 md:py-32 relative overflow-hidden">
                     {/* Background effects */}
                     <div className="absolute inset-0 pointer-events-none">
-                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[150px]" />
+                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-r from-purple-500/5 via-pink-500/5 to-cyan-500/5 rounded-full blur-[150px]" />
                     </div>
 
                     <div className="container-custom relative">
@@ -476,8 +491,19 @@ export default function BlogArticle({ post, relatedPosts }: { post: BlogPost; re
                             transition={{ duration: 0.6 }}
                             className="text-center mb-20"
                         >
-                            <span className="eyebrow">Read more</span>
-                            <h2 className="heading-lg mt-4">More articles</h2>
+                            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-6">
+                                <Sparkles className="w-4 h-4 text-purple-400 animate-pulse" />
+                                <span className="text-xs tracking-[0.3em] text-white/60 uppercase">Read More</span>
+                            </div>
+                            <h2
+                                className="text-4xl md:text-6xl font-light text-white tracking-wide italic"
+                                style={{ fontFamily: 'serif' }}
+                            >
+                                MORE{' '}
+                                <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent">
+                  ARTICLES
+                </span>
+                            </h2>
                         </motion.div>
 
                         {/* Articles Grid - Alternating Layout */}
@@ -504,9 +530,9 @@ export default function BlogArticle({ post, relatedPosts }: { post: BlogPost; re
                                 <motion.div
                                     whileHover={{ scale: 1.02 }}
                                     whileTap={{ scale: 0.98 }}
-                                    className="btn-primary group"
+                                    className="inline-flex items-center gap-4 px-10 py-5 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-full font-semibold tracking-wider hover:shadow-xl hover:shadow-purple-500/30 transition-shadow group"
                                 >
-                                    <span>View all articles</span>
+                                    <span>VIEW ALL ARTICLES</span>
                                     <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                                 </motion.div>
                             </Link>

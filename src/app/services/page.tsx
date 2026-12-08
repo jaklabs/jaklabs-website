@@ -1,79 +1,21 @@
+'use client'
+
+import { useRef, useState, useEffect } from 'react'
+import { motion, useInView, useScroll, useTransform } from 'framer-motion'
 import Link from 'next/link'
-import type { Metadata } from 'next'
+import Image from 'next/image'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { OFFERS, subtitle, BUILD_RANGE_SHORT } from '@/lib/pricing'
-
-/**
- * ⚠️ WHAT THIS PAGE USED TO BE, AND WHY NONE OF IT COMES BACK (8 Dec 2026).
- *
- * This was the heaviest page on the site and it sold nothing with any of it:
- *
- *   - A 70vh hero whose only content was the words "OUR SERVICES" in a
- *     violet→pink→cyan gradient, with a `textShadow` keyframe pulsing on a 2s
- *     infinite loop, over three blurred orbs drifting on 8s/10s/12s timers and
- *     a 50px grid overlay. Four accent colours, nothing to read.
- *   - THREE separate scroll-linked marquees — "TRANSFORMING IDEAS INTO DIGITAL
- *     EXCELLENCE", "AI RELIABILITY • EVAL HARNESSES •" and a third — sliding
- *     in alternating directions off scroll position. This is the exact pattern
- *     a reader called "criss crossing visuals ... a page scroll of doom", and
- *     it was removed from the homepage on 7 Dec for that reason.
- *   - Two stock PhotoCards captioned STRATEGY and ANALYTICS, zooming on hover.
- *     Neither depicts anything this business does.
- *   - Pricing cards in three neon colours, where the colour encoded nothing,
- *     and a "Most Popular" badge on one of six — a popularity claim on a
- *     business with one production client.
- *   - ✦ as the list bullet.
- *
- * THE DATA IS UNCHANGED. Every price, lead time, feature line and the whole
- * `pricingPlans` array were copied across verbatim; only the presentation was
- * rewritten. Two fields were dropped because nothing should render them again:
- * `color` (a neon token sitting in the data layer, which is how a palette
- * creeps back) and `featured`.
- *
- * ⚠️ THE ANCHORS ARE LOAD-BEARING. `#ai-reliability`, `#llm-sprint`,
- * `#ops-automation`, `#local-seo`, `#front-office` and `#embedded` are linked
- * from the site footer on every page. Rename one and you break six links
- * sitewide, silently — nothing in the build checks an in-page anchor.
- *
- * ⚠️ NO framer-motion, NO scroll-reveal. Same rule as the homepage: nothing
- * moves unless a person moves it. That makes this a SERVER component again,
- * which is why there is no 'use client' at the top.
- */
-
-export const metadata: Metadata = {
-    title: 'Services and Pricing | JAK Labs',
-    description:
-        'Published prices for AI reliability audits, LLM integration sprints, ops-automation builds and embedded engineering. Starts with a free 30-minute Operations Audit.',
-}
 
 // True and checkable. The previous set — 125+ projects, 150+ clients served,
 // 100% satisfaction — was invented, and a fabricated number is the cheapest
 // possible thing for a prospect to disprove.
 const stats = [
-    { value: '456', label: 'Michigan sites audited' },
-    { value: '7', label: 'Checks, free, no signup' },
-    { value: '1', label: 'Engineer on your project' },
-    { value: BUILD_RANGE_SHORT, label: 'Typical build' },
+    { value: '456', label: 'MICHIGAN SITES AUDITED' },
+    { value: '7', label: 'CHECKS, FREE, NO SIGNUP' },
+    { value: '1', label: 'ENGINEER ON YOUR PROJECT' },
+    { value: BUILD_RANGE_SHORT, label: 'TYPICAL BUILD' },
 ]
-
-/**
- * ⚠️ EVERY `subtitle` SAYS "one-time" AND "delivered in", AND BOTH WORDS ARE LOAD-BEARING.
- *
- * This read `$1,500 flat · about a week` until 2026-10-15, and a reader in a
- * Facebook group quoted it back as **"1500 / week (about)"** — he parsed the
- * middot as "per" and the duration as the billing period, then said the pricing
- * sounded "unsure and open to charging more". A one-off audit was being read as
- * a $6,000-a-month retainer.
- *
- * "flat" only denies HOURLY billing; it does not deny a RECURRING one, which is
- * the reading that actually happened. "one-time" denies it, and "delivered in"
- * re-labels the duration as a lead time instead of a billing period. Keep both
- * on every line, including the "From $X" ones — a range is not self-evidently
- * a total.
- *
- * The lesson generalises past this file: a price and a duration side by side
- * are read as a RATE unless something in between forbids it.
- */
 
 // Four service areas, each its own pillar. The hrefs are anchors into the
 // packages below rather than /services/<slug> pages — those never existed and
@@ -105,12 +47,20 @@ const services = [
     { id: 'embedded', title: 'Embedded Engineering', description: 'I join your team for a stretch and ship on your real systems. Forward-deployed, monthly, no recruiter.', href: '#embedded' },
 ]
 
+// The offers ladder: Audit → Build → Retainer. Prices are on the page on
+// purpose — the whole positioning rests on published pricing, and a prospect
+// who has to book a call to learn a number usually just leaves.
+//
+// Everything claimed here is something JD has actually shipped. The telehealth
+// platform is BUILT AND OWNED with no live tenant; it is never described as a
+// client engagement.
 const pricingPlans = [
     {
         id: 'ai-reliability',
         title: 'AI Reliability Audit',
         subtitle: subtitle(OFFERS.aiReliability),
         description: 'You have an AI feature in or near production and no way to know whether it is about to say something wrong.',
+        color: 'neon-cyan',
         features: [
             { category: 'What I review', items: ['Prompts, retrieval and data flow end to end', 'Failure modes — where it breaks and how quietly', 'What reaches a user without being checked'] },
             { category: 'What you get', items: ['An evaluation-harness design for your system', 'Retrieval-quality gate recommendations', 'A prioritised, plain-English fix list', 'A 45-minute walkthrough'] },
@@ -142,6 +92,7 @@ const pricingPlans = [
         title: 'Local SEO Audit',
         subtitle: subtitle(OFFERS.localSeo),
         description: 'You are a local business, you know people search for what you do, and you are not the one they find.',
+        color: 'neon-cyan',
         features: [
             { category: 'What I check', items: ['The technical floor — speed, mobile, whether Google can index you at all', 'Google Business Profile and the local pack, which is what actually ranks locally', 'Page structure and internal links — what your site says it is about', 'Whether a phone on a phone can tap to call you'] },
             { category: 'What you get', items: ['A prioritised fix list, worst-first, in plain English', 'The specific pages and the specific lines to change', 'A 45-minute walkthrough of why each one matters', 'Everything written so your own developer could do it'] },
@@ -154,6 +105,8 @@ const pricingPlans = [
         title: 'LLM Integration Sprint',
         subtitle: subtitle(OFFERS.llmSprint),
         description: 'You want a real AI feature — a chatbot, document processing, a copilot — and you have no AI engineer in-house.',
+        color: 'neon-pink',
+        featured: true,
         features: [
             { category: 'What gets built', items: ['One production-ready LLM feature, end to end', 'Integrated with your actual stack, not a sandbox', 'Deployed, documented, and handed over'] },
             { category: 'Built in from the start', items: ['Evaluation gates before anything reaches a user', 'Retrieval quality measured, not assumed', 'Controlled agent state — no unbounded loops'] },
@@ -166,6 +119,7 @@ const pricingPlans = [
         title: 'Ops-Automation Build',
         subtitle: subtitle(OFFERS.opsAutomation),
         description: 'Your team is drowning in manual work that a system should be doing. This is the build I did for my own business first.',
+        color: 'neon-purple',
         features: [
             { category: 'What gets automated', items: ['Lead intake → ticketing → scheduling → invoicing', 'Receipt and document OCR', 'QuickBooks / Plaid sync and clean books', 'The follow-up that only happens when someone remembers'] },
             { category: 'Built on your stack', items: ['Your tools where they work, replaced where they do not', 'AWS, Terraform-managed', 'Yours to keep — no platform lock-in'] },
@@ -179,6 +133,7 @@ const pricingPlans = [
         title: 'Front Office',
         subtitle: subtitle(OFFERS.frontOffice),
         description: 'The work your office does between jobs — answering, chasing, following up — happens whether or not anyone remembers it. This runs my own business.',
+        color: 'neon-purple',
         features: [
             { category: 'What gets handled', items: ['Every new enquiry picked up and answered', 'Every quote chased until there is an answer', 'Invoices followed up without you chasing them', 'Replies read and routed, not left sitting in an inbox'] },
             // ⚠️ THIS IS THE DIFFERENTIATOR AND IT IS A DECIDED POSITION, not copy.
@@ -196,6 +151,7 @@ const pricingPlans = [
         title: 'Embedded Engineering',
         subtitle: 'Monthly retainer · fractional',
         description: 'You need an engineer inside the business for a stretch — not a contractor lobbing code over a wall.',
+        color: 'neon-purple',
         features: [
             { category: 'How it works', items: ['I embed with your team for a defined period', 'I learn your domain and your data before I build', 'I ship on your real systems, and I support what I ship'] },
             { category: 'What it suits', items: ['A backlog nobody has time to own', 'An AI or automation project that keeps stalling', 'A team with real ops and no in-house AI engineering'] },
@@ -205,190 +161,312 @@ const pricingPlans = [
     },
 ]
 
+function ServiceRow({ service, index, hoveredService, setHoveredService, servicesInView }: { service: typeof services[0]; index: number; hoveredService: string | null; setHoveredService: (id: string | null) => void; servicesInView: boolean }) {
+    const rowRef = useRef(null)
+    const isInView = useInView(rowRef, { once: false, margin: '-40% 0px -40% 0px' })
+    const [isMobile, setIsMobile] = useState(false)
+    useEffect(() => { const checkMobile = () => setIsMobile(window.innerWidth < 768); checkMobile(); window.addEventListener('resize', checkMobile); return () => window.removeEventListener('resize', checkMobile) }, [])
+    const isActive = isMobile ? isInView : hoveredService === service.id
+
+    return (
+        <motion.div ref={rowRef} initial={{ opacity: 0, y: 20 }} animate={servicesInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.5, delay: index * 0.1 }}>
+            <Link href={service.href} onMouseEnter={() => setHoveredService(service.id)} onMouseLeave={() => setHoveredService(null)} className="block group">
+                <div className={`relative py-8 px-6 border-b border-white/10 transition-all duration-500 ease-out ${isActive ? 'bg-gradient-to-r from-neon-purple/20 via-neon-pink/10 to-transparent shadow-[0_0_60px_rgba(191,90,242,0.3)]' : 'bg-transparent'}`}>
+                    <div className={`absolute left-0 top-0 bottom-0 w-1 transition-all duration-500 ${isActive ? 'bg-gradient-to-b from-neon-purple via-neon-pink to-neon-cyan shadow-[0_0_20px_rgba(191,90,242,0.8)]' : 'bg-transparent'}`} />
+                    <div className="flex items-center justify-between">
+                        <div className="flex-1">
+                            <h3 className={`text-2xl md:text-3xl lg:text-4xl font-bold mb-2 transition-all duration-500 ${isActive ? 'text-white' : 'text-white/70'}`}>{service.title}</h3>
+                            <p className={`text-sm md:text-base max-w-2xl transition-all duration-500 ${isActive ? 'text-white/80' : 'text-white/40'}`}>{service.description}</p>
+                        </div>
+                        <div className={`ml-4 p-4 rounded-full transition-all duration-500 ${isActive ? 'bg-neon-purple shadow-[0_0_30px_rgba(191,90,242,0.6)] scale-110' : 'bg-white/5'}`}>
+                            <ArrowUpRight className={`w-6 h-6 md:w-8 md:h-8 transition-all duration-500 ${isActive ? 'text-white rotate-45' : 'text-white/40'}`} />
+                        </div>
+                    </div>
+                </div>
+            </Link>
+        </motion.div>
+    )
+}
+
+function PhotoCard({ image, label, isRight = false }: { image: string; label: string; isRight?: boolean }) {
+    const cardRef = useRef(null)
+    const isInView = useInView(cardRef, { once: false, margin: '-30% 0px -30% 0px' })
+    const [isHovered, setIsHovered] = useState(false)
+    const [isMobile, setIsMobile] = useState(false)
+    useEffect(() => { const checkMobile = () => setIsMobile(window.innerWidth < 768); checkMobile(); window.addEventListener('resize', checkMobile); return () => window.removeEventListener('resize', checkMobile) }, [])
+    const isActive = isMobile ? isInView : isHovered
+
+    return (
+        <motion.div ref={cardRef} initial={{ opacity: 0, x: isRight ? 50 : -50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="relative overflow-hidden cursor-pointer" onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)}>
+            <div className="relative aspect-[4/3] overflow-hidden">
+                <motion.div animate={{ scale: isActive ? 1.1 : 1 }} transition={{ duration: 0.6, ease: 'easeOut' as const }} className="absolute inset-0">
+                    <Image src={image} alt={label} fill className="object-cover" />
+                </motion.div>
+                <motion.div animate={{ opacity: isActive ? 0.3 : 0.6 }} transition={{ duration: 0.4 }} className="absolute inset-0 bg-black" />
+                <div className="absolute inset-0 flex items-center justify-center">
+                    <motion.h3 animate={{ scale: isActive ? 1.1 : 1, opacity: isActive ? 1 : 0.7 }} transition={{ duration: 0.4 }} className="text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-wider">{label}</motion.h3>
+                </div>
+                <motion.div animate={{ opacity: isActive ? 1 : 0 }} transition={{ duration: 0.4 }} className="absolute inset-0 shadow-[inset_0_0_60px_rgba(191,90,242,0.3)] pointer-events-none" />
+            </div>
+        </motion.div>
+    )
+}
+
+function PricingCard({ plan, index }: { plan: typeof pricingPlans[0]; index: number }) {
+    const cardRef = useRef(null)
+    const isInView = useInView(cardRef, { once: false, margin: '-20% 0px -20% 0px' })
+    const [isHovered, setIsHovered] = useState(false)
+    const [isMobile, setIsMobile] = useState(false)
+    useEffect(() => { const checkMobile = () => setIsMobile(window.innerWidth < 1024); checkMobile(); window.addEventListener('resize', checkMobile); return () => window.removeEventListener('resize', checkMobile) }, [])
+    const isActive = isMobile ? isInView : isHovered
+
+    const colorClasses = {
+        'neon-purple': { border: 'border-neon-purple/50', glow: 'shadow-[0_0_60px_rgba(191,90,242,0.3)]', text: 'text-neon-purple', bg: 'bg-neon-purple' },
+        'neon-pink': { border: 'border-neon-pink/50', glow: 'shadow-[0_0_60px_rgba(255,45,146,0.3)]', text: 'text-neon-pink', bg: 'bg-neon-pink' },
+        'neon-cyan': { border: 'border-neon-cyan/50', glow: 'shadow-[0_0_60px_rgba(0,255,255,0.3)]', text: 'text-neon-cyan', bg: 'bg-neon-cyan' },
+    }
+    const colors = colorClasses[plan.color as keyof typeof colorClasses]
+
+    return (
+        <motion.div id={plan.id} ref={cardRef} initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: index * 0.15 }} onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)} className={`relative rounded-2xl border transition-all duration-500 bg-secondary/50 ${isActive ? `${colors.border} ${colors.glow} scale-[1.02]` : 'border-white/10'} ${plan.featured ? 'lg:-mt-4 lg:mb-4' : ''}`}>
+            {plan.featured && <div className={`absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full ${colors.bg} text-white text-sm font-medium`}>Most Popular</div>}
+            <div className="p-6 md:p-8">
+                <div className="text-center mb-6 pb-6 border-b border-white/10">
+                    <h3 className={`text-2xl md:text-3xl font-bold mb-2 transition-colors duration-300 ${isActive ? colors.text : 'text-white'}`}>{plan.title}</h3>
+                    <p className="text-sm text-white/50 uppercase tracking-wider mb-3">{plan.subtitle}</p>
+                    <p className="text-white/60 text-sm">{plan.description}</p>
+                </div>
+                <div className="space-y-6 mb-8">
+                    {plan.features.map((feature, idx) => (
+                        <div key={idx}>
+                            <h4 className={`font-semibold mb-3 ${colors.text}`}>{feature.category}</h4>
+                            <ul className="space-y-2">
+                                {feature.items.map((item, itemIdx) => (
+                                    <li key={itemIdx} className="flex items-start gap-2 text-sm text-white/70"><span className={`mt-1 ${colors.text}`}>✦</span>{item}</li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))}
+                </div>
+                <Link href="/contact" className={`block w-full py-4 rounded-xl font-medium text-center transition-all duration-300 ${isActive ? `${colors.bg} text-white shadow-lg` : 'bg-white/5 text-white hover:bg-white/10'}`}>Start with the free Operations Audit</Link>
+            </div>
+        </motion.div>
+    )
+}
+
+function PricingSection() {
+    const textRef = useRef(null)
+    const { scrollYProgress } = useScroll({ target: textRef, offset: ['start end', 'end start'] })
+    const text1X = useTransform(scrollYProgress, [0, 1], [-200, 200])
+    const text2X = useTransform(scrollYProgress, [0, 1], [200, -200])
+    const text3X = useTransform(scrollYProgress, [0, 1], [-100, 100])
+
+    return (
+        <section className="section-padding overflow-hidden">
+            <div ref={textRef} className="mb-16 space-y-2">
+                <motion.div style={{ x: text1X }} className="whitespace-nowrap"><span className="text-5xl md:text-7xl lg:text-8xl font-bold text-white/10">AI RELIABILITY • EVAL HARNESSES • RETRIEVAL GATES •</span></motion.div>
+                <motion.div style={{ x: text2X }} className="whitespace-nowrap"><span className="text-5xl md:text-7xl lg:text-8xl font-bold text-gradient-neon">LLM FEATURES • OPS AUTOMATION • EMBEDDED •</span></motion.div>
+                <motion.div style={{ x: text3X }} className="whitespace-nowrap"><span className="text-5xl md:text-7xl lg:text-8xl font-bold text-white/10">SHIPPED • MEASURED • YOURS TO KEEP •</span></motion.div>
+            </div>
+            <div className="container-custom">
+                <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="text-center mb-16">
+                    <p className="subheading mb-4">TAILORED SOLUTIONS</p>
+                    <h2 className="heading-lg mb-4">My <span className="text-gradient-neon">Service Packages</span></h2>
+                    <p className="text-white/60 max-w-2xl mx-auto">Every niche has different needs. I start with a free 30-minute Operations Audit — I walk your site and your process the way a customer would, and create a custom solution that drives real results.</p>
+                </motion.div>
+                <div className="grid md:grid-cols-2 gap-6 lg:gap-8" id="packages">
+                    {pricingPlans.map((plan, index) => (<PricingCard key={plan.id} plan={plan} index={index} />))}
+                </div>
+                <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.3 }} className="text-center mt-12 p-6 rounded-2xl bg-secondary/50 border border-white/10">
+                    <p className="text-white/80 mb-2"><span className="text-neon-purple font-semibold">Strategy Note:</span> Software should be the last resort, not the first.</p>
+                    <p className="text-white/60 text-sm">Instead of one-size-fits-all packages, I start by finding out whether you need software at all, and what it would actually cost. If a reminder and a template solve it, that is what I will tell you. Otherwise we scope the real needs and build a custom solution that actually moves the needle for your business.</p>
+                </motion.div>
+            </div>
+        </section>
+    )
+}
+
+function StrategyAnalyticsSection() {
+    const textRef = useRef(null)
+    const { scrollYProgress } = useScroll({ target: textRef, offset: ['start end', 'end start'] })
+    const textX = useTransform(scrollYProgress, [0, 1], [200, -200])
+
+    return (
+        <section className="section-padding bg-secondary/30">
+            <div className="container-custom">
+                <div className="grid md:grid-cols-2 gap-4 md:gap-8 mb-16">
+                    <PhotoCard image="/images/strategy.jpg" label="STRATEGY" isRight={false} />
+                    <PhotoCard image="/images/analytics.jpg" label="ANALYTICS" isRight={true} />
+                </div>
+                <div ref={textRef} className="overflow-hidden py-16">
+                    <motion.div style={{ x: textX }} className="whitespace-nowrap">
+                        <h2 className="text-4xl md:text-6xl lg:text-7xl font-bold">
+                            <span className="text-white/90">TRANSFORMING IDEAS INTO </span>
+                            <span className="text-gradient-neon">DIGITAL EXCELLENCE</span>
+                            <span className="text-white/90"> — WHERE STRATEGY MEETS </span>
+                            <span className="text-gradient-neon">INNOVATION</span>
+                        </h2>
+                    </motion.div>
+                </div>
+            </div>
+        </section>
+    )
+}
+
 export default function ServicesPage() {
+    const heroRef = useRef(null)
+    const statsRef = useRef(null)
+    const teamRef = useRef<HTMLDivElement>(null)
+    const servicesRef = useRef(null)
+    const heroInView = useInView(heroRef, { once: true })
+    const statsInView = useInView(statsRef, { once: true, margin: '-100px' })
+    const servicesInView = useInView(servicesRef, { once: true, margin: '-100px' })
+    const { scrollYProgress } = useScroll({ target: teamRef, offset: ['start end', 'end start'] })
+    const teamY = useTransform(scrollYProgress, [0, 1], ['-10%', '10%'])
+    const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
+    const [hoveredService, setHoveredService] = useState<string | null>(null)
+
+    useEffect(() => {
+        const handleMouseMove = (e: MouseEvent) => { setMousePosition({ x: (e.clientX / window.innerWidth - 0.5) * 20, y: (e.clientY / window.innerHeight - 0.5) * 20 }) }
+        window.addEventListener('mousemove', handleMouseMove)
+        return () => window.removeEventListener('mousemove', handleMouseMove)
+    }, [])
+
     return (
         <>
-            {/* ---- Hero: an argument, not a word in a glow ---- */}
-            <section className="relative overflow-hidden bg-[#07070b]">
-                <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -left-[12%] -top-[30%] h-[62rem] w-[62rem] rounded-full opacity-[0.55]"
-                    style={{
-                        background:
-                            'radial-gradient(closest-side, rgba(124,58,237,0.28), rgba(124,58,237,0.09) 55%, transparent 78%)',
-                    }}
-                />
-                <div className="container-custom relative z-10 pb-14 pt-20 md:pb-20 md:pt-32">
-                    <div className="max-w-3xl">
-                        <span className="eyebrow">Services</span>
-                        <h1 className="mt-4 font-heading text-[2.6rem] font-bold leading-[1.04] tracking-tight text-white sm:text-5xl lg:text-[3.9rem]">
-                            Published prices, so you can rule me out{' '}
-                            <span className="text-primary">without a call</span>
-                        </h1>
-                        <p className="mt-6 max-w-xl text-base leading-relaxed text-white/55 sm:text-lg">
-                            Most shops make you book a call to hear a number. Every price below is on
-                            the page. Start with the free Operations Audit — thirty minutes, no
-                            charge — and the scope comes out of what it finds.
-                        </p>
-                        <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-                            <Link href="/contact" className="btn-primary">
-                                Book the free audit
-                                <ArrowRight className="h-4 w-4" />
-                            </Link>
-                            <Link href="#packages" className="btn-secondary">
-                                Jump to the prices
-                            </Link>
+            {/* Hero Section with gradient background and floating neon orbs */}
+            <section ref={heroRef} className="relative h-[70vh] min-h-[500px] flex items-center justify-center overflow-hidden">
+                {/* Animated background gradient - matches homepage */}
+                <div className="absolute inset-0 bg-gradient-to-br from-background via-secondary to-background" />
+
+                {/* Floating neon orbs */}
+                <div className="absolute inset-0 overflow-hidden">
+                    <motion.div
+                        animate={{ x: [0, 30, 0], y: [0, -20, 0] }}
+                        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+                        className="absolute top-1/4 left-1/4 w-96 h-96 bg-neon-purple/20 rounded-full blur-2xl"
+                    />
+                    <motion.div
+                        animate={{ x: [0, -20, 0], y: [0, 30, 0] }}
+                        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+                        className="absolute top-1/3 right-1/4 w-80 h-80 bg-neon-pink/20 rounded-full blur-2xl"
+                    />
+                    <motion.div
+                        animate={{ x: [0, 25, 0], y: [0, 25, 0] }}
+                        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+                        className="absolute bottom-1/4 right-1/3 w-72 h-72 bg-neon-cyan/15 rounded-full blur-2xl"
+                    />
+                </div>
+
+                {/* Grid pattern overlay */}
+                <div className="absolute inset-0 bg-[linear-gradient(rgba(168,85,247,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(168,85,247,0.03)_1px,transparent_1px)] bg-[size:50px_50px]" />
+
+                <div className="container-custom relative z-10">
+                    <div className="max-w-4xl mx-auto text-center">
+                        <motion.p initial={{ opacity: 0, y: 20 }} animate={heroInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.6 }} className="subheading mb-4">WHAT WE DO</motion.p>
+
+                        {/* OUR SERVICES title with gradient color and pulsing glow */}
+                        <motion.h1
+                            initial={{ opacity: 0, y: 30 }}
+                            animate={heroInView ? {
+                                opacity: 1,
+                                y: 0,
+                                textShadow: [
+                                    "0 0 20px rgba(168,85,247,0.5), 0 0 40px rgba(168,85,247,0.3), 0 0 60px rgba(168,85,247,0.2)",
+                                    "0 0 40px rgba(168,85,247,0.8), 0 0 80px rgba(168,85,247,0.5), 0 0 120px rgba(168,85,247,0.3)",
+                                    "0 0 20px rgba(168,85,247,0.5), 0 0 40px rgba(168,85,247,0.3), 0 0 60px rgba(168,85,247,0.2)"
+                                ]
+                            } : {}}
+                            transition={{
+                                duration: 0.6,
+                                delay: 0.1,
+                                textShadow: {
+                                    duration: 2,
+                                    repeat: Infinity,
+                                    ease: "easeInOut"
+                                }
+                            }}
+                            className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight"
+                        >
+                            <span className="text-gradient-neon">OUR SERVICES</span>
+                        </motion.h1>
+                    </div>
+                </div>
+            </section>
+
+            <section ref={statsRef} className="py-16 border-b border-white/10">
+                <div className="container-custom">
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+                        {stats.map((stat, index) => (
+                            <motion.div key={index} initial={{ opacity: 0, y: 20 }} animate={statsInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.5, delay: index * 0.1 }} className="text-center">
+                                <div className="text-4xl md:text-5xl font-bold text-white mb-2">{stat.value}</div>
+                                <div className="text-xs md:text-sm text-white/50 tracking-wider">{stat.label}</div>
+                            </motion.div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            <section className="section-padding">
+                <div className="container-custom">
+                    <div className="grid lg:grid-cols-2 gap-16 items-center">
+                        <div className="text-center lg:text-left">
+                            <motion.h2 initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-8">BUILD BRAND AND UNLOCKING <span className="text-gradient-neon">YOUR BUSINESS POTENTIALS</span></motion.h2>
+                            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.2 }} className="flex justify-center lg:justify-start">
+                                <Link href="/contact" className="btn-primary group">VIEW MORE SERVICES<ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" /></Link>
+                            </motion.div>
+                        </div>
+                        <div ref={teamRef} className="relative overflow-hidden rounded-2xl h-[400px] md:h-[500px]">
+                            <motion.div style={{ y: teamY, x: mousePosition.x }} className="absolute inset-0">
+                                <Image src="/images/team-working.jpg" alt="Team collaborating" fill className="object-cover scale-110" />
+                            </motion.div>
+                            <div className="absolute inset-0 bg-gradient-to-t from-background/30 to-transparent" />
                         </div>
                     </div>
                 </div>
             </section>
 
-            {/* ---- The registered facts ---- */}
-            <section className="border-y border-white/[0.07] bg-[#07070b]">
-                <div className="container-custom">
-                    <dl className="grid grid-cols-2 gap-px bg-white/[0.07] sm:grid-cols-4">
-                        {stats.map((s) => (
-                            <div key={s.label} className="bg-[#07070b] px-4 py-7 sm:py-9">
-                                <dd className="font-heading text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                                    {s.value}
-                                </dd>
-                                <dt className="mt-1.5 text-xs text-white/40 sm:text-sm">{s.label}</dt>
-                            </div>
-                        ))}
-                    </dl>
-                </div>
+            <section className="py-8 overflow-hidden border-y border-white/10">
+                <motion.div animate={{ x: [0, -1500] }} transition={{ duration: 25, repeat: Infinity, ease: 'linear' }} className="whitespace-nowrap flex gap-8">
+                    {[...Array(10)].map((_, i) => (
+                        <span key={i} className="text-2xl md:text-3xl font-bold tracking-widest flex items-center gap-8">
+              <span className="text-neon-purple">DIGITAL MARKETING</span><span className="text-white/30">•</span>
+              <span className="text-neon-pink">APP DEVELOPMENT</span><span className="text-white/30">•</span>
+              <span className="text-neon-cyan">CONSULTING</span><span className="text-white/30">•</span>
+              <span className="text-neon-blue">TECHNOLOGY</span><span className="text-white/30">•</span>
+            </span>
+                    ))}
+                </motion.div>
             </section>
 
-            {/* ---- What I do, as an index into the prices below ---- */}
-            <section className="bg-[#07070b] py-12 md:py-24">
+            <section ref={servicesRef} className="section-padding">
                 <div className="container-custom">
-                    <div className="max-w-2xl">
-                        <span className="eyebrow">The work</span>
-                        <h2 className="heading-lg mt-4">Six things, and what each one is for</h2>
-                    </div>
-                    <ul className="mt-10 divide-y divide-white/[0.07] border-y border-white/[0.07]">
-                        {services.map((s, i) => (
-                            <li key={s.id}>
-                                <Link
-                                    href={s.href}
-                                    className="group grid gap-2 py-6 sm:grid-cols-[auto_1fr_auto] sm:items-baseline sm:gap-6"
-                                >
-                                    <span aria-hidden="true" className="index-num">
-                                        {String(i + 1).padStart(2, '0')}
-                                    </span>
-                                    <div>
-                                        <h3 className="font-heading text-xl font-semibold text-white transition-colors group-hover:text-primary-light sm:text-[1.35rem]">
-                                            {s.title}
-                                        </h3>
-                                        <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-white/50">
-                                            {s.description}
-                                        </p>
-                                    </div>
-                                    <ArrowUpRight className="hidden h-4 w-4 text-white/25 transition-colors group-hover:text-primary sm:block" />
-                                </Link>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-            </section>
-
-            {/* ---- The prices ---- */}
-            <section id="packages" className="border-t border-white/[0.07] bg-[#07070b] py-12 md:py-24">
-                <div className="container-custom">
-                    <div className="max-w-2xl">
-                        <span className="eyebrow">Pricing</span>
-                        <h2 className="heading-lg mt-4">What each one costs</h2>
-                        <p className="standfirst mt-5">
-                            Every engagement starts with the free 30-minute Operations Audit. I walk
-                            your process the way a customer would, and the scope comes out of what
-                            that finds.
-                        </p>
-                    </div>
-
-                    <div className="mt-10 grid gap-px bg-white/[0.07] md:grid-cols-2">
-                        {pricingPlans.map((plan) => (
-                            <article
-                                key={plan.id}
-                                id={plan.id}
-                                className="scroll-mt-24 bg-[#0a0a10] p-6 sm:p-8"
-                            >
-                                <h3 className="font-heading text-2xl font-bold tracking-tight text-white">
-                                    {plan.title}
-                                </h3>
-                                <p className="mt-1.5 text-sm font-medium text-primary">
-                                    {plan.subtitle}
-                                </p>
-                                <p className="mt-4 text-sm leading-relaxed text-white/55">
-                                    {plan.description}
-                                </p>
-
-                                <div className="mt-7 space-y-6">
-                                    {plan.features.map((feature) => (
-                                        <div key={feature.category}>
-                                            <h4 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/35">
-                                                {feature.category}
-                                            </h4>
-                                            <ul className="mt-2.5 space-y-2">
-                                                {feature.items.map((item) => (
-                                                    <li
-                                                        key={item}
-                                                        className="border-l border-white/[0.09] pl-3 text-sm leading-relaxed text-white/65"
-                                                    >
-                                                        {item}
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        </div>
-                                    ))}
-                                </div>
-
-                                <Link
-                                    href="/contact"
-                                    className="group mt-8 inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-primary-light"
-                                >
-                                    Start with the free Operations Audit
-                                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                                </Link>
-                            </article>
-                        ))}
-                    </div>
-
-                    {/* ⚠️ THE MOST DIFFERENTIATED SENTENCE ON THE PAGE. Kept verbatim.
-                        Everything else here is a price; this is the only part that
-                        tells a reader what I will not sell them. */}
-                    <div className="mt-10 rounded-xl border border-primary/20 bg-primary/[0.04] p-6 sm:p-8">
-                        <h2 className="font-heading text-xl font-bold text-white sm:text-2xl">
-                            Software should be the last resort, not the first
-                        </h2>
-                        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-white/60 sm:text-base">
-                            Instead of one-size-fits-all packages, I start by finding out whether you
-                            need software at all, and what it would actually cost. If a reminder and a
-                            template solve it, that is what I will tell you. Otherwise we scope the
-                            real need and build it.
-                        </p>
+                    <motion.div initial={{ opacity: 0, y: 30 }} animate={servicesInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.6 }} className="mb-16 text-center">
+                        <p className="subheading mb-4">WHAT WE OFFER</p>
+                        <h2 className="heading-lg">My <span className="text-gradient-neon">Services</span></h2>
+                    </motion.div>
+                    <div className="space-y-0">
+                        {services.map((service, index) => (<ServiceRow key={service.id} service={service} index={index} hoveredService={hoveredService} setHoveredService={setHoveredService} servicesInView={servicesInView} />))}
                     </div>
                 </div>
             </section>
 
-            {/* ---- The ask ---- */}
-            <section className="border-t border-white/[0.07] bg-[#07070b] py-12 md:py-24">
+            <StrategyAnalyticsSection />
+            <PricingSection />
+
+            <section className="section-padding bg-secondary/30">
                 <div className="container-custom">
-                    <div className="max-w-2xl">
-                        <span className="eyebrow">Next step</span>
-                        <h2 className="heading-lg mt-4">Start with the free Operations Audit</h2>
-                        <p className="standfirst mt-5">
-                            Thirty minutes, no charge and no deck. If none of the work above is worth
-                            doing for you, I will say so.
-                        </p>
-                        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                            <Link href="/contact" className="btn-primary">
-                                Book the audit
-                                <ArrowRight className="h-4 w-4" />
-                            </Link>
-                            <Link href="/website-audit" className="btn-secondary">
-                                Check my website free
-                            </Link>
-                        </div>
+                    <div className="text-center max-w-3xl mx-auto">
+                        <motion.h2 initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="heading-lg mb-6">Ready to Transform <span className="text-gradient-neon">Your Business</span>?</motion.h2>
+                        <motion.p initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.1 }} className="text-white/60 text-lg mb-8">Let&apos;s discuss how I can help, and what it would cost.</motion.p>
+                        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.2 }} className="flex flex-wrap justify-center gap-4">
+                            <Link href="/contact" className="btn-primary group">Get in Touch<ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" /></Link>
+                            {/* The pillar page. Linked from here because someone reading the
+                                price ladder and not seeing themselves in it is exactly who
+                                that page is written for — the owner who wants AI doing a job
+                                rather than a named engagement. */}
+                            <Link href="/ai-for-small-business" className="btn-secondary group">AI for small business<ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" /></Link>
+                        </motion.div>
                     </div>
                 </div>
             </section>

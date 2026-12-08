@@ -9,10 +9,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // One surface colour for the whole site. The homepage sections painted
-        // #07070b over a #0a0a0f body, so every other page sat a shade lighter
-        // than the one it linked to. 8 Dec 2026.
-        background: '#07070b',
+        background: '#0a0a0f',
         foreground: '#ffffff',
         primary: {
           DEFAULT: '#a855f7', // Neon purple
@@ -35,18 +32,12 @@ const config: Config = {
           DEFAULT: '#71717a',
           foreground: '#a1a1aa',
         },
-        // ⚠️ THE `neon` PALETTE WAS DELETED 8 Dec 2026 — purple #bf5af2, pink
-        // #ff2d92, cyan #00ffff, blue #0088ff. It is recorded here rather than
-        // only in git because the point is that it must not come back.
-        //
-        // It could not be removed on 7 Dec when the homepage was rebuilt: 14
-        // other pages still referenced it, so deleting it then would have
-        // silently dropped colours across the site (Tailwind emits nothing for
-        // an unknown token — no error, just a page that renders slightly
-        // wrong). It went only once a sweep confirmed ZERO references in src.
-        //
-        // Four accent hues meant colour encoded nothing. The site now has one
-        // accent, `primary`, and emphasis comes from size, weight and space.
+        neon: {
+          purple: '#bf5af2',
+          pink: '#ff2d92',
+          cyan: '#00ffff',
+          blue: '#0088ff',
+        },
     },
       fontFamily: {
         sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],

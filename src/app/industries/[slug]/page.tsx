@@ -82,7 +82,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
       <section className="pt-32 pb-16">
         <div className="container-custom">
           <div className="max-w-3xl">
-            <Link href="/industries" className="subheading mb-4 inline-block hover:text-primary-light">
+            <Link href="/industries" className="subheading mb-4 inline-block hover:text-neon-pink">
               ← Industries
             </Link>
             <h1 className="heading-xl mb-6">{ind.headline}</h1>
@@ -95,7 +95,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
       {ind.proof && (
         <section className="py-12 bg-secondary/30">
           <div className="container-custom">
-            <div className="max-w-3xl border-l-2 border-primary pl-6">
+            <div className="max-w-3xl border-l-2 border-neon-purple pl-6">
               <p className="text-xs uppercase tracking-wide text-white/40 mb-2">
                 What I can actually show you
               </p>
@@ -114,7 +114,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
           <div className="grid md:grid-cols-3 gap-8">
             {ind.builds.map((b, i) => (
               <div key={b.title} className="border-t border-white/10 pt-6">
-                <span className="text-sm text-primary font-mono">
+                <span className="text-sm text-neon-purple font-mono">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <h3 className="text-xl font-semibold mt-2 mb-3">{b.title}</h3>
@@ -174,7 +174,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
               <Link
                 key={o.slug}
                 href={`/industries/${o.slug}`}
-                className="rounded-full border border-white/10 px-4 py-2 text-sm text-white/60 hover:border-primary/50 hover:text-white transition-colors"
+                className="rounded-full border border-white/10 px-4 py-2 text-sm text-white/60 hover:border-neon-purple/50 hover:text-white transition-colors"
               >
                 {o.name}
               </Link>

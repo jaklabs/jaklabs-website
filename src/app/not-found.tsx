@@ -35,11 +35,11 @@ export default function NotFound() {
       {/* Same ambient wash the hero uses, so this reads as part of the site. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/20 blur-[120px]"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-neon-purple/20 blur-[120px]"
       />
 
       <div className="relative mx-auto max-w-2xl text-center">
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
+        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-neon-purple">
           404
         </p>
 
@@ -57,11 +57,11 @@ export default function NotFound() {
             <Link
               key={r.href}
               href={r.href}
-              className="group rounded-xl border border-white/10 bg-white/5 p-4 text-left transition-all duration-300 hover:border-primary/50 hover:bg-white/10"
+              className="group rounded-xl border border-white/10 bg-white/5 p-4 text-left transition-all duration-300 hover:border-neon-purple/50 hover:bg-white/10"
             >
               <span className="flex items-center justify-between text-base font-semibold text-white">
                 {r.label}
-                <ArrowRight className="h-4 w-4 text-primary opacity-0 transition-opacity group-hover:opacity-100" />
+                <ArrowRight className="h-4 w-4 text-neon-purple opacity-0 transition-opacity group-hover:opacity-100" />
               </span>
               <span className="mt-1 block text-sm text-white/50">{r.hint}</span>
             </Link>
@@ -70,7 +70,7 @@ export default function NotFound() {
 
         <p className="mt-10 text-sm text-white/40">
           Looking for something specific?{' '}
-          <Link href="/contact" className="text-primary underline-offset-4 hover:underline">
+          <Link href="/contact" className="text-neon-purple underline-offset-4 hover:underline">
             Ask me directly
           </Link>
           .

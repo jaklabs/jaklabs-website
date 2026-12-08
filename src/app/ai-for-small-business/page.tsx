@@ -163,7 +163,7 @@ export default function AiForSmallBusinessPage() {
               Independently owned businesses with real customers and not enough hours — the
               restaurant, the shop, the plumber, the machine shop, the clinic, the agency with
               eleven people. If you are venture-funded or you already employ engineers, you want{' '}
-              <Link href="/engineering" className="text-primary hover:text-primary-light">
+              <Link href="/engineering" className="text-neon-purple hover:text-neon-pink">
                 /engineering
               </Link>{' '}
               instead, which is a different and more honest page for you.
@@ -186,12 +186,12 @@ export default function AiForSmallBusinessPage() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {PROOF.map((p) => (
               <div key={p.fact} className="border-t border-white/10 pt-6">
-                <div className="text-2xl font-semibold text-primary mb-2">{p.value}</div>
+                <div className="text-2xl font-semibold text-neon-purple mb-2">{p.value}</div>
                 <p className="text-sm text-white/60">{p.claim}</p>
               </div>
             ))}
           </div>
-          <div className="mt-12 max-w-3xl border-l-2 border-primary/50 pl-6">
+          <div className="mt-12 max-w-3xl border-l-2 border-neon-pink/50 pl-6">
             <div className="text-xl font-semibold mb-2">{CLAIM_GAP.value}</div>
             <p className="text-white/70">{CLAIM_GAP.claim}</p>
             <p className="text-sm text-white/40 mt-3">
@@ -209,7 +209,7 @@ export default function AiForSmallBusinessPage() {
           <div className="space-y-8 max-w-3xl">
             {PROCESS.map((s, i) => (
               <div key={s.title} className="flex gap-6">
-                <span className="text-sm text-primary font-mono pt-1 shrink-0">
+                <span className="text-sm text-neon-purple font-mono pt-1 shrink-0">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <div>
@@ -247,7 +247,7 @@ export default function AiForSmallBusinessPage() {
               <span className="text-xs uppercase tracking-wide text-white/40">
                 A free workshop and seats
               </span>
-              <span className="text-xs uppercase tracking-wide text-primary">
+              <span className="text-xs uppercase tracking-wide text-neon-purple">
                 A done-with-you build
               </span>
             </div>
@@ -264,7 +264,7 @@ export default function AiForSmallBusinessPage() {
                   <p className="text-sm text-white/55">{row.workshop}</p>
                 </div>
                 <div>
-                  <span className="md:hidden block text-xs uppercase tracking-wide text-primary mb-1">
+                  <span className="md:hidden block text-xs uppercase tracking-wide text-neon-purple mb-1">
                     A done-with-you build
                   </span>
                   <p className="text-sm text-white/80">{row.build}</p>
@@ -282,7 +282,7 @@ export default function AiForSmallBusinessPage() {
             step and you deserve to know the difference between it and what I sell.{' '}
             <a
               href={OPENWORKS.source}
-              className="underline hover:text-primary"
+              className="underline hover:text-neon-purple"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -338,9 +338,9 @@ export default function AiForSmallBusinessPage() {
               <Link
                 key={c.slug}
                 href={`/ai-for-small-business/${c.slug}`}
-                className="group block rounded-xl border border-white/10 p-6 hover:border-primary/50 transition-colors"
+                className="group block rounded-xl border border-white/10 p-6 hover:border-neon-purple/50 transition-colors"
               >
-                <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">
+                <h3 className="font-semibold mb-2 group-hover:text-neon-purple transition-colors">
                   {c.name}
                 </h3>
                 <p className="text-xs text-white/40 mb-3">{c.area}</p>

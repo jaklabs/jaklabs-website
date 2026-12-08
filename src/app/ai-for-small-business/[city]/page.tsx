@@ -167,7 +167,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
           <div className="max-w-3xl">
             <Link
               href="/ai-for-small-business"
-              className="subheading mb-4 inline-block hover:text-primary-light"
+              className="subheading mb-4 inline-block hover:text-neon-pink"
             >
               ← AI for small business
             </Link>
@@ -221,7 +221,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
       <section className="py-16 bg-secondary/30">
         <div className="container-custom">
           <div className="grid md:grid-cols-2 gap-10 max-w-5xl">
-            <div className="border-l-2 border-primary pl-6">
+            <div className="border-l-2 border-neon-purple pl-6">
               <p className="text-xs uppercase tracking-wide text-white/40 mb-2">
                 How I deliver in {c.name}
               </p>
@@ -259,11 +259,11 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
             </div>
             <p className="text-white/70 mb-8">
               You own what I build, and there is no per-seat fee for it.{' '}
-              <Link href="/ai-for-small-business" className="text-primary hover:text-primary-light">
+              <Link href="/ai-for-small-business" className="text-neon-purple hover:text-neon-pink">
                 How the engagement works
               </Link>{' '}
               ·{' '}
-              <Link href="/services" className="text-primary hover:text-primary-light">
+              <Link href="/services" className="text-neon-purple hover:text-neon-pink">
                 every published price
               </Link>
             </p>
@@ -309,7 +309,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
               <Link
                 key={o.slug}
                 href={`/ai-for-small-business/${o.slug}`}
-                className="rounded-full border border-white/10 px-4 py-2 text-sm text-white/60 hover:border-primary/50 hover:text-white transition-colors"
+                className="rounded-full border border-white/10 px-4 py-2 text-sm text-white/60 hover:border-neon-purple/50 hover:text-white transition-colors"
               >
                 {o.name}
               </Link>

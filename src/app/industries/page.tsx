@@ -69,19 +69,19 @@ export default function IndustriesPage() {
               <Link
                 key={ind.slug}
                 href={`/industries/${ind.slug}`}
-                className="group block rounded-2xl border border-white/10 bg-background/40 p-8 hover:border-primary/50 transition-colors"
+                className="group block rounded-2xl border border-white/10 bg-background/40 p-8 hover:border-neon-purple/50 transition-colors"
               >
-                <h2 className="text-2xl font-semibold mb-3 group-hover:text-primary transition-colors">
+                <h2 className="text-2xl font-semibold mb-3 group-hover:text-neon-purple transition-colors">
                   {ind.name}
                 </h2>
                 <p className="text-sm text-white/50 mb-4">{ind.includes}</p>
                 <p className="text-white/70 mb-4">{ind.pain}</p>
                 {ind.proof && (
-                  <p className="text-sm text-primary/90 border-l-2 border-primary/40 pl-4">
+                  <p className="text-sm text-neon-purple/90 border-l-2 border-neon-purple/40 pl-4">
                     {ind.proof}
                   </p>
                 )}
-                <span className="inline-block mt-6 text-sm text-primary">
+                <span className="inline-block mt-6 text-sm text-neon-purple">
                   What I build for {ind.name.toLowerCase()} →
                 </span>
               </Link>
@@ -103,9 +103,9 @@ export default function IndustriesPage() {
               <Link
                 key={ind.slug}
                 href={`/industries/${ind.slug}`}
-                className="group block rounded-xl border border-white/10 p-6 hover:border-primary/50 transition-colors"
+                className="group block rounded-xl border border-white/10 p-6 hover:border-neon-purple/50 transition-colors"
               >
-                <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">
+                <h3 className="font-semibold mb-2 group-hover:text-neon-purple transition-colors">
                   {ind.name}
                 </h3>
                 <p className="text-xs text-white/40 mb-3">{ind.includes}</p>
@@ -173,7 +173,7 @@ export default function IndustriesPage() {
               Looking for AI specifically, rather than a category?{' '}
               <Link
                 href="/ai-for-small-business"
-                className="text-primary hover:text-primary-light"
+                className="text-neon-purple hover:text-neon-pink"
               >
                 AI for small business
               </Link>{' '}

@@ -20,7 +20,7 @@ export default function Loading() {
       <div className="w-full max-w-2xl">
         <span className="sr-only">Loading…</span>
         <div className="animate-pulse space-y-5" aria-hidden="true">
-          <div className="h-3 w-24 rounded bg-primary/30" />
+          <div className="h-3 w-24 rounded bg-neon-purple/30" />
           <div className="h-10 w-3/4 rounded bg-white/10" />
           <div className="h-10 w-1/2 rounded bg-white/10" />
           <div className="space-y-3 pt-4">

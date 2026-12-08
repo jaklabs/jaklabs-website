@@ -54,7 +54,10 @@ export function Lanyard({
 }) {
     const wrapRef = useRef<HTMLDivElement>(null)
     const badgeRef = useRef<HTMLDivElement>(null)
-    const pathRef = useRef<SVGPathElement>(null)
+    const strapLRef = useRef<SVGPathElement>(null)
+    const strapRRef = useRef<SVGPathElement>(null)
+    /** Where the two straps leave the top edge. Set by `build`, read by `paint`. */
+    const anchors = useRef({ lx: 0, rx: 0 })
     /** The same curve again, unstroked — `textPath` needs a path of its own to run along. */
     const textGuideRef = useRef<SVGPathElement>(null)
 
@@ -80,16 +83,33 @@ export function Lanyard({
     const [strapW, setStrapW] = useState(17)
 
     /** Build the chain hanging from the anchor, with a small lean so it has somewhere to settle from. */
-    const build = useCallback((w: number, h: number) => {
+    const build = useCallback((w: number, h: number, badgeH: number) => {
         const anchorX = w * 0.5
-        // ⚠️ THE ROPE IS A FRACTION OF THE WRAPPER, SO IT DOES NOT SURVIVE A SIZE
-        // CHANGE BY ITSELF. At 0.46 on the 268px phone wrapper the rope came out
-        // at 123px and the badge — about 190px tall — hung 45px past the bottom,
-        // straight over the "Drag the badge" hint, which is the one line telling
-        // a touch visitor the thing is interactive at all. The badge must END
-        // inside the wrapper, so the phone ratio is set from the badge height
-        // rather than copied from the desktop one.
-        const ropeLen = w < 420 ? Math.max(56, h * 0.24) : Math.max(120, h * 0.46)
+        // ⚠️ TWO STRAPS, ONE ROPE. The physics stays a single chain from the centre
+        // — it is what decides where the badge is and how it is angled. The two
+        // straps are DRAWN from these spread anchors down to wherever that chain
+        // ends, which is why a hard throw still looks right: both straps follow the
+        // same clip. Simulating two ropes would need a constraint joining them at
+        // the badge and buys nothing visible.
+        const spread = Math.min(w * 0.17, 170)
+        anchors.current = { lx: anchorX - spread, rx: anchorX + spread }
+        // ⚠️ THE ROPE IS MEASURED FROM THE BADGE, NOT GUESSED AS A FRACTION OF THE
+        // WRAPPER — and that is the fix for a bug this file has now produced TWICE.
+        // A fraction encodes an assumption about how tall the badge is, so every
+        // time the badge is resized the fraction silently becomes wrong: at 0.46 on
+        // a 268px phone wrapper the badge hung 45px past the bottom over the drag
+        // hint, and at 0.40 on a 580px desktop wrapper it hung 73px past and landed
+        // on the <h1>. Both were "just a number that needed retuning", which is the
+        // tell that the number should not have been there at all.
+        //
+        // So: the badge must END inside the wrapper, and the only quantity that can
+        // guarantee that is the badge's own rendered height. `badgeH` is measured,
+        // never assumed; if it has not rendered yet it comes through as 0 and the
+        // fraction below is a floor to build from, not an answer.
+        const room = h - badgeH - 8
+        const ropeLen = badgeH > 0
+            ? Math.max(40, Math.min(room, h * 0.46))
+            : Math.max(48, h * 0.21)
         seg.current = ropeLen / (SEGMENTS - 1)
         const lean = reduced.current ? 0 : 14
         pts.current = Array.from({ length: SEGMENTS }, (_, i) => {
@@ -143,12 +163,30 @@ export function Lanyard({
     const paint = useCallback(() => {
         const p = pts.current
         if (p.length === 0) return
-        const d = p.reduce((acc, n, i) => acc + (i === 0 ? `M${n.x.toFixed(2)},${n.y.toFixed(2)}` : `L${n.x.toFixed(2)},${n.y.toFixed(2)}`), '')
-        pathRef.current?.setAttribute('d', d)
-        textGuideRef.current?.setAttribute('d', d)
-
         const last = p[p.length - 1]
         const prev = p[p.length - 2]
+
+        // The clip the straps meet at — slightly above the badge's own top edge so
+        // the webbing disappears behind the hardware rather than stopping at it.
+        const clipX = last.x
+        const clipY = last.y
+        const { lx, rx } = anchors.current
+        // A quadratic with the control point pushed outward gives each strap the
+        // slight bow a real lanyard has under its own weight. Pulling the control
+        // point toward the anchor's side keeps the two curves from crossing when
+        // the badge is thrown far to one side.
+        const bow = (ax: number) => {
+            const mx = (ax + clipX) / 2
+            const my = clipY * 0.46
+            return `M${ax.toFixed(2)},0 Q${(mx + (ax - clipX) * 0.16).toFixed(2)},${my.toFixed(2)} ${clipX.toFixed(2)},${clipY.toFixed(2)}`
+        }
+        const dL = bow(lx)
+        strapLRef.current?.setAttribute('d', dL)
+        strapRRef.current?.setAttribute('d', bow(rx))
+        // The printing runs along the left strap only — a lanyard is printed on its
+        // webbing, and repeating it on both reads as a pattern rather than a strap.
+        textGuideRef.current?.setAttribute('d', dL)
+
         const angle = (Math.atan2(last.y - prev.y, last.x - prev.x) * 180) / Math.PI - 90
         // A little 3D off sideways speed, so a hard throw shows the card's edge.
         const tilt = Math.max(-38, Math.min(38, (last.x - last.ox) * 2.6))
@@ -190,8 +228,11 @@ export function Lanyard({
 
         const size = () => {
             const r = wrap.getBoundingClientRect()
-            setStrapW(r.width < 420 ? 11 : 17)
-            build(r.width, r.height)
+            setStrapW(r.width < 420 ? 8 : 12)
+            // The badge is transformed, so its rect is the rotated bounding box.
+            // offsetHeight is the untransformed layout height, which is what the
+            // rope has to clear.
+            build(r.width, r.height, badgeRef.current?.offsetHeight ?? 0)
             paint()
             wake()
         }
@@ -257,7 +298,7 @@ export function Lanyard({
     return (
         <div
             ref={wrapRef}
-            className={`relative h-[248px] w-full select-none md:h-[clamp(380px,46vw,560px)] ${className}`}
+            className={`relative h-[284px] w-full select-none md:h-[clamp(440px,42vw,580px)] ${className}`}
             style={{ perspective: '1200px' }}
         >
             <svg className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
@@ -268,8 +309,10 @@ export function Lanyard({
                         <stop offset="100%" stopColor="#241a42" />
                     </linearGradient>
                 </defs>
-                {/* The strap: one thick stroke, with the webbing printed along it. */}
-                <path ref={pathRef} fill="none" stroke="url(#strapFill)" strokeWidth={strapW} strokeLinecap="round" />
+                {/* Two straps, meeting at the clip. Drawn before the badge so the
+                    hardware covers where they land. */}
+                <path ref={strapLRef} fill="none" stroke="url(#strapFill)" strokeWidth={strapW} strokeLinecap="round" />
+                <path ref={strapRRef} fill="none" stroke="url(#strapFill)" strokeWidth={strapW} strokeLinecap="round" />
                 <path id="strapCentre" ref={textGuideRef} fill="none" stroke="none" />
                 <text
                     className="fill-white/45"
@@ -289,7 +332,7 @@ export function Lanyard({
                 onPointerCancel={onUp}
                 role="img"
                 aria-label="JAK Labs identification badge: JD Kemp, Engineer, Lansing, Michigan"
-                className="absolute left-0 top-0 w-[108px] cursor-grab active:cursor-grabbing md:w-[clamp(132px,16.5vw,178px)]"
+                className="absolute left-0 top-0 w-[124px] cursor-grab active:cursor-grabbing md:w-[clamp(176px,19vw,236px)]"
                 style={{ touchAction: 'none', transformStyle: 'preserve-3d', willChange: 'transform' }}
             >
                 {/* Clip hardware — the badge hangs from this, not from the card edge. */}
