@@ -12,7 +12,8 @@
     "check:mobile": "node scripts/check-mobile-height.mjs",
     "check:contact": "node scripts/check-contact.mjs",
     "check:pricing": "node scripts/check-pricing.mjs",
-    "check:cities": "node scripts/check-cities.mjs"
+    "check:cities": "node scripts/check-cities.mjs",
+    "check:hint": "node scripts/check-hint-clearance.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

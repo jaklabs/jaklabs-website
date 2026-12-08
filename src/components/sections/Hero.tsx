@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { BUILD_RANGE_SHORT } from '@/lib/pricing'
@@ -37,6 +38,8 @@ import { Lanyard } from './Lanyard'
  * in the facts register.
  */
 export function Hero() {
+    const [hintDone, setHintDone] = useState(false)
+
     return (
         <section className="relative overflow-hidden bg-[#07070b]">
             {/* ONE light source. Upper-left, warm falloff, no animation. */}
@@ -131,21 +134,42 @@ export function Hero() {
                         rope, a 108px badge, a square photo instead of 4:5, and the
                         Lansing/001 footer hidden — see Lanyard.tsx. A badge that is all
                         chrome and no face is not worth the pixels. */}
-                    {/* ⚠️ THE HINT SITS ABOVE THE BADGE ON PHONES, AND THAT IS A FIX, NOT a
-                        preference. Below it, the resting badge cleared the text by 5px —
-                        so every swing after a drag dropped a corner over the one line
-                        telling a touch visitor the badge is interactive. Caught on the
-                        live site, not locally, because at rest it passed and it is only
-                        the swing that collides.
+                    {/* ⚠️ THE HINT DISAPPEARS ON FIRST TOUCH, AND THAT IS THE FIX — DO NOT
+                        REPLACE IT WITH PADDING OR A DIFFERENT POSITION. Two earlier
+                        attempts both failed on the live site:
 
-                        Moving it rather than adding margin costs no height, and the hero
-                        has 31px of room against a budget that was just raised on purpose.
-                        A badge hangs DOWN from its anchor, so it can never reach a line
-                        placed above the anchor — the collision is gone by construction
-                        rather than by 12px of padding somebody will later reclaim. */}
+                          · below the badge, the resting badge cleared the text by 5px, so
+                            every downward swing dropped a corner onto the one line telling
+                            a touch visitor the badge is interactive;
+                          · above the badge, a hard UPWARD fling buries it by 90px. Measured
+                            on jaklabs.io at 393×852, four fling directions: "down hard" and
+                            "diagonal hard" clear it, "up hard" and "sideways hard" do not.
+
+                        The badge hangs from a rope with momentum, so it can be thrown past
+                        its own anchor in any direction. There is NO fixed position inside
+                        that swing envelope that a badge cannot reach, which is why both
+                        geometric fixes were wrong — and why each one passed at rest and
+                        failed only in motion, after the local checks had gone green.
+
+                        So the hint stops existing before the badge can move. A pointer-down
+                        is the only thing that can start a swing, and it is also what clears
+                        the hint (Lanyard's `onHintDone`) — the line is gone before the first
+                        frame of motion. Reduced motion fires it too: that badge never moves,
+                        so "Drag the badge" was a false instruction to begin with.
+
+                        `opacity` and not conditional rendering, so dismissing it cannot
+                        reflow the hero and spend height the budget does not have. The fade
+                        is 200ms rather than 500: it is the one window where a half-painted
+                        hint and a moving badge coexist, and `check:hint` samples that window
+                        deliberately instead of hoping to miss it. */}
                     <div className="relative flex flex-col-reverse md:flex-col">
-                        <Lanyard />
-                        <p className="mb-2 text-center text-[11px] uppercase tracking-[0.18em] text-white/25 md:mb-0 md:mt-1">
+                        <Lanyard onHintDone={() => setHintDone(true)} />
+                        <p
+                            aria-hidden={hintDone}
+                            className={`mb-2 text-center text-[11px] uppercase tracking-[0.18em] text-white/25 transition-opacity duration-200 md:mb-0 md:mt-1 ${
+                                hintDone ? 'opacity-0' : 'opacity-100'
+                            }`}
+                        >
                             Drag the badge
                         </p>
                     </div>

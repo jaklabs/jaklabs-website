@@ -39,7 +39,19 @@ const RELAX = 12
 const SLEEP_EPS = 0.02
 const SLEEP_FRAMES = 40
 
-export function Lanyard({ className = '' }: { className?: string }) {
+/**
+ * `onHintDone` fires once, the moment a "Drag the badge" hint has stopped being
+ * true: either the visitor has just grabbed the badge, or reduced motion means
+ * it was never draggable at all. See the hint's own comment in Hero.tsx — this
+ * callback is the whole reason a swinging badge cannot cover that line.
+ */
+export function Lanyard({
+    className = '',
+    onHintDone,
+}: {
+    className?: string
+    onHintDone?: () => void
+}) {
     const wrapRef = useRef<HTMLDivElement>(null)
     const badgeRef = useRef<HTMLDivElement>(null)
     const pathRef = useRef<SVGPathElement>(null)
@@ -54,6 +66,15 @@ export function Lanyard({ className = '' }: { className?: string }) {
     const grabDx = useRef(0)
     const grabDy = useRef(0)
     const reduced = useRef(false)
+    /** Held in a ref so firing it never depends on the render that set it. */
+    const hintCb = useRef(onHintDone)
+    hintCb.current = onHintDone
+    const hintFired = useRef(false)
+    const dismissHint = useCallback(() => {
+        if (hintFired.current) return
+        hintFired.current = true
+        hintCb.current?.()
+    }, [])
     /** The strap is drawn in SVG user units, so it does not inherit the badge's
      *  responsive width — it gets measured once from the wrapper instead. */
     const [strapW, setStrapW] = useState(17)
@@ -164,6 +185,8 @@ export function Lanyard({ className = '' }: { className?: string }) {
         if (!wrap) return
 
         reduced.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        // Nothing to drag, so do not tell anyone to drag it.
+        if (reduced.current) dismissHint()
 
         const size = () => {
             const r = wrap.getBoundingClientRect()
@@ -196,7 +219,7 @@ export function Lanyard({ className = '' }: { className?: string }) {
             if (raf.current !== null) cancelAnimationFrame(raf.current)
             raf.current = null
         }
-    }, [build, paint, wake])
+    }, [build, paint, wake, dismissHint])
 
     const onDown = (e: React.PointerEvent) => {
         if (reduced.current) return
@@ -207,6 +230,7 @@ export function Lanyard({ className = '' }: { className?: string }) {
         grabDx.current = e.clientX - r.left - last.x
         grabDy.current = e.clientY - r.top - last.y
         dragging.current = true
+        dismissHint()
         ;(e.target as Element).setPointerCapture?.(e.pointerId)
         wake()
     }
