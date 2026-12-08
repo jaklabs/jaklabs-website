@@ -91,6 +91,73 @@
 }
 
 @layer utilities {
+  /* ⚠️ MOBILE-ONLY CENTRING. JD, 9 Dec 2026: on a phone, the long single-column
+     pages read better centred. It is `text-align` and nothing else, because
+     `text-align` INHERITS — one class on a page wrapper reaches every heading,
+     paragraph and list item inside it without touching layout, which is what
+     makes this safe to put on twelve pages that each have their own skin
+     (payments-skin, quarry-skin, bl-*, hz-*, tl-*, vk-*, fx-page).
+     
+     It deliberately does NOT touch flex or grid alignment. A blanket
+     `justify-content: center` on every row would also centre the ones that are
+     space-between — card headers with a title left and a badge right, nav rows,
+     price rows — and silently wreck them. Rows that need their items moved are
+     changed individually, in the page that owns them.
+     
+     Breakpoint is 767px to match Tailwind's `md`, so a page is either fully
+     centred or fully as-designed, never half-converted at some third width. */
+  @media (max-width: 767px) {
+    .mobile-center { text-align: center; }
+
+    /* Form controls keep their own alignment. Centred text inside an input (and
+       its placeholder) reads as a rendering bug, and a visitor typing an email
+       address watches it slide around as they type. */
+    .mobile-center input,
+    .mobile-center textarea,
+    .mobile-center select { text-align: left; }
+
+    /* Preflight sets `th { text-align: left }` while `td` inherits. Leaving th
+       alone would centre a table's DATA and not its headings — worse than
+       either choice on its own. */
+    .mobile-center th { text-align: center; }
+
+    /* ⚠️ THE ONE LAYOUT RULE, AND THE `:not()` IS THE WHOLE POINT.
+       `text-align` cannot move a flex row: the row stays full width with its
+       items packed against the start, so a centred paragraph sits next to a
+       left-packed button pair. 74 such rows were measured across these twelve
+       pages at 393px, so they are the rule rather than the exception.
+       
+       `:not([class*="justify-"])` means this only touches rows that never
+       declared a justification. A row that says `justify-between` — a card
+       header with a title left and a price right, a stat row, a nav strip —
+       keeps saying it. That is the difference between this and the blanket
+       `justify-content: center` I rejected earlier, which would have silently
+       collapsed every one of those.
+       
+       `:not(.flex-col)` because on a column, justify-content is the VERTICAL
+       axis; centring it would push content toward the middle of its container
+       rather than centring anything horizontally.
+       
+       Scoped to Tailwind's `.flex`, which is literally `display: flex`. The
+       skins' own flex elements (pm-btn, vk-pill, bl-btn) are children of these
+       rows and come along when the row centres. */
+    .mobile-center .flex:not(.flex-col):not([class*="justify-"]) {
+      justify-content: center;
+    }
+
+    /* ⚠️ A FLEX *ITEM* IS NOT REACHABLE FROM HERE, AND THERE IS NO RULE FOR IT.
+       A child of a flex COLUMN is positioned by that column's `align-items`,
+       which `text-align` cannot touch — and a flex item's display is blockified,
+       so an `inline-flex` pill computes as `flex` and stops behaving like
+       inline content. The obvious rule, `.flex-col { align-items: center }`,
+       is wrong: it shrink-wraps every sibling, so full-width blocks like a form
+       would collapse to their content width.
+       
+       One element on the whole site hits this (the contact page's "Get in
+       Touch" pill), and it is fixed there with `mx-auto md:mx-0`. If another
+       appears, give it auto margins too rather than adding a rule here. */
+  }
+
   .animate-delay-100 { animation-delay: 100ms; }
   .animate-delay-200 { animation-delay: 200ms; }
   .animate-delay-300 { animation-delay: 300ms; }

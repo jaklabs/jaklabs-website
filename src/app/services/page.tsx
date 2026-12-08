@@ -230,7 +230,7 @@ function PricingCard({ plan, index }: { plan: typeof pricingPlans[0]; index: num
     return (
         <motion.div id={plan.id} ref={cardRef} initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: index * 0.15 }} onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)} className={`relative rounded-2xl border transition-all duration-500 bg-secondary/50 ${isActive ? `${colors.border} ${colors.glow} scale-[1.02]` : 'border-white/10'} ${plan.featured ? 'lg:-mt-4 lg:mb-4' : ''}`}>
             {plan.featured && <div className={`absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full ${colors.bg} text-white text-sm font-medium`}>Most Popular</div>}
-            <div className="p-6 md:p-8">
+            <div className="p-6 md:p-8 mobile-center">
                 <div className="text-center mb-6 pb-6 border-b border-white/10">
                     <h3 className={`text-2xl md:text-3xl font-bold mb-2 transition-colors duration-300 ${isActive ? colors.text : 'text-white'}`}>{plan.title}</h3>
                     <p className="text-sm text-white/50 uppercase tracking-wider mb-3">{plan.subtitle}</p>
@@ -242,7 +242,7 @@ function PricingCard({ plan, index }: { plan: typeof pricingPlans[0]; index: num
                             <h4 className={`font-semibold mb-3 ${colors.text}`}>{feature.category}</h4>
                             <ul className="space-y-2">
                                 {feature.items.map((item, itemIdx) => (
-                                    <li key={itemIdx} className="flex items-start gap-2 text-sm text-white/70"><span className={`mt-1 ${colors.text}`}>✦</span>{item}</li>
+                                    <li key={itemIdx} className="flex items-start justify-center gap-2 text-sm text-white/70 md:justify-start"><span className={`mt-1 ${colors.text}`}>✦</span>{item}</li>
                                 ))}
                             </ul>
                         </div>

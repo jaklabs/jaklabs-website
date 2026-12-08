@@ -198,7 +198,7 @@ function Head({ eyebrow, children }: { eyebrow: string; children: React.ReactNod
 
 export default function OpsPlatformPage() {
   return (
-    <div className={`haslett-skin ${archivo.variable} ${plexSans.variable} ${plexMono.variable}`}>
+    <div className={`mobile-center haslett-skin ${archivo.variable} ${plexSans.variable} ${plexMono.variable}`}>
       {/* Hero */}
       <section className="pt-32 pb-12">
         <div className="container-custom max-w-4xl">

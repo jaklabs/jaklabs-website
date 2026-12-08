@@ -235,7 +235,7 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 
 export default function VerdiktPage() {
   return (
-    <div className={`verdikt-skin ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}>
+    <div className={`mobile-center verdikt-skin ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}>
       <section className="pt-32 pb-16">
         <div className="container-custom max-w-4xl">
           <div>

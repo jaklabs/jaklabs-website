@@ -204,7 +204,7 @@ function Head({ eyebrow, children }: { eyebrow: string; children: React.ReactNod
 
 export default function BallastPage() {
   return (
-    <div className={`ballast-skin ${space.variable} ${hanken.variable} ${jet.variable}`}>
+    <div className={`mobile-center ballast-skin ${space.variable} ${hanken.variable} ${jet.variable}`}>
       {/* Hero, sitting on a waterline. */}
       <section className="bl-waterline pt-32 pb-14">
         <div className="container-custom max-w-4xl">

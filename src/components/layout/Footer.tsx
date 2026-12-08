@@ -75,7 +75,12 @@ export function Footer() {
         <footer className="bg-secondary-dark border-t border-white/10">
             <div className="container-custom section-padding">
                 <div className="grid grid-cols-2 lg:grid-cols-5 gap-x-6 gap-y-10 md:gap-12">
-                    <div className="col-span-2">
+                    {/* The brand column centres on phones (JD, 9 Dec): the logo, the
+                        positioning line under it and the contact details. The link
+                        columns beside it keep their left edge — they are two narrow
+                        lists side by side and centring those would leave four ragged
+                        inner edges with no alignment to read down. */}
+                    <div className="col-span-2 mobile-center">
                         <Link href="/" className="inline-block mb-6">
               <span className="text-3xl font-bold font-heading">
                 <span className="text-primary">JAK</span>
@@ -104,11 +109,11 @@ export function Footer() {
     right, because that address is a verified SES SENDING identity and
     not an alias on either WorkMail user, so mail to it bounces. Right
     answer, invented reason: see src/lib/business.ts. */}
-                            <a href={MAILTO} className="flex items-center space-x-3 text-white/60 hover:text-primary transition-colors">
+                            <a href={MAILTO} className="flex items-center justify-center space-x-3 text-white/60 hover:text-primary transition-colors md:justify-start">
                                 <Mail className="w-5 h-5" />
                                 <span>{EMAIL}</span>
                             </a>
-                            <a href={PHONE_HREF} className="flex items-center space-x-3 text-white/60 hover:text-primary transition-colors">
+                            <a href={PHONE_HREF} className="flex items-center justify-center space-x-3 text-white/60 hover:text-primary transition-colors md:justify-start">
                                 <Phone className="w-5 h-5" />
                                 <span>{PHONE_DISPLAY}</span>
                             </a>

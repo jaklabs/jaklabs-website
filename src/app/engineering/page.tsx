@@ -145,7 +145,7 @@ const BUGS = [
 
 export default function EngineeringPage() {
   return (
-    <div className="fx-page">
+    <div className="fx-page mobile-center">
       {/* The one piece of lighting that needs a cursor. Self-disabling under
           reduced motion and on touch — see the component. */}
       <PointerLight />

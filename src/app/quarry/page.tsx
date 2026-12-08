@@ -221,7 +221,7 @@ export const metadata: Metadata = {
 
 export default function QuarryPage() {
   return (
-    <div className={`quarry-skin ${bricolage.variable} ${hanken.variable} ${plexMono.variable}`}>
+    <div className={`mobile-center quarry-skin ${bricolage.variable} ${hanken.variable} ${plexMono.variable}`}>
       {/* Hero */}
       <section className="pt-32 pb-12">
         <div className="container-custom max-w-4xl">

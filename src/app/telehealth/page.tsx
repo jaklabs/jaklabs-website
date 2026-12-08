@@ -203,7 +203,7 @@ function Head({ eyebrow, children }: { eyebrow: string; children: React.ReactNod
 
 export default function TelehealthPage() {
   return (
-    <div className={`tele-skin ${newsreader.variable} ${instrument.variable} ${plexMono.variable}`}>
+    <div className={`mobile-center tele-skin ${newsreader.variable} ${instrument.variable} ${plexMono.variable}`}>
       {/* Hero */}
       <section className="pt-32 pb-12">
         <div className="container-custom max-w-4xl">

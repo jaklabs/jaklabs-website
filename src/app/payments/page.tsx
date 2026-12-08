@@ -265,7 +265,7 @@ const NOT_FIT = [
 
 export default function PaymentsPage() {
   return (
-    <main className={`payments-skin ${space.variable} ${hanken.variable} ${jet.variable}`}>
+    <main className={`mobile-center payments-skin ${space.variable} ${hanken.variable} ${jet.variable}`}>
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
       <section className="px-6 pt-28 pb-16 md:pt-36 md:pb-24">
         <div className="mx-auto max-w-5xl">

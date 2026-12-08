@@ -243,7 +243,7 @@ function BlockingOrder() {
 
 export default function HoodDevPage() {
   return (
-    <>
+    <div className="mobile-center">
       <section className="pt-32 pb-16">
         <div className="container-custom max-w-4xl">
           <div>
@@ -544,6 +544,6 @@ export default function HoodDevPage() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   )
 }

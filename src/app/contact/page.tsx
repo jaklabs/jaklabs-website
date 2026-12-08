@@ -115,7 +115,7 @@ export default function ContactPage() {
   ]
 
   return (
-      <>
+      <div className="mobile-center">
         {/* Hero Section */}
         <section
             ref={heroRef}
@@ -279,7 +279,7 @@ export default function ContactPage() {
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={formInView ? { opacity: 1, scale: 1 } : {}}
                     transition={{ duration: 0.5 }}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-neon-purple/10 border border-neon-purple/30 w-fit mb-8"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-neon-purple/10 border border-neon-purple/30 w-fit mb-8 mx-auto md:mx-0"
                 >
                   <Send className="w-4 h-4 text-neon-purple" />
                   <span className="text-sm text-neon-purple font-medium">Get in Touch</span>
@@ -543,6 +543,6 @@ export default function ContactPage() {
             </div>
           </div>
         </section>
-      </>
+      </div>
   )
 }

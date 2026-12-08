@@ -118,7 +118,7 @@ export default function AboutPage() {
     const logoOpacity = useTransform(scrollYProgress, [0, 0.5], [0, 1])
 
     return (
-        <>
+        <div className="mobile-center">
             {/* Hero Section */}
             <section ref={heroRef} className="relative pt-32 pb-32 overflow-hidden">
                 <div className="absolute inset-0 z-0">
@@ -535,6 +535,6 @@ export default function AboutPage() {
                     </div>
                 </div>
             </section>
-        </>
+        </div>
     )
 }

@@ -153,7 +153,7 @@ const STEPS = ['Embed', 'Map the real workflow', 'Ship it with evals around it',
 
 export default function FractionalPage() {
   return (
-    <div className="fx-page">
+    <div className="fx-page mobile-center">
       <PointerLight />
 
       {/* Hero */}
