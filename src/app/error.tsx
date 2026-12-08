@@ -38,11 +38,11 @@ export default function Error({
     <main className="relative flex min-h-[70vh] items-center justify-center overflow-hidden px-6 py-24">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-neon-pink/15 blur-[120px]"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/15 blur-[120px]"
       />
 
       <div className="relative mx-auto max-w-xl text-center">
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-neon-pink">
+        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
           Something broke
         </p>
 

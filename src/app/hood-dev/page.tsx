@@ -331,7 +331,7 @@ export default function HoodDevPage() {
                     : 'border-white/5 bg-secondary-dark'
                 }`}
               >
-                <span className="pt-0.5 font-mono text-sm text-neon-purple">
+                <span className="pt-0.5 font-mono text-sm text-primary">
                   {String(i).padStart(2, '0')}
                 </span>
                 <div>
@@ -372,7 +372,7 @@ export default function HoodDevPage() {
                   <tr key={l.id} className="border-t border-white/5">
                     <td
                       className={`whitespace-nowrap px-4 py-3 font-mono ${
-                        l.fde ? 'text-accent-coral' : 'text-neon-purple'
+                        l.fde ? 'text-accent-coral' : 'text-primary'
                       }`}
                     >
                       {l.id}
@@ -506,7 +506,7 @@ export default function HoodDevPage() {
             </p>
             <p className="mt-4 text-sm text-white/40">
               More on the engineering side of what I do:{' '}
-              <Link href="/engineering" className="text-neon-purple hover:text-neon-pink">
+              <Link href="/engineering" className="text-primary hover:text-primary-light">
                 jaklabs.io/engineering
               </Link>
               .
@@ -522,7 +522,7 @@ export default function HoodDevPage() {
             <h2 className="heading-lg mb-6 text-center">Find out what you&rsquo;re actually missing.</h2>
             <p className="mb-8 text-white/70">
               Forty minutes, in the browser, free. Or start with the zero-friction version:{' '}
-              <Link href="/aura" className="text-neon-purple hover:text-neon-pink">
+              <Link href="/aura" className="text-primary hover:text-primary-light">
                 Aura Rank
               </Link>{' '}
               grades your repositories entirely offline — nothing uploaded, nothing transmitted — and

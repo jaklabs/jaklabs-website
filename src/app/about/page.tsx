@@ -132,8 +132,8 @@ export default function AboutPage() {
                     <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/70 to-background" />
                 </div>
 
-                <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-neon-purple/20 rounded-full blur-3xl animate-pulse " />
-                <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-neon-pink/20 rounded-full blur-3xl animate-pulse delay-1000 " />
+                <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl animate-pulse " />
+                <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-primary/20 rounded-full blur-3xl animate-pulse delay-1000 " />
 
                 <div className="container-custom relative z-10">
                     <div className="max-w-4xl mx-auto text-center">
@@ -203,8 +203,8 @@ export default function AboutPage() {
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-background/50 to-transparent" />
                             </div>
-                            <div className="absolute -top-4 -right-4 w-24 h-24 border-2 border-neon-purple/50 rounded-2xl" />
-                            <div className="absolute -bottom-4 -left-4 w-32 h-32 border-2 border-neon-pink/50 rounded-2xl" />
+                            <div className="absolute -top-4 -right-4 w-24 h-24 border-2 border-primary/50 rounded-2xl" />
+                            <div className="absolute -bottom-4 -left-4 w-32 h-32 border-2 border-primary/50 rounded-2xl" />
                         </motion.div>
 
                         <motion.div
@@ -216,7 +216,7 @@ export default function AboutPage() {
                             <h2 className="heading-lg mb-4">
                                 JD <span className="text-gradient-neon">Kemp</span>
                             </h2>
-                            <p className="text-neon-purple font-medium mb-6">
+                            <p className="text-primary font-medium mb-6">
                                 Engineer · Owner, Haslett Handyman
                             </p>
                             <div className="space-y-4 text-white/70">
@@ -334,7 +334,7 @@ export default function AboutPage() {
                             transition={{ duration: 0.6, delay: 0.2 }}
                             className="relative"
                         >
-                            <div className="absolute left-8 top-0 bottom-0 w-px bg-gradient-to-b from-neon-purple via-neon-pink to-transparent" />
+                            <div className="absolute left-8 top-0 bottom-0 w-px bg-gradient-to-b from-primary/70 to-transparent" />
                             <div className="space-y-8">
                                 {milestones.map((milestone, index) => (
                                     <motion.div
@@ -344,10 +344,10 @@ export default function AboutPage() {
                                         transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
                                         className="relative pl-20"
                                     >
-                                        <div className="absolute left-4 top-1 w-8 h-8 rounded-full bg-neon-purple/20 border-2 border-neon-purple flex items-center justify-center">
-                                            <div className="w-2 h-2 rounded-full bg-neon-purple" />
+                                        <div className="absolute left-4 top-1 w-8 h-8 rounded-full bg-primary/20 border-2 border-primary flex items-center justify-center">
+                                            <div className="w-2 h-2 rounded-full bg-primary" />
                                         </div>
-                                        <div className="text-sm text-neon-purple font-medium mb-1">{milestone.year}</div>
+                                        <div className="text-sm text-primary font-medium mb-1">{milestone.year}</div>
                                         <div className="font-semibold mb-1">{milestone.title}</div>
                                         <div className="text-sm text-white/60">{milestone.description}</div>
                                     </motion.div>
@@ -382,8 +382,8 @@ export default function AboutPage() {
                                 transition={{ duration: 0.5, delay: 0.1 + index * 0.1 }}
                             >
                                 <Card className={`h-full text-center ${value.glowColor}`}>
-                                    <div className="w-14 h-14 mx-auto mb-4 rounded-xl bg-neon-purple/10 flex items-center justify-center">
-                                        <value.icon className="w-7 h-7 text-neon-purple" />
+                                    <div className="w-14 h-14 mx-auto mb-4 rounded-xl bg-primary/10 flex items-center justify-center">
+                                        <value.icon className="w-7 h-7 text-primary" />
                                     </div>
                                     <h3 className="font-semibold mb-2">{value.title}</h3>
                                     <p className="text-sm text-white/60">{value.description}</p>
@@ -463,8 +463,8 @@ export default function AboutPage() {
                                 transition={{ duration: 0.5, delay: 0.25 + index * 0.1 }}
                             >
                                 <Card className={`h-full flex flex-col ${artifact.glowColor}`}>
-                                    <div className="w-12 h-12 mb-4 rounded-xl bg-neon-purple/10 flex items-center justify-center">
-                                        <artifact.icon className="w-6 h-6 text-neon-purple" />
+                                    <div className="w-12 h-12 mb-4 rounded-xl bg-primary/10 flex items-center justify-center">
+                                        <artifact.icon className="w-6 h-6 text-primary" />
                                     </div>
                                     <h3 className="font-semibold mb-3">{artifact.title}</h3>
                                     <p className="text-sm text-white/60 mb-4 flex-grow">
@@ -473,7 +473,7 @@ export default function AboutPage() {
                                     <p className="text-xs text-white/40 mb-4 italic">{artifact.note}</p>
                                     <Link
                                         href={artifact.href}
-                                        className="text-sm text-neon-purple hover:text-neon-pink transition-colors inline-flex items-center group"
+                                        className="text-sm text-primary hover:text-primary-light transition-colors inline-flex items-center group"
                                         {...(artifact.href.startsWith('http')
                                             ? { target: '_blank', rel: 'noopener noreferrer' }
                                             : {})}

@@ -210,8 +210,13 @@ export function Navbar() {
                     </div>
 
                     <div className="hidden lg:block">
+                        {/* ⚠️ "Get Started" until 8 Dec 2026. It named no offer and
+                            concealed the one fact most likely to earn the click — that the
+                            first step costs nothing. Every other CTA on the site names the
+                            free Operations Audit; the navbar is the shortest slot, so it
+                            carries the short form. */}
                         <Link href="/contact" className="btn-primary">
-                            Get Started
+                            Free audit
                         </Link>
                     </div>
 

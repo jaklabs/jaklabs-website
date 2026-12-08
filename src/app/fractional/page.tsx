@@ -217,7 +217,7 @@ export default function FractionalPage() {
           </div>
           <div className="grid gap-4 md:grid-cols-2 fx-stagger">
             <SpotlightCard className="rounded-2xl border border-white/10 bg-secondary-dark p-6 sm:p-7">
-              <p className="mb-2 font-mono text-xs uppercase tracking-[0.16em] text-neon-purple">
+              <p className="mb-2 font-mono text-xs uppercase tracking-[0.16em] text-primary">
                 The math
               </p>
               <p className="text-white/70">
@@ -230,7 +230,7 @@ export default function FractionalPage() {
               </p>
             </SpotlightCard>
             <SpotlightCard className="rounded-2xl border border-white/10 bg-secondary-dark p-6 sm:p-7">
-              <p className="mb-2 font-mono text-xs uppercase tracking-[0.16em] text-neon-purple">
+              <p className="mb-2 font-mono text-xs uppercase tracking-[0.16em] text-primary">
                 The speed
               </p>
               <p className="text-white/70">
@@ -259,7 +259,7 @@ export default function FractionalPage() {
             {GETTING.map((g, i) => (
               <div
                 key={g.h}
-                className="grid gap-2 border-l-2 border-neon-purple/40 pl-5"
+                className="grid gap-2 border-l-2 border-primary/40 pl-5"
                 style={{ ['--i' as string]: i }}
               >
                 <h3 className="font-semibold text-white">{g.h}</h3>
@@ -294,13 +294,13 @@ export default function FractionalPage() {
                 className="flex flex-col rounded-2xl border border-white/10 bg-secondary-dark p-6 sm:p-7"
               >
                 <div style={{ ['--i' as string]: i }}>
-                  <p className="mb-2 font-mono text-xs uppercase tracking-[0.16em] text-neon-purple">
+                  <p className="mb-2 font-mono text-xs uppercase tracking-[0.16em] text-primary">
                     {r.tag}
                   </p>
                   <h3 className="mb-3 text-lg font-semibold text-white">{r.h}</h3>
                   <p className="mb-3 text-sm text-white/70">{r.p}</p>
                   <p className="mb-4 text-sm text-white/40">{r.detail}</p>
-                  <Link href={r.href} className="text-sm font-medium text-neon-purple hover:text-neon-pink">
+                  <Link href={r.href} className="text-sm font-medium text-primary hover:text-primary-light">
                     {r.cta} →
                   </Link>
                 </div>
@@ -359,7 +359,7 @@ export default function FractionalPage() {
                 >
                   {s}
                 </span>
-                {i < STEPS.length - 1 && <span className="text-neon-purple">→</span>}
+                {i < STEPS.length - 1 && <span className="text-primary">→</span>}
               </span>
             ))}
           </div>
