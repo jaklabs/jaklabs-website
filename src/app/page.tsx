@@ -27,7 +27,21 @@ import { Hero, Services, Industries, WhyMe, CTA, ProductStrip } from '@/componen
  *   WORTH RE-HOMING: four trust lines that are the most differentiated copy the
  *   site had — one senior engineer not a PM and three juniors; I did it to
  *   myself first (Haslett runs on a CRM I wrote); published pricing; and I will
- *   tell you to buy nothing. They are in git at the commit that removed this.
+ *   tell you to buy nothing. ✅ RE-HOMED — they are the body of `WhyMe`, and its
+ *   comment says to drop a whole item rather than trim a sentence.
+ *
+ * ⚠️ THE HEIGHT BUDGET IS THE CONSTRAINT THIS PAGE IS ACTUALLY DESIGNED UNDER,
+ * AND IT IS NOT SLACK. `npm run check:mobile` fails the build over 7,200px at
+ * 393x852. The page measures 7,137px — 63px of headroom, which is about ONE
+ * line of body copy at mobile width. (It was 7,082px when the rebuild landed on
+ * 7 Dec 2026; adding one sentence to a single Services blurb cost 55px of it,
+ * which is the scale this budget operates at.)
+ *
+ * So: ADDING A SECTION HERE MEANS REMOVING ONE. Three sections' worth of
+ * padding had to come down from py-20 to py-12 just to fit the rebuild, and the
+ * check went red at 7,499px on the first pass with no copy added anywhere —
+ * only prettier spacing. If you add anything to this page, run check:mobile
+ * before you decide whether you like it.
  */
 export default function Home() {
     return (

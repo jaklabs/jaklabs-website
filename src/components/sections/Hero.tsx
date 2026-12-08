@@ -1,165 +1,138 @@
 'use client'
 
-import { useRef } from 'react'
 import Link from 'next/link'
-import { motion, useInView, useScroll, useTransform } from 'framer-motion'
-import { ArrowRight, Play } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { BUILD_RANGE_SHORT } from '@/lib/pricing'
+import { Lanyard } from './Lanyard'
 
+/**
+ * ⚠️ WHAT WAS DELIBERATELY REMOVED HERE, AND WHY IT MUST NOT COME BACK.
+ *
+ * This hero used to be the 2025 generated-landing-page template, in full: a
+ * centred headline with a purple-to-pink gradient on the second line, three
+ * blurred orbs drifting on 8s/10s/12s loops, a 50px grid overlay, a three-stat
+ * row of giant coloured numbers, and a CTA that scaled to 105% on hover. Four
+ * accent colours were in play at once.
+ *
+ * None of it was broken. That was the problem — it was *fluent*, and fluent in a
+ * dialect every AI agent spoke that year, so an engineering agency's own site
+ * read as generated rather than built. JD's call, 7 Dec 2026, after sending over
+ * a portfolio doing the opposite.
+ *
+ * The replacement rules, which are the whole design:
+ *   1. ONE light source. Not three orbs on timers — a single violet glow from
+ *      upper-left that falls off into near-black, the way a photographed room
+ *      does. Nothing on this page moves unless a person moves it.
+ *   2. TWO colours. Violet and white on black. Pink and cyan are gone.
+ *   3. ASYMMETRIC. Copy hard left, one object right. Centred layouts give the
+ *      eye a wall; this gives it a path.
+ *   4. The surprise is INTERACTION, not decoration — see Lanyard.tsx.
+ *
+ * ⚠️ THE STATS ARE REGISTERED FACTS AND THE SLOT IS NOT DECORATIVE. This page
+ * has twice shipped invented numbers: "5x Average ROI" and "30% Cost Reduction"
+ * were live here with nothing behind them, and /work carried "150+ Projects
+ * Delivered" and "98% Client Satisfaction". The three below are real and two of
+ * them come from @/lib/pricing. A redesign is exactly when a tempting round
+ * number gets typed into a slot that looks empty. Nothing goes here that is not
+ * in the facts register.
+ */
 export function Hero() {
-    const ref = useRef(null)
-    const isInView = useInView(ref, { once: true })
-    const { scrollYProgress } = useScroll({
-        target: ref,
-        offset: ["start start", "end start"]
-    })
-
-    const y = useTransform(scrollYProgress, [0, 1], [0, 200])
-    const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0])
-
     return (
-        <section
-            ref={ref}
-            className="relative min-h-screen flex items-center justify-center overflow-hidden"
-        >
-            {/* Animated background gradient */}
-            <div className="absolute inset-0 bg-gradient-to-br from-background via-secondary to-background" />
+        <section className="relative overflow-hidden bg-[#07070b]">
+            {/* ONE light source. Upper-left, warm falloff, no animation. */}
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -left-[12%] -top-[28%] h-[70rem] w-[70rem] rounded-full opacity-[0.55]"
+                style={{
+                    background:
+                        'radial-gradient(closest-side, rgba(124,58,237,0.30), rgba(124,58,237,0.10) 55%, transparent 78%)',
+                }}
+            />
+            {/* Grain. A grid reads as a template; grain reads as a surface. */}
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 opacity-[0.16] mix-blend-overlay"
+                style={{
+                    backgroundImage:
+                        "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E\")",
+                }}
+            />
 
-            {/* Floating neon orbs */}
-            <div className="absolute inset-0 overflow-hidden">
-                <motion.div
-                    animate={{
-                        x: [0, 30, 0],
-                        y: [0, -20, 0],
-                    }}
-                    transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-                    className="absolute top-1/4 left-1/4 w-96 h-96 bg-neon-purple/20 rounded-full blur-2xl"
-                />
-                <motion.div
-                    animate={{
-                        x: [0, -20, 0],
-                        y: [0, 30, 0],
-                    }}
-                    transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-                    className="absolute top-1/3 right-1/4 w-80 h-80 bg-neon-pink/20 rounded-full blur-2xl"
-                />
-                <motion.div
-                    animate={{
-                        x: [0, 25, 0],
-                        y: [0, 25, 0],
-                    }}
-                    transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-                    className="absolute bottom-1/4 right-1/3 w-72 h-72 bg-neon-cyan/15 rounded-full blur-2xl"
-                />
-            </div>
+            <div className="container-custom relative z-10">
+                <div className="grid items-center gap-8 pb-12 pt-20 md:grid-cols-[1.05fr_0.95fr] md:gap-6 md:pb-24 md:pt-36">
+                    {/* ---- The argument ---- */}
+                    <div className="max-w-2xl">
+                        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5">
+                            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+                            <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-white/55">
+                                Lansing, Michigan
+                            </span>
+                        </div>
 
-            {/* Grid pattern overlay */}
-            <div className="absolute inset-0 bg-[linear-gradient(rgba(168,85,247,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(168,85,247,0.03)_1px,transparent_1px)] bg-[size:50px_50px]" />
+                        <h1 className="font-heading text-[2.6rem] font-bold leading-[1.04] tracking-tight text-white sm:text-5xl lg:text-[3.9rem]">
+                            I build the systems that let a business run{' '}
+                            <span className="text-primary">without its owner</span>
+                        </h1>
 
-            <motion.div
-                style={{ y, opacity }}
-                className="container-custom relative z-10 pt-32"
-            >
-                <div className="max-w-4xl mx-auto text-center">
-                    {/* Main Heading */}
-                    <motion.h1
-                        initial={{ opacity: 0, y: 30 }}
-                        animate={isInView ? { opacity: 1, y: 0 } : {}}
-                        transition={{ duration: 0.6, delay: 0.1 }}
-                        className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-6"
-                    >
-                        <span className="block">I build the systems that let</span>
-                        <span className="text-gradient-neon">a business run without its owner</span>
-                    </motion.h1>
+                        <p className="mt-6 max-w-lg text-base leading-relaxed text-white/55 sm:text-lg">
+                            Scheduling, quoting, invoicing and follow-up — the work that currently lives in a
+                            group chat and your head. I&apos;m JD Kemp, one senior engineer, and I built this
+                            for my own business first.
+                        </p>
 
-                    {/* Subheading */}
-                    <motion.p
-                        initial={{ opacity: 0, y: 30 }}
-                        animate={isInView ? { opacity: 1, y: 0 } : {}}
-                        transition={{ duration: 0.6, delay: 0.2 }}
-                        className="text-lg sm:text-xl text-white/60 mb-6 sm:mb-10 max-w-2xl mx-auto"
-                    >
-                        Scheduling, quoting, invoicing and follow-up — the work that currently
-                        lives in a group chat and your head. I&apos;m JD Kemp, one senior engineer
-                        in the Lansing area, and I built this for my own business first.
-                    </motion.p>
-
-                    {/* CTA Buttons */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        animate={isInView ? { opacity: 1, y: 0 } : {}}
-                        transition={{ duration: 0.6, delay: 0.3 }}
-                        className="flex flex-col sm:flex-row items-center justify-center gap-4"
-                    >
-                        <Link
-                            href="/contact"
-                            className="group relative px-8 py-4 bg-gradient-to-r from-neon-purple to-neon-pink rounded-lg font-medium text-white overflow-hidden transition-all hover:scale-105 hover:shadow-lg hover:shadow-neon-purple/25"
-                        >
-              <span className="relative z-10 flex items-center">
-                Book a free Operations Audit
-                <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </span>
-                        </Link>
-                        <Link
-                            href="/website-audit"
-                            className="group px-8 py-4 rounded-lg font-medium text-white border border-white/20 hover:border-neon-cyan/50 hover:bg-neon-cyan/5 transition-all"
-                        >
-              <span className="flex items-center">
-                <Play className="mr-2 w-5 h-5 text-neon-cyan" />
-                Check my website free
-              </span>
-                        </Link>
-                    </motion.div>
-
-                    {/* Stats */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 40 }}
-                        animate={isInView ? { opacity: 1, y: 0 } : {}}
-                        transition={{ duration: 0.6, delay: 0.5 }}
-                        className="grid grid-cols-3 gap-3 sm:gap-8 mt-10 sm:mt-20 pt-6 sm:pt-10 border-t border-white/10"
-                    >
-                        {[
-                            { value: '456', label: 'Michigan sites I audited', color: 'text-neon-purple' },
-                            { value: '1', label: 'Engineer on your project', color: 'text-neon-pink' },
-                            { value: BUILD_RANGE_SHORT, label: 'Typical build', color: 'text-neon-cyan' },
-                        ].map((stat, index) => (
-                            <motion.div
-                                key={index}
-                                className="text-center"
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                                transition={{ duration: 0.5, delay: 0.6 + index * 0.1 }}
+                        <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+                            <Link
+                                href="/contact"
+                                className="group inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-primary-light"
                             >
-                                <div className={`text-3xl md:text-4xl font-bold ${stat.color} mb-2`}>
-                                    {stat.value}
+                                Book a free Operations Audit
+                                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                            </Link>
+                            <Link
+                                href="/website-audit"
+                                className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/12 px-6 py-3.5 text-sm font-semibold text-white/75 transition-colors hover:border-white/25 hover:text-white"
+                            >
+                                Check my website free
+                            </Link>
+                        </div>
+
+                        {/* The registered facts, stated rather than advertised. */}
+                        <dl className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-white/[0.08] pt-6">
+                            {[
+                                { v: '456', l: 'Michigan sites audited' },
+                                { v: '1', l: 'Engineer on your project' },
+                                { v: BUILD_RANGE_SHORT, l: 'Typical build' },
+                            ].map((s) => (
+                                <div key={s.l} className="flex items-baseline gap-2">
+                                    <dt className="sr-only">{s.l}</dt>
+                                    <dd className="text-base font-semibold text-white">{s.v}</dd>
+                                    <span aria-hidden="true" className="text-sm text-white/40">
+                                        {s.l}
+                                    </span>
                                 </div>
-                                <div className="text-sm text-white/60">{stat.label}</div>
-                            </motion.div>
-                        ))}
-                    </motion.div>
+                            ))}
+                        </dl>
+                    </div>
+
+                    {/* ---- The one object on the page you can touch ----
+                        ⚠️ DESKTOP ONLY, AND THAT IS A MEASUREMENT, NOT A PREFERENCE.
+                        `npm run check:mobile` budgets the hero at ONE 393x852 screen.
+                        The copy alone is ~830px there; the lanyard added ~430px more,
+                        failing at 1287px and pushing the first price on the page from
+                        ~1760px down to 2162px against a 2000px budget. Three checks
+                        went red at once. A touch visitor loses the badge and keeps a
+                        hero that fits their screen — the right trade, but a real loss.
+                        If it ever comes back to mobile it needs a smaller badge AND a
+                        shorter rope AND a re-run of check:mobile, not just deleting
+                        `hidden`. */}
+                    <div className="relative hidden md:block">
+                        <Lanyard />
+                        <p className="mt-1 text-center text-[11px] uppercase tracking-[0.18em] text-white/25">
+                            Drag the badge
+                        </p>
+                    </div>
                 </div>
-            </motion.div>
-
-            {/*
-              There was a scroll indicator here -- a small animated mouse. It is
-              gone, deliberately, after producing two separate visual defects:
-
-                1. `absolute bottom-8 left-1/2` put it dead centre at the bottom
-                   of the hero, which is exactly where the middle stat sits. It
-                   rendered ON TOP of the "1" in "1 Engineer on your project", so
-                   two stats showed a number and the third showed a mouse.
-                2. Moved into normal flow instead, it cleared the stats but was
-                   then CLIPPED by the section itself -- this is
-                   `min-h-screen ... overflow-hidden` with vertically centred
-                   content, so anything below the stats is cut off once the
-                   content fills the viewport.
-
-              There is no safe position for it in this layout: absolute collides
-              with the stats, in-flow is clipped. It is decoration with no job --
-              nobody needs a mouse icon to discover that a page scrolls -- so the
-              third fix is to not have it. Re-adding it means changing the
-              section's height or overflow first, not tuning a margin.
-            */}
+            </div>
         </section>
     )
 }

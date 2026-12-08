@@ -23,10 +23,30 @@ const footerLinks = {
         { name: 'Blog', href: '/blog' },
         { name: 'Contact', href: '/contact' },
     ],
+    // ⚠️ THE FIRST SIX ENTRIES MIRROR /services EXACTLY, IN ITS ORDER, AND THAT
+    // IS NOW A PROPERTY WORTH KEEPING. This column carried four of the six for
+    // long enough that the two it omitted — Local SEO Audit and Front Office —
+    // read as services that did not exist, and the Front Office omission got
+    // diagnosed as a naming clash with Embedded Engineering instead (7 Dec
+    // 2026). A partial list of offers is worse than no list, because a reader
+    // cannot tell a short list from a complete one. Add a section to
+    // /services, add it here. The three below the rule are free tools, not
+    // offers, and are deliberately extra.
     services: [
         { name: 'AI Reliability Audit', href: '/services#ai-reliability' },
         { name: 'LLM Integration Sprint', href: '/services#llm-sprint' },
         { name: 'Ops-Automation Build', href: '/services#ops-automation' },
+        { name: 'Local SEO Audit', href: '/services#local-seo' },
+        // ⚠️ FRONT OFFICE AND EMBEDDED ENGINEERING ARE TWO DIFFERENT SERVICES,
+        // and this footer has twice been read as if they were one name for one
+        // thing. /services carries both, with their own sections and anchors:
+        // #front-office is "the follow-up happens without you remembering it"
+        // (monthly, priced after the free audit); #embedded is "I join your team
+        // for a stretch" (fractional retainer, /fractional). Renaming either one
+        // to the other deletes a real offer and points the label at the wrong
+        // anchor. Front Office was simply MISSING here, which is what made the
+        // pair look like an inconsistency.
+        { name: 'Front Office', href: '/services#front-office' },
         { name: 'Embedded Engineering', href: '/services#embedded' },
         { name: 'Free website audit', href: '/website-audit' },
         { name: 'Aura Rank (free tool)', href: '/aura' },
@@ -135,7 +155,12 @@ export function Footer() {
                     </div>
                 </div>
 
-                <div className="mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                {/* mt-10/pt-6 below md: the two service rows added on 7 Dec 2026 (Local SEO
+                    Audit, Front Office) cost ~32px of the homepage height budget, and
+                    this bottom rule was carrying 96px of pure padding on a phone.
+                    Paying for the rows out of the footer's own spacing rather than out
+                    of a section above it. Desktop spacing is unchanged. */}
+                <div className="mt-10 pt-6 md:mt-16 md:pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
                     <p className="text-white/40 text-sm">
                         &copy; {new Date().getFullYear()} JAKLabs. All rights reserved.
                     </p>

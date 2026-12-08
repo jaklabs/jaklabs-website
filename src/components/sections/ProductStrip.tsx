@@ -1,7 +1,5 @@
-'use client'
-
 import Link from 'next/link'
-import { Wrench, LineChart, ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 
 /**
  * The two JAK Labs products, as one compact strip at the foot of the homepage.
@@ -39,6 +37,20 @@ import { Wrench, LineChart, ArrowUpRight } from 'lucide-react'
  * rules. That is why "no signals, no recommendations" and the 30-trade gate are
  * both on the strip rather than left behind on /verdikt: they are the sentences
  * that keep the rest of it safe to say.
+ *
+ * ⚠️ THE SPEC PILLS AND THE ICON TILES ARE GONE (7 Dec 2026), AND ONE OF THOSE
+ * CHANGES IS SUBSTANTIVE. Seven rounded pills across two cards made every spec
+ * the same weight, which is the fault the Services grid had: it put "Free for 90
+ * days" and "No verdict under 30 closed trades" in identical chrome, and the
+ * second one is a COMPLIANCE SENTENCE, not a feature bullet. Set as prose with
+ * the gate last, it reads as the constraint it is. The icon tiles also carried
+ * `accent-cyan`, which was the only cyan left on the homepage after the hero
+ * rebuild cut the palette to violet and white.
+ *
+ * ⚠️ `audience` WAS DECLARED AND NEVER RENDERED. "for developers" / "for
+ * traders" is the single most useful thing on this strip for a local business
+ * owner, because it tells them in three words that neither product is for them.
+ * It is now the first thing in each panel.
  */
 
 const products = [
@@ -50,69 +62,55 @@ const products = [
         specs: ['7-phase Teardown', '9 leaks scored with evidence', '23 modules', 'Free for 90 days'],
         href: '/hood-dev',
         linkLabel: 'How the Teardown works',
-        icon: Wrench,
-        iconColor: 'text-neon-purple',
-        iconBg: 'bg-neon-purple/10',
     },
     {
         name: 'Verdikt',
         tagline: 'the journal traders actually keep',
         audience: 'for traders',
         blurb: 'A record-keeping and educational tool. No signals, no alerts, no recommendations.',
-        specs: ['12 read-only connectors', 'No verdict under 30 closed trades', 'Free to start'],
+        specs: ['12 read-only connectors', 'Free to start', 'No verdict under 30 closed trades'],
         href: '/verdikt',
         linkLabel: 'How the edge engine works',
-        icon: LineChart,
-        iconColor: 'text-accent-cyan',
-        iconBg: 'bg-accent-cyan/10',
     },
 ]
 
 export function ProductStrip() {
     return (
-        <section className="py-12 md:py-20 border-t border-white/10">
+        <section className="border-t border-white/[0.06] bg-[#07070b] py-12 md:py-20">
             <div className="container-custom">
-                <h2 className="text-sm font-semibold uppercase tracking-wider text-white/40 mb-6">
+                <h2 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/35">
                     Also from JAK Labs
                 </h2>
 
-                <div className="grid gap-4 md:grid-cols-2">
+                <div className="mt-7 grid gap-px overflow-hidden rounded-xl bg-white/[0.07] md:grid-cols-2">
                     {products.map((p) => (
                         <Link
                             key={p.name}
                             href={p.href}
-                            className="group rounded-2xl bg-secondary/60 border border-white/5 p-5 hover:border-white/20 transition-colors"
+                            className="group bg-[#0a0a10] p-5 transition-colors hover:bg-[#0d0c15] sm:p-6"
                         >
-                            <div className="flex items-start gap-4">
-                                <div className={`w-10 h-10 shrink-0 rounded-xl ${p.iconBg} flex items-center justify-center`}>
-                                    <p.icon className={`w-5 h-5 ${p.iconColor}`} />
-                                </div>
+                            <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-primary/80">
+                                {p.audience}
+                            </span>
 
-                                <div className="min-w-0 flex-1">
-                                    <div className="flex items-baseline gap-2 flex-wrap">
-                                        <h3 className="font-bold">{p.name}</h3>
-                                        <span className="text-sm text-white/50">— {p.tagline}</span>
-                                    </div>
-
-                                    <p className="mt-1 text-sm text-white/60">{p.blurb}</p>
-
-                                    <ul className="mt-3 flex flex-wrap gap-x-2 gap-y-1.5">
-                                        {p.specs.map((spec) => (
-                                            <li
-                                                key={spec}
-                                                className="text-xs px-2.5 py-1 rounded-full bg-white/5 text-white/50 border border-white/5"
-                                            >
-                                                {spec}
-                                            </li>
-                                        ))}
-                                    </ul>
-
-                                    <span className="mt-3 inline-flex items-center gap-1 text-sm text-white/70 group-hover:text-white transition-colors">
-                                        {p.linkLabel}
-                                        <ArrowUpRight className="w-3.5 h-3.5" />
-                                    </span>
-                                </div>
+                            <div className="mt-3 flex items-baseline gap-2.5">
+                                <h3 className="font-heading text-xl font-bold tracking-tight text-white transition-colors group-hover:text-primary-light">
+                                    {p.name}
+                                </h3>
+                                <span className="text-sm text-white/40">{p.tagline}</span>
                             </div>
+
+                            <p className="mt-2.5 text-sm leading-relaxed text-white/55">{p.blurb}</p>
+
+                            {/* Prose, not pills — so the compliance line does not wear feature chrome. */}
+                            <p className="mt-3 text-xs leading-relaxed text-white/35">
+                                {p.specs.join(' · ')}
+                            </p>
+
+                            <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-white/60 transition-colors group-hover:text-primary">
+                                {p.linkLabel}
+                                <ArrowUpRight className="h-3.5 w-3.5" />
+                            </span>
                         </Link>
                     ))}
                 </div>
