@@ -40,7 +40,7 @@ export default function ContactPage() {
     setError('')
 
     if (!agreedToTerms) {
-      setError('Please agree to the terms and conditions')
+      setError('Please tick the box so I know I can reply to you')
       return
     }
 
@@ -97,7 +97,11 @@ export default function ContactPage() {
     {
       icon: MapPin,
       title: 'Location',
-      value: 'Remote & Worldwide',
+      // ⚠️ NAME THE PLACE. This said "Remote & Worldwide" while the meta
+      // description, the homepage badge and five /ai-for-small-business city
+      // pages all sell being a Michigan engineer. The contact page was the one
+      // place a visitor checks whether that is true.
+      value: 'Lansing, Michigan',
       href: null,
       gradient: 'from-neon-cyan to-neon-blue',
     },
@@ -468,15 +472,21 @@ export default function ContactPage() {
                           />
                         </div>
 
-                        {/* Terms */}
-                        <div className="flex items-center gap-3">
+                        {/* ⚠️ NOT "terms and conditions", AND NOT A LINK. This read "I agree
+                            to the terms and conditions" with href="#" behind it, and there is
+                            no /terms or /privacy route anywhere in src/app — the form blocked
+                            submission until a visitor agreed to a document that does not
+                            exist and could not be opened. If a real terms page is ever
+                            written, link it here; until then the box says what actually
+                            happens to the data. */}
+                        <div className="flex items-start gap-3">
                           <button
                               type="button"
                               role="checkbox"
                               aria-checked={agreedToTerms}
-                              aria-label="I agree to the terms and conditions"
+                              aria-label="I'm happy to be contacted about this enquiry"
                               onClick={() => setAgreedToTerms(!agreedToTerms)}
-                              className={`w-5 h-5 rounded border flex items-center justify-center flex-shrink-0 transition-all duration-300 ${
+                              className={`mt-0.5 w-5 h-5 rounded border flex items-center justify-center flex-shrink-0 transition-all duration-300 ${
                                   agreedToTerms
                                       ? 'bg-gradient-to-r from-neon-purple to-neon-pink border-transparent shadow-[0_0_10px_rgba(168,85,247,0.5)]'
                                       : 'bg-transparent border-white/30 hover:border-white/50'
@@ -495,10 +505,8 @@ export default function ContactPage() {
                             )}
                           </button>
                           <span className="text-sm text-white/60">
-                        I agree to the{' '}
-                            <a href="#" className="text-neon-purple hover:text-neon-pink transition-colors">
-                          terms and conditions
-                        </a>
+                        I&apos;m happy for JAK Labs to contact me about this enquiry. Your
+                        details are used to reply to you and nothing else.
                       </span>
                         </div>
 
