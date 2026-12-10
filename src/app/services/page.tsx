@@ -240,9 +240,12 @@ function PricingCard({ plan, index }: { plan: typeof pricingPlans[0]; index: num
                     {plan.features.map((feature, idx) => (
                         <div key={idx}>
                             <h4 className={`font-semibold mb-3 ${colors.text}`}>{feature.category}</h4>
+                            {/* The marker is pinned and only the TEXT centres (flex-1).
+                                Centring the whole row instead put every row's left edge
+                                somewhere different and the bullets came out as a staircase. */}
                             <ul className="space-y-2">
                                 {feature.items.map((item, itemIdx) => (
-                                    <li key={itemIdx} className="flex items-start justify-center gap-2 text-sm text-white/70 md:justify-start"><span className={`mt-1 ${colors.text}`}>✦</span>{item}</li>
+                                    <li key={itemIdx} className="flex items-start gap-2 text-sm text-white/70"><span className={`mt-1 shrink-0 ${colors.text}`}>✦</span><span className="flex-1">{item}</span></li>
                                 ))}
                             </ul>
                         </div>
