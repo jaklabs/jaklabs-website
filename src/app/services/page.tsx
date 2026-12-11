@@ -123,7 +123,7 @@ const pricingPlans = [
         features: [
             { category: 'What gets automated', items: ['Lead intake → ticketing → scheduling → invoicing', 'Receipt and document OCR', 'QuickBooks / Plaid sync and clean books', 'The follow-up that only happens when someone remembers'] },
             { category: 'Built on your stack', items: ['Your tools where they work, replaced where they do not', 'AWS, Terraform-managed', 'Yours to keep — no platform lock-in'] },
-            { category: 'Why me', items: ['I built exactly this for Haslett Handyman and I still operate it', '$285K invoiced, 99% of it collected or not yet due', '3,965 transactions auto-categorised', '~140 hours of admin removed'] },
+            { category: 'Why me', items: ['I built exactly this for Haslett Handyman and I still operate it', '$285K invoiced, 99% of it collected or not yet due', '3,648 transactions auto-categorised', '~140 hours of admin removed'] },
             { category: 'Optional after', items: [`${subtitle(OFFERS.support)} — to keep it running, improved and supported`] },
             { category: 'Or have it run for you', items: ['Front Office, below — the follow-up happens without you remembering it'] },
         ]

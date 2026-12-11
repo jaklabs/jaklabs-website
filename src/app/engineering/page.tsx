@@ -195,7 +195,7 @@ export default function EngineeringPage() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 fx-stagger">
             {[
               ['$285K', 'invoiced through software I wrote and operate'],
-              ['3,965', 'transactions auto-categorised'],
+              ['3,648', 'transactions auto-categorised'],
               ['~140 hrs', 'of admin removed from my own week'],
               ['1', 'engineer — nothing to production is somebody else\'s job'],
             ].map(([figure, label], i) => (

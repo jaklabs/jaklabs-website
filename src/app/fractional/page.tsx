@@ -94,7 +94,7 @@ const GETTING = [
 // document got wrong.
 const NUMBERS = [
   { n: '$285K', k: 'invoiced through it · $2,906 over 30 days late' },
-  { n: '3,965', k: 'transactions auto-categorised' },
+  { n: '3,648', k: 'transactions auto-categorised' },
   { n: '93', k: 'scheduled automations — 19 of them moving real money' },
   { n: '~140', unit: ' hrs', k: 'of owner admin removed (my estimate)' },
 ]

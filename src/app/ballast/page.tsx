@@ -43,7 +43,7 @@ import { MAILTO as CONTACT_MAILTO } from '@/lib/business'
  *   $285K invoiced ......... haslett-invoiced
  *   $2,906 over 30d late ... haslett-collected
  *   439 jobs ............... haslett-jobs
- *   3,965 transactions ..... haslett-transactions
+ *   3,648 transactions ..... haslett-transactions
  *   93 automations / 19 .... haslett-automations
  *   ~140 hrs ............... haslett-hours      — an ESTIMATE, labelled as one
  *   one engineer ........... headcount
@@ -119,7 +119,7 @@ const MAILTO =
 const READOUT = [
   { n: '$285K', k: 'invoiced through it · $2,906 more than 30 days late' },
   { n: '439', k: 'jobs carried to complete, billed or paid' },
-  { n: '3,965', k: 'bank transactions categorised with nobody touching them' },
+  { n: '3,648', k: 'bank transactions categorised with nobody touching them' },
   { n: '93', k: 'scheduled automations running · 19 of them move real money' },
 ]
 

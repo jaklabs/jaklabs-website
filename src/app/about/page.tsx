@@ -441,7 +441,7 @@ export default function AboutPage() {
                     >
                         {[
                             { figure: '$285K', label: 'invoiced through software I wrote and operate' },
-                            { figure: '3,965', label: 'transactions categorised without anyone touching them' },
+                            { figure: '3,648', label: 'transactions categorised without anyone touching them' },
                             { figure: '~140 hrs', label: 'of admin taken out of my own week' },
                             { figure: '1', label: 'engineer — start to production, including the infrastructure' },
                         ].map((stat) => (

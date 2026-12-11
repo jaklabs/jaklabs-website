@@ -95,7 +95,7 @@ export const INDUSTRIES: Industry[] = [
       },
     ],
     proof:
-      'I run Haslett Handyman on software I wrote: $285K invoiced, 3,965 transactions '
+      'I run Haslett Handyman on software I wrote: $285K invoiced, 3,648 transactions '
       + 'auto-categorised, and about 140 hours of admin taken out of my week.',
     offer: 'ops',
     tier: 1,

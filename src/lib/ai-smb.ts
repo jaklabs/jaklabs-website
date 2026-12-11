@@ -107,7 +107,7 @@ export const PROOF: ProofPoint[] = [
   { value: '$285K', claim: 'invoiced through software I wrote and still operate', fact: 'haslett-invoiced' },
   { value: '$269K', claim: 'of that collected, with $2,906 more than 30 days late', fact: 'haslett-collected' },
   { value: '439', claim: 'jobs carried end to end — completed, billed or paid', fact: 'haslett-jobs' },
-  { value: '3,965', claim: 'transactions categorised without anyone touching them', fact: 'haslett-transactions' },
+  { value: '3,648', claim: 'transactions categorised without anyone touching them', fact: 'haslett-transactions' },
   { value: '~140 hours', claim: 'of admin taken out of my own week', fact: 'haslett-hours' },
   { value: 'one engineer', claim: 'start to production, including the infrastructure', fact: 'headcount' },
 ]

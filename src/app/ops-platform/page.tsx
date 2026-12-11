@@ -20,7 +20,7 @@ import { MAILTO as CONTACT_MAILTO } from '@/lib/business'
  *   $285K invoiced ......... haslett-invoiced
  *   $2,906 over 30d late ... haslett-collected
  *   439 jobs ............... haslett-jobs      (re-derived 2026-12-11, see below)
- *   3,965 transactions ..... haslett-transactions
+ *   3,648 transactions ..... haslett-transactions
  *   ~140 hrs ............... haslett-hours     — an ESTIMATE, labelled as one
  *
  * TWO CLAIMS FROM THE DESIGN ARTIFACT DID NOT SURVIVE VERIFICATION:
@@ -108,7 +108,7 @@ const MAILTO =
 const METRICS = [
   { n: '$285K', k: 'invoiced through it · $2,906 over 30 days late' },
   { n: '439', k: 'jobs carried to complete, billed or paid' },
-  { n: '3,965', k: 'bank transactions auto-categorised' },
+  { n: '3,648', k: 'bank transactions auto-categorised' },
   { n: '~140', unit: ' hrs', k: 'of admin removed from my week (my estimate)' },
 ]
 
