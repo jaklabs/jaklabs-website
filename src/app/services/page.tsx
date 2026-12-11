@@ -123,7 +123,7 @@ const pricingPlans = [
         features: [
             { category: 'What gets automated', items: ['Lead intake → ticketing → scheduling → invoicing', 'Receipt and document OCR', 'QuickBooks / Plaid sync and clean books', 'The follow-up that only happens when someone remembers'] },
             { category: 'Built on your stack', items: ['Your tools where they work, replaced where they do not', 'AWS, Terraform-managed', 'Yours to keep — no platform lock-in'] },
-            { category: 'Why me', items: ['I built exactly this for Haslett Handyman and I still operate it', '$216K invoiced at ~99% collected', '3,235 transactions auto-categorised', '~140 hours of admin removed'] },
+            { category: 'Why me', items: ['I built exactly this for Haslett Handyman and I still operate it', '$285K invoiced, 99% of it collected or not yet due', '3,965 transactions auto-categorised', '~140 hours of admin removed'] },
             { category: 'Optional after', items: [`${subtitle(OFFERS.support)} — to keep it running, improved and supported`] },
             { category: 'Or have it run for you', items: ['Front Office, below — the follow-up happens without you remembering it'] },
         ]
@@ -142,7 +142,7 @@ const pricingPlans = [
             // cannot say it, so it belongs on the page — and if the gate is ever
             // lowered, this block has to come off with it.
             { category: 'You stay in control', items: ['Nothing a customer sees goes out until you have read it', 'You approve from your phone — you never write the message', 'One tap clears a whole morning of them'] },
-            { category: 'Why me', items: ['It runs my own business before it runs yours', '51 scheduled automations, 18 of them moving real money', '$216K invoiced through software I wrote and still operate', '~140 hours of admin removed'] },
+            { category: 'Why me', items: ['It runs my own business before it runs yours', '93 scheduled automations, 19 of them moving real money', '$285K invoiced through software I wrote and still operate', '~140 hours of admin removed'] },
             { category: 'How it is priced', items: ['Starts with the free 30-minute Operations Audit', 'The scope — and the price — comes out of what that finds', 'Monthly, cancel with notice. The build that sets it up is priced separately'] },
         ]
     },

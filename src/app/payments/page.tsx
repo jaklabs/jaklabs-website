@@ -74,8 +74,8 @@ import { OFFERS, subtitle } from '@/lib/pricing'
  * FIGURES: the only production numbers here are Haslett's, and the copy says
  * they are mine rather than a customer's. Register ids in
  * jak-labs/content-engine/facts.toml:
- *   $216K invoiced ............. haslett-invoiced
- *   $192K collected / $650 ..... haslett-collected
+ *   $285K invoiced ............. haslett-invoiced
+ *   $269K collected / $2,906 ... haslett-collected
  *   one engineer ............... headcount
  *
  * SKIN: graphite with a ledger mint, scoped to .payments-skin in globals.css.
@@ -203,7 +203,7 @@ const WHY: [string, string][] = [
   ],
   [
     'It was built for a business that had to survive it',
-    'The first business on it is my own trades company, which has put $216K through software I wrote and still operate — $192K of that collected, with under $650 more than 30 days late. I am not the test customer here, I am the first one.',
+    'The first business on it is my own trades company, which has put $285K through software I wrote and still operate — $269K of that collected, with $2,906 more than 30 days late. I am not the test customer here, I am the first one.',
   ],
 ]
 

@@ -1,7 +1,7 @@
 ---
 title: "AI Automation Specialist: the job is making them fail loudly"
 slug: ai-automation-specialist-fail-loudly
-excerpt: "Post three of ten, and the first one I hold. I have 51 scheduled automations running a real business. Building them was the easy part and not the job."
+excerpt: "Post three of ten, and the first one I hold. I have 93 scheduled automations running a real business. Building them was the easy part and not the job."
 series: "The Ten"
 seriesIndex: 3
 category: Engineering
@@ -9,9 +9,9 @@ authorName: JD Kemp
 status: DRAFT
 ---
 
-This is the first job on the list I actually do. I have **51 scheduled
+This is the first job on the list I actually do. I have **93 scheduled
 automations** running a home-services business — billing, crew payouts, work
-order intake, lead capture, close-out. Eighteen of them move real money.
+order intake, lead capture, close-out. Nineteen of them move real money.
 
 Building them was not the hard part, and it is not the job.
 

@@ -40,11 +40,11 @@ import { MAILTO as CONTACT_MAILTO } from '@/lib/business'
  * rate instead; read the note at the top of that file before touching it.
  *
  * ⚠️ EVERY FIGURE IS REGISTER-BACKED. jak-labs/content-engine/facts.toml:
- *   $216K invoiced ......... haslett-invoiced
- *   $610 over 30d late ..... haslett-collected
- *   253 jobs ............... haslett-jobs
- *   3,235 transactions ..... haslett-transactions
- *   51 automations / 18 ..... haslett-automations
+ *   $285K invoiced ......... haslett-invoiced
+ *   $2,906 over 30d late ... haslett-collected
+ *   439 jobs ............... haslett-jobs
+ *   3,965 transactions ..... haslett-transactions
+ *   93 automations / 19 .... haslett-automations
  *   ~140 hrs ............... haslett-hours      — an ESTIMATE, labelled as one
  *   one engineer ........... headcount
  *   free ................... audit-free
@@ -117,10 +117,10 @@ const MAILTO =
 // Haslett's production record. NOT Ballast's customer record — Haslett is my
 // own company and the copy around this says so.
 const READOUT = [
-  { n: '$216K', k: 'invoiced through it · $610 more than 30 days late' },
-  { n: '253', k: 'jobs carried to complete, billed or paid' },
-  { n: '3,235', k: 'bank transactions categorised with nobody touching them' },
-  { n: '51', k: 'scheduled automations running · 18 of them move real money' },
+  { n: '$285K', k: 'invoiced through it · $2,906 more than 30 days late' },
+  { n: '439', k: 'jobs carried to complete, billed or paid' },
+  { n: '3,965', k: 'bank transactions categorised with nobody touching them' },
+  { n: '93', k: 'scheduled automations running · 19 of them move real money' },
 ]
 
 const DOES = [
@@ -185,7 +185,7 @@ export const metadata: Metadata = {
     title: 'Priced per shop, not per tech.',
     description:
       'The software that runs my own service business, being made available to shops priced out '
-      + 'of the enterprise tools. $216K invoiced through it. Founding shops for early 2027.',
+      + 'of the enterprise tools. $285K invoiced through it. Founding shops for early 2027.',
   }),
 }
 

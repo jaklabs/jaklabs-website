@@ -21,8 +21,8 @@ ten entries this is the one I would defend hardest.
 ## The receipts first
 
 Haslett Handyman is a home-services company in Michigan. Through software I wrote
-and still operate: **$216K invoiced**, **$192K collected**, **253 jobs** carried
-end to end, **51 scheduled automations** running the parts nobody should do by
+and still operate: **$285K invoiced**, **$269K collected**, **439 jobs** carried
+end to end, **93 scheduled automations** running the parts nobody should do by
 hand.
 
 There are crews, because someone has to be on the roof. Everything above the work

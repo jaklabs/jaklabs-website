@@ -100,8 +100,8 @@ const PROJECTS: Project[] = [
     what: 'A handyman and property-maintenance business in Haslett, Michigan, and the software that runs it.',
     detail: [
       'Email arrives, a ticket is created, the job gets scheduled, the invoice goes out.',
-      '253 jobs processed through the system, and 3,235 transactions categorised by it.',
-      '51 scheduled automations, 18 of which move money without being asked.',
+      '439 jobs processed through the system, and 3,965 transactions categorised by it.',
+      '93 scheduled automations, 19 of which move money without being asked.',
       'The public site replaced a Webflow build: 123 URLs, every existing post preserved.',
     ],
     stack: 'Next.js · AWS Amplify · Lambda · DynamoDB',

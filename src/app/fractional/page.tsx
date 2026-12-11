@@ -26,7 +26,7 @@ import { social } from '@/lib/social'
  *     so both numbers are quoted separately instead.
  *
  *   "~17,000-line Python service layer" — measured 18,095 non-test lines.
- *     Now ~18,000.
+ *     Now ~36,000.
  *
  *   "125+ tests" on the telehealth platform — the suite actually runs 608 tests
  *     across 140 suites, 0 failing. Low by a factor of five.
@@ -93,9 +93,9 @@ const GETTING = [
 // Every figure register-backed. See the header note for the three the source
 // document got wrong.
 const NUMBERS = [
-  { n: '$216K', k: 'invoiced through it · $610 over 30 days late' },
-  { n: '3,235', k: 'transactions auto-categorised' },
-  { n: '51', k: 'scheduled automations — 18 of them moving real money' },
+  { n: '$285K', k: 'invoiced through it · $2,906 over 30 days late' },
+  { n: '3,965', k: 'transactions auto-categorised' },
+  { n: '93', k: 'scheduled automations — 19 of them moving real money' },
   { n: '~140', unit: ' hrs', k: 'of owner admin removed (my estimate)' },
 ]
 
@@ -106,8 +106,8 @@ const RECEIPTS = [
     p: 'Owner web and crew mobile on AWS serverless. Email-driven auto-ticketing, a multi-rate '
       + 'billing engine, scheduling, CRM, Plaid and QuickBooks sync, receipt OCR through Claude '
       + 'vision, and a Profit First accounting layer.',
-    detail: 'Billing, crew payouts and A/R run on roughly 18,000 lines of Python — 51 scheduled '
-      + 'automations, 18 of which move real money, every one dry-running unless explicitly told '
+    detail: 'Billing, crew payouts and A/R run on roughly 36,000 lines of Python — 93 scheduled '
+      + 'automations, 19 of which move real money, every one dry-running unless explicitly told '
       + 'to commit.',
     href: '/ops-platform',
     cta: 'See the platform',

@@ -109,8 +109,8 @@ the only person running it.
 
 The handyman company existed. It had customers, invoices, crews and a scheduling
 problem, and I wrote software because the business was drowning in admin. To
-date **$216K has been invoiced** through software I wrote and still operate, and
-**$192K collected**, across **253 jobs** carried end to end, with **51 scheduled
+date **$285K has been invoiced** through software I wrote and still operate, and
+**$269K collected**, across **439 jobs** carried end to end, with **93 scheduled
 automations** running the parts nobody should be doing by hand.
 
 Every one of those numbers is downstream of demand that already existed. The
