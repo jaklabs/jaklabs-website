@@ -26,7 +26,12 @@ import { social } from '@/lib/social'
  *     so both numbers are quoted separately instead.
  *
  *   "~17,000-line Python service layer" — measured 18,095 non-test lines.
- *     Now ~36,000.
+ *     Recounted 2026-10-06: ~36,000. Recounted 2026-12-11: 72,769 across 205
+ *     files, so it has doubled twice. ⚠️ The 2026-12-11 figure pass shipped
+ *     ~36,000 here by reading the register row instead of re-running the
+ *     row’s own command; it is measure-haslett.py::loc() now.
+ *     The claim narrowed too — most of those lines are review, presence and
+ *     marketing automation, not the money path.
  *
  *   "125+ tests" on the telehealth platform — the suite actually runs 608 tests
  *     across 140 suites, 0 failing. Low by a factor of five.
@@ -106,7 +111,7 @@ const RECEIPTS = [
     p: 'Owner web and crew mobile on AWS serverless. Email-driven auto-ticketing, a multi-rate '
       + 'billing engine, scheduling, CRM, Plaid and QuickBooks sync, receipt OCR through Claude '
       + 'vision, and a Profit First accounting layer.',
-    detail: 'Billing, crew payouts and A/R run on roughly 36,000 lines of Python — 93 scheduled '
+    detail: 'Billing, crew payouts and A/R run on part of a 73,000-line Python automation layer — 93 scheduled '
       + 'automations, 19 of which move real money, every one dry-running unless explicitly told '
       + 'to commit.',
     href: '/ops-platform',
