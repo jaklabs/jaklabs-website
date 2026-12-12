@@ -2,7 +2,7 @@
 
 import { useRef } from 'react'
 import { motion, useInView, useScroll, useTransform } from 'framer-motion'
-import { Target, Lightbulb, Users, Award, ArrowRight, Github, ShieldCheck, Database, Workflow } from 'lucide-react'
+import { Target, Lightbulb, Users, Award, ArrowRight, Github, ShieldCheck, Database, Workflow, Download } from 'lucide-react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { Card } from '@/components/ui'
@@ -509,6 +509,17 @@ export default function AboutPage() {
                                 <Github className="mr-2 w-5 h-5" />
                                 Read the code
                             </Link>
+                            {/* Plain <a>, not next/link: this is a static file in public/,
+                                not a route, and `download` is what makes the browser save it
+                                rather than open the PDF viewer in a new tab. */}
+                            <a
+                                href="/JD-Kemp-Resume.pdf"
+                                download="JD-Kemp-Resume.pdf"
+                                className="btn-secondary group inline-flex items-center"
+                            >
+                                <Download className="mr-2 w-5 h-5" />
+                                Download r&eacute;sum&eacute;
+                            </a>
                             <Link href="/contact" className="btn-primary group inline-flex items-center">
                                 Talk about an engagement
                                 <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
