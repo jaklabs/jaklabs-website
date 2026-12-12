@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from 'react'
 import Image from 'next/image'
 import { motion, useInView } from 'framer-motion'
-import { Mail, Phone, MapPin, Clock, CheckCircle, Send, Sparkles } from 'lucide-react'
+import { Mail, Phone, MapPin, Clock, CheckCircle, Send, Sparkles, Download } from 'lucide-react'
 import { captureCampaign, getCampaign } from '@/lib/campaign'
 import { EMAIL, MAILTO, PHONE_DISPLAY, PHONE_HREF } from '@/lib/business'
 
@@ -246,6 +246,27 @@ export default function ContactPage() {
                   </motion.div>
               ))}
             </div>
+
+            {/* A button under the grid rather than a fifth card: the grid is
+                grid-cols-2 md:grid-cols-4, so a fifth tile strands an orphan on
+                BOTH breakpoints. Same control and wording as /about, because it
+                is the same file — two different-looking buttons for one download
+                reads as two different documents. */}
+            <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={contactInfoInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.6, delay: 0.5 }}
+                className="mt-10 flex justify-center"
+            >
+              <a
+                  href="/JD-Kemp-Resume.pdf"
+                  download="JD-Kemp-Resume.pdf"
+                  className="btn-secondary group inline-flex items-center"
+              >
+                <Download className="mr-2 w-5 h-5" />
+                Download r&eacute;sum&eacute;
+              </a>
+            </motion.div>
           </div>
         </section>
 
