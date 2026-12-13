@@ -1,4 +1,21 @@
-// Every published price for JAK Labs, in ONE place.
+// Every price for JAK Labs, in ONE place.
+//
+// ⚠️⚠️ NONE OF THESE ARE PUBLISHED ANY MORE (JD, 2026-12-13). The homepage, the
+// services page, /payments, /industries and /ai-for-small-business quoted money
+// to people who had never spoken to him. He wants the free Operations Audit
+// first and the number after he has seen the job — "I would rather them consult
+// with me and meet and then we can talk about pricing".
+//
+// So `subtitle()` renders the CADENCE and the TERMS and never the figure, and
+// no page reads `.price` any more. `scripts/check-no-published-prices.mjs`
+// scans the built HTML and fails the build if one reappears.
+//
+// THE NUMBERS STAY IN THIS FILE ON PURPOSE. They are what JD quotes on the
+// call; deleting them would move them into his head and into old PDFs, which is
+// how two clients get told two different figures. Keeping one definition also
+// keeps the guard honest — both checks read this file to know what to look for,
+// so a reprice updates the ban list by itself. This file is now INTERNAL: the
+// rule below is unchanged in force and stronger in scope.
 //
 // WHY THIS EXISTS — the measurement, taken 2026-11-07
 //
@@ -39,7 +56,6 @@
 // recurring product alongside the one-off ones — so "no price says per month"
 // is no longer available as the thing that disambiguates them. It has to be
 // said on every line, in both directions.
-export type Cadence = 'one-time' | 'monthly' | 'enquire'
 
 // ── WHY ONE OFFER DELIBERATELY CARRIES NO NUMBER (JD, 2026-11-07) ───────────
 //
@@ -66,66 +82,34 @@ export type Cadence = 'one-time' | 'monthly' | 'enquire'
 // Embedded Engineering has published this way since it existed, so this is the
 // existing pattern rather than a new exception.
 
-export interface Offer {
-  id: string
-  title: string
-  /** The price as published. Never recomputed, never formatted elsewhere. */
-  price: string
-  cadence: Cadence
-  /** Lead time for one-time work; billing terms for monthly. */
-  terms: string
-  /** The matching `id` in jak-labs/content-engine/facts.toml, so the two cannot drift. */
-  fact: string
-}
+import type { Offer } from './offers'
+import { OFFERS } from './offers'
 
-export const OFFERS: Record<string, Offer> = {
-  aiReliability: {
-    id: 'ai-reliability', title: 'AI Reliability Audit',
-    price: '$2,500', cadence: 'one-time', terms: 'delivered in about a week',
-    fact: 'price-audit',
-  },
-  localSeo: {
-    id: 'local-seo', title: 'Local SEO Audit',
-    price: '$1,500', cadence: 'one-time', terms: 'delivered in about a week',
-    fact: 'price-seo-audit',
-  },
-  llmSprint: {
-    id: 'llm-sprint', title: 'LLM Integration Sprint',
-    price: 'From $7,500', cadence: 'one-time', terms: 'delivered in 2–4 weeks',
-    fact: 'price-sprint',
-  },
-  opsAutomation: {
-    id: 'ops-automation', title: 'Ops-Automation Build',
-    price: 'From $6,000', cadence: 'one-time', terms: 'delivered in 2–4 weeks',
-    fact: 'price-ops',
-  },
-  support: {
-    id: 'support', title: 'Support after a build',
-    price: '$1–2K', cadence: 'monthly', terms: 'optional, cancel with notice',
-    fact: 'price-support',
-  },
-  frontOffice: {
-    id: 'front-office', title: 'Front Office',
-    // No number on purpose — see the Cadence comment above.
-    price: '', cadence: 'enquire', terms: 'priced per business after the free Operations Audit',
-    fact: 'frontoffice-terms',
-  },
-}
-
-/** The published price line for an offer. The only place these words are assembled.
+/** What JD quotes, keyed by the offer id in lib/offers.ts.
  *
- * ⚠️ `enquire` renders "Monthly · <terms>" and never an empty price followed by a
- * middot. An offer with no number must not produce a line that LOOKS like a price
- * was meant to be there and is missing — that reads as a bug to a prospect, and a
- * page that looks broken where the price goes is worse than one that says
- * plainly how it is priced.
+ * ⚠️ NOTHING IN src/app OR src/components MAY IMPORT THIS FILE. It is read by
+ * `scripts/check-pricing.mjs` and `scripts/check-no-published-prices.mjs`, and
+ * by JD on the call. An import from a page is how the figures reached a browser
+ * the first time — see the note at the top of lib/offers.ts.
  */
-export function subtitle(o: Offer): string {
-  if (o.cadence === 'enquire') return `Monthly · ${o.terms}`
-  if (o.cadence === 'monthly') return `${o.price} per month · ${o.terms}`
-  return `${o.price} one-time · ${o.terms}`
+export const PRICES: Record<string, string> = {
+  'ai-reliability': '$2,500',
+  'local-seo': '$1,500',
+  'llm-sprint': 'From $7,500',
+  'ops-automation': 'From $6,000',
+  'support': '$1–2K',
+  // Front Office has never had one — see the Cadence note above.
+  'front-office': '',
 }
 
-/** The typical build range, for meta descriptions and the stats strip. */
+/** The price for an offer, for quoting. Never rendered. */
+export const priceOf = (o: Offer): string => PRICES[o.id] ?? ''
+
+/** Every offer that has a number, for the quote conversation. */
+export const quotable = (): Array<[string, string]> =>
+  Object.values(OFFERS).filter((o) => PRICES[o.id]).map((o) => [o.title, PRICES[o.id]])
+
+/** The typical build range. Not published since 2026-12-13; kept as the figure
+ * JD quotes and as the string both guards ban from the build output. */
 export const BUILD_RANGE = '$2,500–$10,000'
 export const BUILD_RANGE_SHORT = '$2.5–10K'

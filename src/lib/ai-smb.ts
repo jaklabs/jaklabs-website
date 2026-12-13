@@ -1,8 +1,7 @@
-import { OFFERS as PRICES, BUILD_RANGE } from './pricing'
+import { OFFERS as PRICES } from './offers'
 
 // `From $6,000` reads wrong mid-sentence, so the bare figure is derived once.
 // Same trick as lib/industries.ts, for the same reason.
-const OPS_FROM = PRICES.opsAutomation.price.replace('From ', '')
 
 /**
  * "AI for small business" — the pillar page and the city pages under it.
@@ -210,8 +209,8 @@ export const COMPARISON: CompareRow[] = [
     question: 'What it costs',
     workshop: `Nothing up front, then a monthly fee per seat once the free period ends.`,
     build:
-      `The assessment is free. A build is a one-time price — most land within ${BUILD_RANGE} — `
-      + 'and you own what I build.',
+      'The assessment is free. A build is a one-time price, agreed before I start, and you '
+      + 'own what I build.',
   },
   {
     question: 'Where to start',
@@ -234,11 +233,11 @@ export interface Faq {
 export const FAQ: Faq[] = [
   {
     q: 'What does it cost?',
-    a: `The assessment is free and stays free. A build is a one-time price — ${PRICES.opsAutomation.title} `
-      + `work starts at ${OPS_FROM} and most of what I do lands within ${BUILD_RANGE} — and the `
-      + `optional support afterwards is ${PRICES.support.price} a month, never bundled into the build. `
-      + 'The reason the half-hour comes first is that I cannot tell you which of those you need '
-      + 'until I know what happens between a customer calling you and you getting paid.',
+    a: `The assessment is free and stays free. A build is a one-time price for a fixed scope, `
+      + `and support afterwards is monthly, optional and never bundled into the build. I quote `
+      + `both after the half-hour, not before it — because I cannot tell you which of them you `
+      + `need until I know what happens between a customer calling you and you getting paid, `
+      + `and a number given before that is a guess dressed up as a price.`,
   },
   {
     q: 'Do I need to be technical?',

@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 }
 
 const ROUTES = [
-  { href: '/services', label: 'Services & pricing', hint: 'Fixed scope, published prices' },
+  { href: '/services', label: 'Services', hint: 'Fixed scope, quoted after the free audit' },
   { href: '/work', label: 'Work', hint: 'What I have actually shipped' },
   { href: '/blog', label: 'Blog', hint: 'How the systems get built' },
   { href: '/contact', label: 'Book a free audit', hint: '30 minutes, no signup' },

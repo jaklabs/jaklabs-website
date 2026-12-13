@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { social } from '@/lib/social'
 import { jsonLd } from '@/lib/jsonLd'
-import { OFFERS as PRICES, subtitle } from '@/lib/pricing'
+import { OFFERS as PRICES, subtitle } from '@/lib/offers'
 import {
   CLAIM_GAP, COMPARISON, FAQ, INDEPENDENCE, OPENWORKS, PROCESS, PROOF,
 } from '@/lib/ai-smb'
@@ -319,7 +319,7 @@ export default function AiForSmallBusinessPage() {
             </p>
             <div className="flex flex-wrap gap-4">
               <Link href="/contact" className="btn-primary">Book the free 30 minutes</Link>
-              <Link href="/services" className="btn-secondary">Every published price</Link>
+              <Link href="/services" className="btn-secondary">Everything I build</Link>
             </div>
           </div>
         </div>

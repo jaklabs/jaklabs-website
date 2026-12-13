@@ -17,7 +17,7 @@ const values = [
     {
         icon: Lightbulb,
         title: 'Plain answers',
-        description: 'Published pricing, honest scope, and "you do not need this" when that is the answer.',
+        description: 'A straight quote after I have seen the work, honest scope, and "you do not need this" when that is the answer.',
         glowColor: 'shadow-[0_0_30px_rgba(255,45,146,0.3),0_0_60px_rgba(255,45,146,0.1)]',
     },
     {

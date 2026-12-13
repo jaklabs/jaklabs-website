@@ -5,7 +5,7 @@ import { motion, useInView, useScroll, useTransform } from 'framer-motion'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
-import { OFFERS, subtitle, BUILD_RANGE_SHORT } from '@/lib/pricing'
+import { OFFERS, subtitle } from '@/lib/offers'
 
 // True and checkable. The previous set — 125+ projects, 150+ clients served,
 // 100% satisfaction — was invented, and a fabricated number is the cheapest
@@ -14,7 +14,7 @@ const stats = [
     { value: '456', label: 'MICHIGAN SITES AUDITED' },
     { value: '7', label: 'CHECKS, FREE, NO SIGNUP' },
     { value: '1', label: 'ENGINEER ON YOUR PROJECT' },
-    { value: BUILD_RANGE_SHORT, label: 'TYPICAL BUILD' },
+    { value: '30 MIN', label: 'FREE OPERATIONS AUDIT' },
 ]
 
 // Four service areas, each its own pillar. The hrefs are anchors into the
@@ -47,9 +47,18 @@ const services = [
     { id: 'embedded', title: 'Embedded Engineering', description: 'I join your team for a stretch and ship on your real systems. Forward-deployed, monthly, no recruiter.', href: '#embedded' },
 ]
 
-// The offers ladder: Audit → Build → Retainer. Prices are on the page on
-// purpose — the whole positioning rests on published pricing, and a prospect
-// who has to book a call to learn a number usually just leaves.
+// The offers ladder: Audit → Build → Retainer.
+//
+// ⚠️ THE PRICES CAME OFF THIS PAGE ON 2026-12-13, JD's call, and this comment
+// used to argue the opposite: "prices are on the page on purpose — the whole
+// positioning rests on published pricing, and a prospect who has to book a call
+// to learn a number usually just leaves". Worth keeping, because the objection
+// is real and the answer to it is structural rather than a change of mind: the
+// front door is not a call. The 30-minute Operations Audit and the 7-check
+// website review are free, need no signup, and are already how this page asks
+// people in. So the ask is not "ring me to hear a number", it is "take the free
+// audit and the scope comes out of what it finds" — which is the argument
+// lib/pricing.ts already made for Front Office, now applied to all of them.
 //
 // Everything claimed here is something JD has actually shipped. The telehealth
 // platform is BUILT AND OWNED with no live tenant; it is never described as a
@@ -74,7 +83,7 @@ const pricingPlans = [
         // worse than not ranking". JD now takes it, so the redirect comes off.
         //
         // ⚠️ SOLD AS A ONE-OFF, NEVER A RETAINER. That was the explicit choice:
-        // fixed scope and a published price, like everything else here. An SEO
+        // fixed scope and one price, like everything else here. An SEO
         // retainer is the one shape that commits time every month and is hardest
         // to walk back once sold.
         //

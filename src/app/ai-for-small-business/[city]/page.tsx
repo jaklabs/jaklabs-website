@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { social, cityCard } from '@/lib/social'
 import { jsonLd } from '@/lib/jsonLd'
-import { OFFERS as PRICES, subtitle } from '@/lib/pricing'
+import { OFFERS as PRICES, subtitle } from '@/lib/offers'
 import { CITIES, getCity, citySlugs } from '@/lib/ai-smb-cities'
 import { cityCampaign } from '@/lib/cities'
 import { INDEPENDENCE } from '@/lib/ai-smb'
@@ -245,7 +245,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
             <p className="subheading mb-4">What it costs</p>
             <h2 className="heading-md mb-6">
               Free to find out, then a{' '}
-              <span className="text-gradient-neon">published price</span>
+              <span className="text-gradient-neon">one-time price</span>
             </h2>
             <div className="space-y-4 mb-8">
               <div className="border-t border-white/10 pt-4">
@@ -264,7 +264,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
               </Link>{' '}
               ·{' '}
               <Link href="/services" className="text-neon-purple hover:text-neon-pink">
-                every published price
+                everything I build
               </Link>
             </p>
           </div>

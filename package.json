@@ -12,6 +12,7 @@
     "check:mobile": "node scripts/check-mobile-height.mjs",
     "check:contact": "node scripts/check-contact.mjs",
     "check:pricing": "node scripts/check-pricing.mjs",
+    "check:no-prices": "node scripts/check-no-published-prices.mjs",
     "check:cities": "node scripts/check-cities.mjs",
     "check:hint": "node scripts/check-hint-clearance.mjs"
   },

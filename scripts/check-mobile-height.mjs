@@ -34,8 +34,9 @@
 //  Usage:  npm run build && npx next start -p 3999 &   then  npm run check:mobile
 //          npm run check:mobile -- https://jaklabs.io
 
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync } from 'node:fs'
 import { join } from 'node:path'
+import { pricesFromSource, spellings } from './lib/prices.mjs'
 import puppeteer from 'puppeteer-core'
 
 // NOT `new URL('..', import.meta.url)` — the URL to measure is a module-level
@@ -308,15 +309,8 @@ if (m.firstOffer === null) {
 // ⚠️ READ FROM src/lib/pricing.ts, not from a list kept here. check-pricing.mjs
 // reads the same file the same way; a guard carrying its own copy of the prices
 // is a second place for them to live, and the next reprice updates one of them.
-const published = (() => {
-    const src = readFileSync(join(ROOT, 'src', 'lib', 'pricing.ts'), 'utf8')
-    const out = new Set()
-    for (const x of src.matchAll(/price:\s*'([^']+)'/g)) out.add(x[1].replace(/^From\s+/i, ''))
-    for (const x of src.matchAll(/^export const BUILD_RANGE\w*\s*=\s*'([^']+)'/gm)) out.add(x[1])
-    out.delete('')
-    return [...out]
-})()
-const onPage = published.filter((price) => m.text.includes(price))
+const published = pricesFromSource(ROOT)
+const onPage = published.filter((price) => spellings(price).some((sp) => m.text.includes(sp)))
 line(onPage.length === 0, 'no published price on the page',
     onPage.length ? onPage.join(', ') : `none of ${published.length} checked`, 'none')
 

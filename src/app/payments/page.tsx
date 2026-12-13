@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { social } from '@/lib/social'
 import Link from 'next/link'
 import localFont from 'next/font/local'
-import { OFFERS, subtitle } from '@/lib/pricing'
+import { OFFERS, subtitle } from '@/lib/offers'
 
 /**
  * /payments — taking payment, sold as a service to ANY business.
@@ -540,7 +540,7 @@ export default function PaymentsPage() {
               </Link>
             </div>
             <p className="pm-faint mt-6 text-sm">
-              One engineer, published prices, and no obligation at the end of the call.
+              One engineer, a fixed scope, and no obligation at the end of the call.
             </p>
           </div>
         </div>

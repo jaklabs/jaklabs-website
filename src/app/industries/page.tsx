@@ -112,7 +112,7 @@ export default function IndustriesPage() {
                 <p className="text-sm text-white/60">{ind.pain}</p>
                 {ind.offer && (
                   <p className="mt-4 text-xs text-white/40">
-                    {OFFERS[ind.offer].name} · {OFFERS[ind.offer].price}
+                    {OFFERS[ind.offer].name} · fixed scope, quoted after the free audit
                   </p>
                 )}
               </Link>

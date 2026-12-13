@@ -3,7 +3,7 @@ import Link from 'next/link'
 import localFont from 'next/font/local'
 import { social } from '@/lib/social'
 import { MAILTO as CONTACT_MAILTO } from '@/lib/business'
-import { OFFERS } from '@/lib/pricing'
+import { OFFERS } from '@/lib/offers'
 
 /**
  * Quarry — the growth-compliance engine. Free to run, paid to ship inside
@@ -192,7 +192,11 @@ const TIERS = [
 const ADDONS = [
   {
     lab: 'Coverage pack',
-    price: OFFERS.aiReliability.price,
+    // ⚠️ WAS `OFFERS.aiReliability.price`. Quarry's own prices below are a
+    // product rate card and they stay; this one was the SERVICES audit price
+    // wearing a different label, and JD stopped publishing those on
+    // 2026-12-13. Scoped per jurisdiction, quoted on enquiry.
+    price: 'Per jurisdiction',
     p: 'A jurisdiction or a vertical researched, cited and merged into the register within 30 days. Yours on merge; public 90 days later.',
   },
   {

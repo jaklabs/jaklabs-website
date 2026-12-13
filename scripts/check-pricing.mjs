@@ -28,21 +28,16 @@
 
 import { readFileSync, readdirSync, statSync, mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
+// ⚠️ ONE extractor for every price guard — see scripts/lib/prices.mjs for the
+// afternoon that cost.
+import { pricesFromSource, SOURCE_OF_TRUTH } from './lib/prices.mjs';
 import { tmpdir } from 'node:os';
 
 const ROOT = new URL('..', import.meta.url).pathname;
-const SOURCE_OF_TRUTH = join('src', 'lib', 'pricing.ts');
 
 // Read from the source file itself, so adding or repricing an offer needs no edit here.
 // A guard carrying its own copy of the list is a second place for the list to live.
-function pricesFromSource(root) {
-  const src = readFileSync(join(root, SOURCE_OF_TRUTH), 'utf8');
-  const out = new Set();
-  for (const m of src.matchAll(/price:\s*'([^']+)'/g)) out.add(m[1].replace(/^From\s+/i, ''));
-  for (const m of src.matchAll(/^export const BUILD_RANGE\w*\s*=\s*'([^']+)'/gm)) out.add(m[1]);
-  out.delete('');
-  return [...out];
-}
+
 
 const strip = (t) =>
   t.replace(/\/\*[\s\S]*?\*\//g, '')

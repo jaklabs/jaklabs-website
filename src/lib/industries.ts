@@ -1,10 +1,9 @@
 // Aliased: this file already exports its own `OFFERS` (per-industry offer links,
 // a different concept). Renaming either one would churn every importer.
-import { OFFERS as PRICES, BUILD_RANGE } from './pricing'
+import { OFFERS as PRICES } from './offers'
 
 // `From $6,000` reads wrong mid-sentence ("start at From $6,000"), so the bare
 // figure is derived once here rather than stripped at four call sites.
-const OPS_FROM = PRICES.opsAutomation.price.replace('From ', '')
 /**
  * The industry taxonomy, as the website tells it.
  *
@@ -118,9 +117,10 @@ export const INDUSTRIES: Industry[] = [
       },
       {
         q: 'What does it cost?',
-        a: `Ops-Automation builds start at ${OPS_FROM} and most land within ${BUILD_RANGE}. The `
-          + 'free Operations Audit comes first and is genuinely free — it is how I find out '
-          + `whether there is ${OPS_FROM} of value here before either of us commits.`,
+        a: 'A one-time price for a fixed scope, quoted after I have seen the work. The free '
+          + 'Operations Audit comes first and is genuinely free — half an hour, no obligation '
+          + '— and it is how both of us find out whether there is enough value here to be '
+          + 'worth doing before either of us commits. If there is not, I will say so.',
       },
     ],
   },
@@ -235,8 +235,10 @@ export const INDUSTRIES: Industry[] = [
       },
       {
         q: 'What does an LLM Integration Sprint cost and how long is it?',
-        a: `${PRICES.llmSprint.price}, and two to four weeks. One production-ready feature, end to end, `
-          + 'deployed and documented — scoped to a single workflow so the timeline is honest.',
+        a: 'Two to four weeks, and a one-time price quoted once I have seen the workflow. One '
+          + 'production-ready feature, end to end, deployed and documented — scoped to a single '
+          + 'workflow so the timeline is honest. The free Operations Audit is where the number '
+          + 'comes from.',
       },
     ],
   },
@@ -417,8 +419,8 @@ export const INDUSTRIES: Industry[] = [
       {
         q: 'What does the AI Reliability Audit actually deliver?',
         a: 'A review of your prompts, retrieval and failure modes, an eval-harness design you can '
-          + `implement, and a prioritised fix list — in about a week for a fixed ${PRICES.aiReliability.price}. No `
-          + 'retainer and no commitment past it.',
+          + 'implement, and a prioritised fix list — in about a week, for a fixed one-time price '
+          + 'agreed before I start. No retainer and no commitment past it.',
       },
       {
         q: 'We have engineers. Why bring in someone else?',
@@ -446,10 +448,13 @@ export const ALSO_SERVED = [
   'Public Sector & Utilities',
 ]
 
+// ⚠️ NO `price` FIELD, AND ITS ABSENCE IS THE GUARD. JD took prices off the
+// site on 2026-12-13; dropping the field means a page that tries to render one
+// is a type error, not a line nobody notices. See lib/pricing.ts.
 export const OFFERS = {
-  audit: { name: PRICES.aiReliability.title, price: PRICES.aiReliability.price, href: '/services#ai-reliability' },
-  sprint: { name: PRICES.llmSprint.title, price: PRICES.llmSprint.price.toLowerCase(), href: '/services#llm-sprint' },
-  ops: { name: PRICES.opsAutomation.title, price: PRICES.opsAutomation.price.toLowerCase(), href: '/services#ops-automation' },
+  audit: { name: PRICES.aiReliability.title, href: '/services#ai-reliability' },
+  sprint: { name: PRICES.llmSprint.title, href: '/services#llm-sprint' },
+  ops: { name: PRICES.opsAutomation.title, href: '/services#ops-automation' },
 } as const
 
 export const getIndustry = (slug: string) => INDUSTRIES.find((i) => i.slug === slug)

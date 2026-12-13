@@ -131,11 +131,12 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
             <div className="max-w-3xl">
               <p className="subheading mb-4">Where this usually starts</p>
               <h2 className="heading-md mb-4">
-                {offer.name} — <span className="text-gradient-neon">{offer.price}</span>
+                {offer.name} — <span className="text-gradient-neon">a fixed scope</span>
               </h2>
               <p className="text-white/70 mb-8">
-                Published pricing, fixed scope, and a free Operations Audit first so we both know
-                whether the build is worth doing before either of us commits to it.
+                A fixed scope and a one-time price, quoted after the free Operations Audit
+                rather than before it, so we both know whether the build is worth doing before
+                either of us commits to it.
               </p>
               <div className="flex flex-wrap gap-4">
                 <Link href="/contact" className="btn-primary">

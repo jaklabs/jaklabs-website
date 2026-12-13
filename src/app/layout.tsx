@@ -7,7 +7,6 @@ import { Footer } from '@/components/layout/Footer'
 import { SiteChrome } from '@/components/layout/SiteChrome'
 import { jsonLd } from '@/lib/jsonLd'
 import { EMAIL, PHONE_E164 } from '@/lib/business'
-import { BUILD_RANGE } from '@/lib/pricing'
 
 /**
  * Facebook App ID, for fb:app_id.
@@ -70,6 +69,17 @@ const poppins = localFont({
 
 const FB_APP_ID = ''
 
+// ⚠️ ONE STRING, USED TWICE. It was written out twice — the page description
+// and the og: description — which is the drift this site keeps paying for; the
+// two were identical only because nobody had edited one of them yet.
+//
+// It ended "Most builds $2,500–$10,000." until 2026-12-13. That sentence was
+// not on the page, it was in the SEARCH RESULT: the first thing a stranger read
+// about JAK Labs was a price, before the homepage got a word in. JD's call —
+// the free Operations Audit comes first and the number comes after. See
+// lib/pricing.ts.
+const DESC = 'I build the scheduling, quoting and invoicing software that lets a local service business run without its owner. One senior engineer, Lansing, Michigan. Start with a free 30-minute Operations Audit.'
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://jaklabs.io'),
   // A template, so every page gets its own title with the brand appended rather
@@ -79,7 +89,7 @@ export const metadata: Metadata = {
     default: 'Operations Software for Michigan Service Businesses | JAK Labs',
     template: '%s | JAK Labs',
   },
-  description: `I build the scheduling, quoting and invoicing software that lets a local service business run without its owner. One senior engineer, Lansing, Michigan. Most builds ${BUILD_RANGE}.`,
+  description: DESC,
   keywords: ['operations software', 'small business software michigan', 'CRM for service business',
              'scheduling software', 'invoicing software', 'Lansing', 'Michigan', 'custom software'],
   alternates: { canonical: '/' },
@@ -91,7 +101,7 @@ export const metadata: Metadata = {
     type: 'website',
     url: 'https://jaklabs.io',
     title: 'Operations Software for Michigan Service Businesses | JAK Labs',
-    description: `I build the scheduling, quoting and invoicing software that lets a local service business run without its owner. One senior engineer, Lansing, Michigan. Most builds ${BUILD_RANGE}.`,
+    description: DESC,
   }),
 }
 
