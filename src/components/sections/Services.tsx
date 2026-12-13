@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { motion, useInView } from 'framer-motion'
 import { ScanEye, BrainCircuit, Workflow, Blocks, ArrowRight, ArrowUpRight } from 'lucide-react'
@@ -13,11 +13,13 @@ const services = [
         features: ['Eval harness', 'Retrieval gates', 'Prioritised fix list'],
         gradient: 'from-neon-purple to-neon-pink',
         glowColor: 'shadow-[0_0_30px_rgba(168,85,247,0.3),0_0_60px_rgba(168,85,247,0.1)]',
-        hoverGlow: 'hover:shadow-[0_0_40px_rgba(168,85,247,0.4),0_0_80px_rgba(168,85,247,0.2)]',
+        activeGlow: 'shadow-[0_0_40px_rgba(168,85,247,0.4),0_0_80px_rgba(168,85,247,0.2)]',
         iconBg: 'bg-neon-purple/10 group-hover:bg-neon-purple/20',
         iconColor: 'text-neon-purple',
         borderColor: 'border-neon-purple/20',
+        activeBorder: 'border-neon-purple/50',
         number: '01',
+        href: '/services#ai-reliability',
     },
     {
         icon: BrainCircuit,
@@ -26,11 +28,13 @@ const services = [
         features: ['One feature, end to end', 'Your stack', 'Deployed and handed over'],
         gradient: 'from-neon-pink to-neon-cyan',
         glowColor: 'shadow-[0_0_30px_rgba(255,45,146,0.3),0_0_60px_rgba(255,45,146,0.1)]',
-        hoverGlow: 'hover:shadow-[0_0_40px_rgba(255,45,146,0.4),0_0_80px_rgba(255,45,146,0.2)]',
+        activeGlow: 'shadow-[0_0_40px_rgba(255,45,146,0.4),0_0_80px_rgba(255,45,146,0.2)]',
         iconBg: 'bg-neon-pink/10 group-hover:bg-neon-pink/20',
         iconColor: 'text-neon-pink',
         borderColor: 'border-neon-pink/20',
+        activeBorder: 'border-neon-pink/50',
         number: '02',
+        href: '/services#llm-sprint',
     },
     {
         icon: Workflow,
@@ -39,11 +43,13 @@ const services = [
         features: ['Intake to invoice', 'Receipt OCR', 'Accounting sync'],
         gradient: 'from-neon-cyan to-neon-blue',
         glowColor: 'shadow-[0_0_30px_rgba(0,255,255,0.3),0_0_60px_rgba(0,255,255,0.1)]',
-        hoverGlow: 'hover:shadow-[0_0_40px_rgba(0,255,255,0.4),0_0_80px_rgba(0,255,255,0.2)]',
+        activeGlow: 'shadow-[0_0_40px_rgba(0,255,255,0.4),0_0_80px_rgba(0,255,255,0.2)]',
         iconBg: 'bg-neon-cyan/10 group-hover:bg-neon-cyan/20',
         iconColor: 'text-neon-cyan',
         borderColor: 'border-neon-cyan/20',
+        activeBorder: 'border-neon-cyan/50',
         number: '03',
+        href: '/services#ops-automation',
     },
     {
         icon: Blocks,
@@ -52,13 +58,116 @@ const services = [
         features: ['Your team', 'Your systems', 'Starts with the free audit'],
         gradient: 'from-neon-blue to-neon-purple',
         glowColor: 'shadow-[0_0_30px_rgba(0,136,255,0.3),0_0_60px_rgba(0,136,255,0.1)]',
-        hoverGlow: 'hover:shadow-[0_0_40px_rgba(0,136,255,0.4),0_0_80px_rgba(0,136,255,0.2)]',
+        activeGlow: 'shadow-[0_0_40px_rgba(0,136,255,0.4),0_0_80px_rgba(0,136,255,0.2)]',
         iconBg: 'bg-neon-blue/10 group-hover:bg-neon-blue/20',
         iconColor: 'text-neon-blue',
         borderColor: 'border-neon-blue/20',
+        activeBorder: 'border-neon-blue/50',
         number: '04',
+        href: '/services#embedded',
     },
 ]
+
+/** One service card.
+ *
+ * ⚠️ THE LIGHT-UP IS DRIVEN BY `isActive`, NOT BY `group-hover`, AND ON A PHONE
+ * `isActive` MEANS "SCROLLED PAST", NOT "PRESSED" (JD, 2026-12-13).
+ *
+ * A hover state is a desktop state. On the device most visitors use there is no
+ * pointer, so `:hover` resolves on TAP and then sticks until something else is
+ * tapped — which is why the icons only ever lit up for a phone visitor who
+ * pressed a card, and stayed lit afterwards. The card was built on a desktop
+ * and the effect was invisible on a phone, which is the same way five grids on
+ * this page once collapsed to one column without anyone noticing.
+ *
+ * `isMobile ? isInView : isHovered` is the shape /services already uses for its
+ * pricing cards — same breakpoint (1024), same `once: false` so it lights and
+ * dims as you scroll by, same reason. Copied on purpose rather than invented.
+ */
+function ServiceCard({ service, index }: { service: typeof services[0]; index: number }) {
+    const cardRef = useRef(null)
+    // once: false, and a band in the middle of the viewport: the card lights as
+    // it arrives and goes quiet as it leaves, so scrolling the section reads as
+    // one thing after another rather than everything on at once.
+    const isInView = useInView(cardRef, { once: false, margin: '-25% 0px -25% 0px' })
+    const [isHovered, setIsHovered] = useState(false)
+    const [isMobile, setIsMobile] = useState(false)
+    useEffect(() => {
+        const check = () => setIsMobile(window.innerWidth < 1024)
+        check()
+        window.addEventListener('resize', check)
+        return () => window.removeEventListener('resize', check)
+    }, [])
+    const isActive = isMobile ? isInView : isHovered
+
+    const Icon = service.icon
+
+    return (
+        <motion.div
+            ref={cardRef}
+            initial={{ opacity: 0, y: 50, scale: 0.95 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.5, delay: index * 0.12, ease: [0.25, 0.46, 0.45, 0.94] }}
+            whileHover={{ y: -8, transition: { duration: 0.3 } }}
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
+        >
+            {/* ⚠️ THE WHOLE CARD IS THE LINK. "Learn more" sat at the foot of
+                every card as plain text and went NOWHERE — four cards that read
+                as clickable and were not. The anchors it points at already
+                existed on /services. */}
+            <Link
+                href={service.href}
+                className={`relative flex h-full flex-col p-5 md:p-8 rounded-2xl bg-secondary/50 border backdrop-blur-sm text-center transition-all duration-500 ${isActive ? `${service.activeBorder} ${service.activeGlow}` : `${service.borderColor} ${service.glowColor}`}`}
+            >
+                {/* Number badge */}
+                <span className={`absolute top-4 right-4 md:top-6 md:right-6 text-5xl md:text-6xl font-bold bg-gradient-to-br ${service.gradient} bg-clip-text text-transparent transition-opacity duration-500 ${isActive ? 'opacity-25' : 'opacity-10'}`}>
+                    {service.number}
+                </span>
+
+                {/* Icon — the tile tilts and the glyph counter-rotates by the
+                    same angle, so it stays upright while its plate leans.
+                    Transform and opacity only: no layout height, which the
+                    7,350px mobile budget has about 100px of room for. */}
+                <div className="relative w-12 h-12 md:w-14 md:h-14 mx-auto mb-4 md:mb-6">
+                    <div className={`absolute -inset-1 rounded-2xl bg-gradient-to-br ${service.gradient} blur-md transition-opacity duration-500 ${isActive ? 'opacity-50' : 'opacity-0'}`} />
+                    <div className={`relative w-full h-full rounded-xl ${service.iconBg} border ${service.borderColor} flex items-center justify-center transition-transform duration-500 ${isActive ? 'scale-110 -rotate-[10deg]' : ''}`}>
+                        <Icon className={`w-7 h-7 ${service.iconColor} transition-transform duration-500 ${isActive ? 'rotate-[10deg]' : ''}`} strokeWidth={1.75} />
+                    </div>
+                </div>
+
+                <h3 className={`text-xl md:text-2xl font-bold mb-2 md:mb-3 transition-colors duration-300 ${isActive ? 'text-white' : 'text-white/90'}`}>
+                    {service.title}
+                </h3>
+
+                <p className={`text-sm md:text-base mb-4 md:mb-6 transition-colors duration-300 ${isActive ? 'text-white/70' : 'text-white/50'}`}>
+                    {service.description}
+                </p>
+
+                <div className="flex flex-wrap justify-center gap-2 mb-4 md:mb-6">
+                    {service.features.map((feature) => (
+                        <span
+                            key={feature}
+                            className={`text-xs px-3 py-1.5 rounded-full bg-white/5 text-white/60 border transition-colors duration-300 ${isActive ? 'border-white/15' : 'border-white/5'}`}
+                        >
+                            {feature}
+                        </span>
+                    ))}
+                </div>
+
+                {/* mt-auto: the cards are different heights and this keeps the
+                    four links on one line across the row. */}
+                <div className={`mt-auto inline-flex items-center justify-center text-sm font-medium bg-gradient-to-r ${service.gradient} bg-clip-text text-transparent transition-opacity duration-300 ${isActive ? 'opacity-100' : 'opacity-60'}`}>
+                    Learn more
+                    <ArrowUpRight className={`ml-1 w-4 h-4 ${service.iconColor} transition-transform duration-300 ${isActive ? 'translate-x-0.5 -translate-y-0.5' : ''}`} />
+                </div>
+
+                <div className={`absolute bottom-0 left-8 right-8 h-px bg-gradient-to-r ${service.gradient} transition-opacity duration-500 ${isActive ? 'opacity-70' : 'opacity-30'}`} />
+            </Link>
+        </motion.div>
+    )
+}
 
 export function Services() {
     const ref = useRef(null)
@@ -101,80 +210,7 @@ export function Services() {
                 {/* Services Grid */}
                 <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
                     {services.map((service, index) => (
-                        <motion.div
-                            key={index}
-                            initial={{ opacity: 0, y: 50, scale: 0.95 }}
-                            animate={isInView ? { opacity: 1, y: 0, scale: 1 } : {}}
-                            transition={{
-                                duration: 0.5,
-                                delay: 0.2 + index * 0.15,
-                                ease: [0.25, 0.46, 0.45, 0.94]
-                            }}
-                            whileHover={{ y: -8, transition: { duration: 0.3 } }}
-                            className="group"
-                        >
-                            <div className={`relative h-full p-5 md:p-8 rounded-2xl bg-secondary/50 border ${service.borderColor} backdrop-blur-sm text-center transition-all duration-500 ${service.glowColor} ${service.hoverGlow}`}>
-                                {/* Number badge */}
-                                <span className={`absolute top-4 right-4 md:top-6 md:right-6 text-5xl md:text-6xl font-bold bg-gradient-to-br ${service.gradient} bg-clip-text text-transparent opacity-10 group-hover:opacity-20 transition-opacity`}>
-                  {service.number}
-                </span>
-
-                                {/* Icon
-                                    ⚠️ THE TILE SIZE IS DELIBERATELY UNCHANGED (w-12 on
-                                    mobile). Everything here is transform and opacity, which
-                                    cost no layout height — check:mobile's 7,200px budget has
-                                    only ~84px of headroom on this page.
-
-                                    The tile tilts and the glyph counter-rotates by the same
-                                    amount, so the icon stays upright while its plate leans.
-                                    Driven by `group-hover` (the card), not the icon's own
-                                    hover: the old motion.div wiggled only when the pointer
-                                    landed on the 48px tile, which on a card this size almost
-                                    never happened. */}
-                                <div className="relative w-12 h-12 md:w-14 md:h-14 mx-auto mb-4 md:mb-6">
-                                    <div className={`absolute -inset-1 rounded-2xl bg-gradient-to-br ${service.gradient} opacity-0 blur-md group-hover:opacity-50 transition-opacity duration-500`} />
-                                    <div className={`relative w-full h-full rounded-xl ${service.iconBg} border ${service.borderColor} flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:-rotate-[10deg]`}>
-                                        <service.icon
-                                            className={`w-7 h-7 ${service.iconColor} transition-transform duration-500 group-hover:rotate-[10deg]`}
-                                            strokeWidth={1.75}
-                                        />
-                                    </div>
-                                </div>
-
-                                {/* Content */}
-                                <h3 className="text-xl md:text-2xl font-bold mb-2 md:mb-3 group-hover:text-white transition-colors">
-                                    {service.title}
-                                </h3>
-
-                                <p className="text-sm md:text-base text-white/50 mb-4 md:mb-6 group-hover:text-white/70 transition-colors">
-                                    {service.description}
-                                </p>
-
-                                {/* Features */}
-                                <div className="flex flex-wrap justify-center gap-2 mb-4 md:mb-6">
-                                    {service.features.map((feature, idx) => (
-                                        <motion.span
-                                            key={idx}
-                                            initial={{ opacity: 0, scale: 0.8 }}
-                                            animate={isInView ? { opacity: 1, scale: 1 } : {}}
-                                            transition={{ duration: 0.3, delay: 0.4 + index * 0.15 + idx * 0.1 }}
-                                            className="text-xs px-3 py-1.5 rounded-full bg-white/5 text-white/60 border border-white/5 group-hover:border-white/10 transition-colors"
-                                        >
-                                            {feature}
-                                        </motion.span>
-                                    ))}
-                                </div>
-
-                                {/* Link */}
-                                <div className={`inline-flex items-center text-sm font-medium bg-gradient-to-r ${service.gradient} bg-clip-text text-transparent opacity-0 group-hover:opacity-100 transition-opacity`}>
-                                    Learn more
-                                    <ArrowUpRight className={`ml-1 w-4 h-4 ${service.iconColor}`} />
-                                </div>
-
-                                {/* Bottom gradient line */}
-                                <div className={`absolute bottom-0 left-8 right-8 h-px bg-gradient-to-r ${service.gradient} opacity-30 group-hover:opacity-70 transition-opacity`} />
-                            </div>
-                        </motion.div>
+                        <ServiceCard key={service.title} service={service} index={index} />
                     ))}
                 </div>
 
