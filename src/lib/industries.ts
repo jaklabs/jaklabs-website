@@ -1,6 +1,7 @@
 // Aliased: this file already exports its own `OFFERS` (per-industry offer links,
 // a different concept). Renaming either one would churn every importer.
 import { OFFERS as PRICES } from './offers'
+import type { ProductKey } from './products'
 
 // `From $6,000` reads wrong mid-sentence ("start at From $6,000"), so the bare
 // figure is derived once here rather than stripped at four call sites.
@@ -51,6 +52,17 @@ export interface Industry {
   proof: string | null
   /** Which productised offer fits. Drives the CTA. */
   offer: 'audit' | 'sprint' | 'ops' | null
+  /**
+   * Things I have already built that fit this industry, with the reason THIS
+   * industry should care. Two or three; never a full catalogue.
+   *
+   * ⚠️ `why` IS THE INDUSTRY-SPECIFIC HALF AND NOTHING ELSE. What the product
+   * is, and — more importantly — where it actually stands, lives once in
+   * lib/products.ts. A status rewritten per page is a status that turns into
+   * the flattering version on the page nobody re-reads: "no live tenant"
+   * becomes "live", "founding shops early 2027" becomes "available now".
+   */
+  products: { key: ProductKey; why: string }[]
   tier: Tier
   /** GEO work: question-shaped, answered directly. Retrieval pulls these. */
   faq: { q: string; a: string }[]
@@ -96,6 +108,29 @@ export const INDUSTRIES: Industry[] = [
     proof:
       'I run Haslett Handyman on software I wrote: $285K invoiced, 3,648 transactions '
       + 'auto-categorised, and about 140 hours of admin taken out of my week.',
+    products: [
+      {
+        key: 'opsPlatform',
+        why:
+          'This is the system in the proof above — the one my own trades company runs on every '
+          + 'day. If what you want is that rather than something designed from scratch, you can '
+          + 'acquire the codebase and I deploy it on your own infrastructure.',
+      },
+      {
+        key: 'ballast',
+        why:
+          'The same shape sold as a product instead of a build, and priced per shop rather than '
+          + 'per technician — so hiring a third tech does not raise the bill. Founding shops go in '
+          + 'early 2027.',
+      },
+      {
+        key: 'payments',
+        why:
+          'A card on the job and on the invoice, with the fee invoiced monthly instead of skimmed '
+          + 'off each payment. That matters when a deposit and a final bill have to reconcile '
+          + 'against the same job.',
+      },
+    ],
     offer: 'ops',
     tier: 1,
     faq: [
@@ -160,6 +195,30 @@ export const INDUSTRIES: Industry[] = [
       'I audited 456 Michigan wellness websites — a third could not be tapped to call from a '
       + 'phone. I have also designed and built a HIPAA multi-tenant clinical platform end to end, '
       + 'with tenant isolation enforced in the database.',
+    products: [
+      {
+        key: 'websiteAudit',
+        why:
+          'I audited 456 Michigan business sites and 154 of them had no tappable phone number on '
+          + 'a phone. This runs the same seven checks on yours in about a minute, free, and tells '
+          + 'you which one is costing you calls.',
+      },
+      {
+        key: 'telehealth',
+        why:
+          'If what you need is remote visits, intake and notes rather than a booking tweak, the '
+          + 'platform already exists — I built and own it, there is no live tenant on it yet, and '
+          + 'the architecture is HIPAA-ready. A BAA is signed before any patient data moves, every '
+          + 'time.',
+      },
+      {
+        key: 'payments',
+        why:
+          'A deposit taken at booking is the usual answer to a no-show problem, and a fee '
+          + 'invoiced monthly rather than deducted keeps the deposit arithmetic something you can '
+          + 'explain to a client at the desk.',
+      },
+    ],
     offer: 'ops',
     tier: 1,
     faq: [
@@ -218,6 +277,21 @@ export const INDUSTRIES: Industry[] = [
       },
     ],
     proof: null,
+    products: [
+      {
+        key: 'quarry',
+        why:
+          'Marketing in a regulated industry is where a good tactic becomes a complaint. Quarry '
+          + 'classifies each one green, yellow or red with the citation that says why — and it '
+          + 'never guesses: unknown resolves to yellow, never to green.',
+      },
+      {
+        key: 'websiteAudit',
+        why:
+          'The seven things a prospect on a phone hits before they ever read your copy. Free, no '
+          + 'signup, and it names the specific line to change rather than giving you a score.',
+      },
+    ],
     offer: 'sprint',
     tier: 2,
     faq: [
@@ -274,6 +348,21 @@ export const INDUSTRIES: Industry[] = [
       },
     ],
     proof: null,
+    products: [
+      {
+        key: 'quarry',
+        why:
+          'Referral and co-marketing arrangements in property are exactly where the rules bite. '
+          + 'Quarry gives you the colour and the citation before the campaign runs, which is the '
+          + 'only time it is useful.',
+      },
+      {
+        key: 'websiteAudit',
+        why:
+          'Most property searches start on a phone and end at a listing page that will not load '
+          + 'or will not dial. Seven checks, free, in about a minute.',
+      },
+    ],
     offer: 'sprint',
     tier: 2,
     faq: [
@@ -321,6 +410,26 @@ export const INDUSTRIES: Industry[] = [
       },
     ],
     proof: null,
+    products: [
+      {
+        key: 'quarry',
+        why:
+          'Outbound to candidates and to clients is the whole motion, and the rules differ per '
+          + 'channel. Quarry says which tactics are safe to run and cites the rule, so the answer '
+          + 'survives being questioned.',
+      },
+      {
+        key: 'hoodDev',
+        why:
+          'If you place technical people, how someone actually works is a different signal from a '
+          + 'CV. Hood Dev assesses it across nine measured leaks with the evidence cited.',
+      },
+      {
+        key: 'websiteAudit',
+        why:
+          'Candidates apply from a phone. Seven checks on the page they land on, free.',
+      },
+    ],
     offer: 'sprint',
     tier: 2,
     faq: [
@@ -369,6 +478,27 @@ export const INDUSTRIES: Industry[] = [
       },
     ],
     proof: null,
+    products: [
+      {
+        key: 'opsPlatform',
+        why:
+          'An owner console and a crew mobile app, already running a live company — dispatch, job '
+          + 'state and the paperwork that proves the work, without a radio and a clipboard between '
+          + 'them.',
+      },
+      {
+        key: 'ballast',
+        why:
+          'The productised version, priced per operation rather than per driver or per tech. '
+          + 'Founding shops go in early 2027.',
+      },
+      {
+        key: 'payments',
+        why:
+          'Payment at the point of delivery or on the invoice afterwards, with the fee invoiced '
+          + 'monthly rather than deducted from each one.',
+      },
+    ],
     offer: 'sprint',
     tier: 2,
     faq: [
@@ -413,6 +543,27 @@ export const INDUSTRIES: Industry[] = [
     proof:
       'A public multi-tenant platform reference with the isolation tests that enforce it, and a '
       + 'public unauthenticated endpoint with 36 tests covering its SSRF boundary.',
+    products: [
+      {
+        key: 'aura',
+        why:
+          'Grades your repositories out of 100 across four measurable dimensions, entirely '
+          + 'offline — your source never leaves the machine, and you can verify that rather than '
+          + 'take my word.',
+      },
+      {
+        key: 'nen',
+        why:
+          'Reads a repository and tells you which of six categories your team writes like, citing '
+          + 'what it read. Useful before you hire into a codebase you did not write.',
+      },
+      {
+        key: 'quarry',
+        why:
+          'If you sell a growth tool, or run growth yourself, the classifier is the part worth '
+          + 'stealing: deterministic, cited, and it never calls a model to decide.',
+      },
+    ],
     offer: 'audit',
     tier: 2,
     faq: [

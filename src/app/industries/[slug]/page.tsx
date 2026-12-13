@@ -4,6 +4,23 @@ import { notFound } from 'next/navigation'
 import { INDUSTRIES, getIndustry, industrySlugs, OFFERS } from '@/lib/industries'
 import { social, industryCard } from '@/lib/social'
 import { jsonLd } from '@/lib/jsonLd'
+import {
+  AccentBadge, BuildCard, FaqItem, IndustryHero, ProductCard, Reveal, type Accent,
+} from '@/components/industries/IndustrySections'
+
+/** One accent per industry, so seven pages built from one template are
+ *  tellable apart at a glance — the same argument as one social card per page.
+ *  Four colours, seven industries, so two pairs share: the pairs chosen are the
+ *  ones least likely to be read side by side. */
+const ACCENT_BY_SLUG: Record<string, Accent> = {
+  'home-and-trade-services': 'purple',
+  'health-wellness-and-beauty': 'pink',
+  'financial-and-insurance': 'cyan',
+  'real-estate-and-property': 'blue',
+  'staffing-and-recruiting': 'purple',
+  'logistics-and-field-operations': 'cyan',
+  'technology-and-ai-products': 'pink',
+}
 
 /**
  * One page per industry, generated from the shared taxonomy.
@@ -61,6 +78,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
 
   const offer = ind.offer ? OFFERS[ind.offer] : null
   const others = INDUSTRIES.filter((i) => i.slug !== ind.slug)
+  const accent = ACCENT_BY_SLUG[ind.slug] ?? 'purple'
 
   const faqSchema = {
     '@context': 'https://schema.org',
@@ -79,56 +97,101 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
         dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema) }}
       />
 
-      <section className="pt-32 pb-16">
-        <div className="container-custom">
-          <div className="max-w-3xl">
-            <Link href="/industries" className="subheading mb-4 inline-block hover:text-neon-pink">
-              ← Industries
-            </Link>
-            <h1 className="heading-xl mb-6">{ind.headline}</h1>
-            <p className="text-sm text-white/40 mb-8">{ind.includes}</p>
-            <p className="text-xl text-white/80">{ind.pain}</p>
+      <IndustryHero accent={accent}>
+        <section className="pt-32 pb-16">
+          <div className="container-custom">
+            <div className="max-w-3xl">
+              <Link href="/industries" className="subheading mb-4 inline-block hover:text-neon-pink">
+                &larr; Industries
+              </Link>
+              <div className="mb-6">
+                <AccentBadge accent={accent}>{ind.name}</AccentBadge>
+              </div>
+              <Reveal delay={0.05}>
+                <h1 className="heading-xl mb-6">{ind.headline}</h1>
+              </Reveal>
+              <Reveal delay={0.1}>
+                <p className="text-sm text-white/40 mb-8">{ind.includes}</p>
+              </Reveal>
+              <Reveal delay={0.15}>
+                <p className="text-xl text-white/80">{ind.pain}</p>
+              </Reveal>
+              <Reveal delay={0.2}>
+                <div className="mt-10 flex flex-wrap gap-4">
+                  <Link href="/contact" className="btn-primary">
+                    Book the free 30 minutes
+                  </Link>
+                  <Link href="#what-i-build" className="btn-secondary">
+                    What I build for this
+                  </Link>
+                </div>
+              </Reveal>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </IndustryHero>
 
       {ind.proof && (
         <section className="py-12 bg-secondary/30">
           <div className="container-custom">
-            <div className="max-w-3xl border-l-2 border-neon-purple pl-6">
+            <Reveal className="max-w-3xl border-l-2 border-neon-purple pl-6">
               <p className="text-xs uppercase tracking-wide text-white/40 mb-2">
                 What I can actually show you
               </p>
               <p className="text-lg text-white/80">{ind.proof}</p>
-            </div>
+            </Reveal>
           </div>
         </section>
       )}
 
-      <section className="section-padding">
+      <section id="what-i-build" className="section-padding scroll-mt-24">
         <div className="container-custom">
-          <h2 className="heading-lg mb-12 max-w-2xl">
-            What I build for{' '}
-            <span className="text-gradient-neon">{ind.name.toLowerCase()}</span>
-          </h2>
-          <div className="grid md:grid-cols-3 gap-8">
+          <Reveal>
+            <h2 className="heading-lg mb-12 max-w-2xl">
+              What I build for{' '}
+              <span className="text-gradient-neon">{ind.name.toLowerCase()}</span>
+            </h2>
+          </Reveal>
+          <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
             {ind.builds.map((b, i) => (
-              <div key={b.title} className="border-t border-white/10 pt-6">
-                <span className="text-sm text-neon-purple font-mono">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <h3 className="text-xl font-semibold mt-2 mb-3">{b.title}</h3>
-                <p className="text-white/60 text-sm">{b.detail}</p>
-              </div>
+              <BuildCard key={b.title} index={i} title={b.title} detail={b.detail} accent={accent} />
             ))}
           </div>
         </div>
       </section>
 
+      {/* ⚠️ BUILT ALREADY, NOT "SOLUTIONS". Every card here is a thing that
+          exists, carrying its own status from lib/products.ts — "running a live
+          company today" and "no live tenant yet" are not the same sentence and
+          this section is where they would otherwise quietly become one. */}
+      {ind.products.length > 0 && (
+        <section className="section-padding bg-secondary/20">
+          <div className="container-custom">
+            <Reveal>
+              <p className="subheading mb-4">Already built</p>
+              <h2 className="heading-lg mb-4 max-w-2xl">
+                Things I would point{' '}
+                <span className="text-gradient-neon">you</span> at first
+              </h2>
+              <p className="mb-12 max-w-2xl text-white/60">
+                These exist today. Each one says where it actually stands, because
+                &ldquo;built&rdquo; and &ldquo;shipping to customers&rdquo; are different
+                claims and you should not have to ask me which one I mean.
+              </p>
+            </Reveal>
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {ind.products.map((pr, i) => (
+                <ProductCard key={pr.key} productKey={pr.key} why={pr.why} index={i} accent={accent} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {offer && (
         <section className="py-16 bg-secondary/30">
           <div className="container-custom">
-            <div className="max-w-3xl">
+            <Reveal className="max-w-3xl">
               <p className="subheading mb-4">Where this usually starts</p>
               <h2 className="heading-md mb-4">
                 {offer.name} — <span className="text-gradient-neon">a fixed scope</span>
@@ -146,7 +209,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
                   What&apos;s included
                 </Link>
               </div>
-            </div>
+            </Reveal>
           </div>
         </section>
       )}
@@ -154,16 +217,41 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
       <section className="section-padding">
         <div className="container-custom">
           <div className="max-w-3xl">
-            <h2 className="heading-lg mb-10">Questions I get asked</h2>
-            <div className="space-y-8">
-              {ind.faq.map((f) => (
-                <div key={f.q} className="border-t border-white/10 pt-6">
-                  <h3 className="text-lg font-semibold mb-3">{f.q}</h3>
-                  <p className="text-white/60">{f.a}</p>
-                </div>
+            <Reveal>
+              <h2 className="heading-lg mb-10">Questions I get asked</h2>
+            </Reveal>
+            <div>
+              {ind.faq.map((f, i) => (
+                <FaqItem key={f.q} q={f.q} a={f.a} accent={accent} index={i} />
               ))}
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* The ask JD actually wants: not "buy this", but "tell me the thing you
+          have been meaning to start". Most of this work arrives that way. */}
+      <section className="section-padding bg-secondary/20">
+        <div className="container-custom">
+          <Reveal className="mx-auto max-w-3xl text-center">
+            <h2 className="heading-lg mb-5">
+              Got something of your own in mind?
+            </h2>
+            <p className="mb-8 text-lg text-white/70">
+              Most of what I build started as a half-sentence from an owner about the thing
+              they keep meaning to fix. Bring that. Thirty minutes, no charge, no pitch deck
+              — and if the answer is a reminder and a template rather than software, I will
+              tell you that and we are done.
+            </p>
+            <div className="flex flex-wrap justify-center gap-4">
+              <Link href="/contact" className="btn-primary">
+                Book the free 30 minutes
+              </Link>
+              <Link href="/website-audit" className="btn-secondary">
+                Or check your website first
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
 

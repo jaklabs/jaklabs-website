@@ -6,6 +6,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { OFFERS, subtitle } from '@/lib/offers'
+import { PRODUCTS, type ProductKey } from '@/lib/products'
 
 // True and checkable. The previous set — 125+ projects, 150+ clients served,
 // 100% satisfaction — was invented, and a fabricated number is the cheapest
@@ -69,6 +70,16 @@ const pricingPlans = [
         title: 'AI Reliability Audit',
         subtitle: subtitle(OFFERS.aiReliability),
         description: 'You have an AI feature in or near production and no way to know whether it is about to say something wrong.',
+        depth:
+            'The failure this catches is not a crash. It is a model answering confidently in a case '
+            + 'nobody wrote a test for — a refund policy it half-remembers, a dosage it retrieved from '
+            + 'the wrong document, a name it filled in because the field was blank. Those do not raise '
+            + 'an error and they do not show up in your logs as anything but a successful request. So '
+            + 'the week is spent building the thing that WOULD have caught it: a harness that runs your '
+            + 'real inputs and scores the answers, gates on retrieval quality, and an honest list of '
+            + 'the places where output reaches a person without ever being checked. You keep the '
+            + 'harness. It is the part that keeps paying after I have gone.',
+        products: ['telehealth'] as ProductKey[],
         color: 'neon-cyan',
         features: [
             { category: 'What I review', items: ['Prompts, retrieval and data flow end to end', 'Failure modes — where it breaks and how quietly', 'What reaches a user without being checked'] },
@@ -101,6 +112,17 @@ const pricingPlans = [
         title: 'Local SEO Audit',
         subtitle: subtitle(OFFERS.localSeo),
         description: 'You are a local business, you know people search for what you do, and you are not the one they find.',
+        depth:
+            'I swept 456 Michigan business sites with my own tooling and read every result, so this '
+            + 'is not a template report with your domain pasted at the top. 154 of those sites had no '
+            + 'tappable phone number on a phone — a customer standing in their kitchen could not call '
+            + 'the business without typing the number by hand. That is the kind of thing this finds: '
+            + 'the technical floor, the Google Business Profile and local pack that actually decide who '
+            + 'shows up locally, and what your page structure tells a search engine you are about. '
+            + 'Every item comes back as a specific page and a specific line to change, in an order, '
+            + 'worst first — and nothing in it is a promise about a ranking, because nobody controls '
+            + 'that and anyone who says otherwise is selling you something.',
+        products: ['websiteAudit'] as ProductKey[],
         color: 'neon-cyan',
         features: [
             { category: 'What I check', items: ['The technical floor — speed, mobile, whether Google can index you at all', 'Google Business Profile and the local pack, which is what actually ranks locally', 'Page structure and internal links — what your site says it is about', 'Whether a phone on a phone can tap to call you'] },
@@ -114,6 +136,15 @@ const pricingPlans = [
         title: 'LLM Integration Sprint',
         subtitle: subtitle(OFFERS.llmSprint),
         description: 'You want a real AI feature — a chatbot, document processing, a copilot — and you have no AI engineer in-house.',
+        depth:
+            'Two to four weeks, one workflow, deployed. The scope is deliberately one thing done '
+            + 'properly rather than a platform half-built, because the second shape is how an AI '
+            + 'project becomes a demo that never ships. It runs on your stack and your data — not a '
+            + 'sandbox that works until it meets reality — and it arrives with the evaluation gates '
+            + 'from the audit baked in, so you can tell whether it is still right in March. You own the '
+            + 'code and the prompts, and I write down how it works for whoever maintains it next, which '
+            + 'may well be you.',
+        products: ['telehealth', 'aura'] as ProductKey[],
         color: 'neon-pink',
         featured: true,
         features: [
@@ -128,6 +159,15 @@ const pricingPlans = [
         title: 'Ops-Automation Build',
         subtitle: subtitle(OFFERS.opsAutomation),
         description: 'Your team is drowning in manual work that a system should be doing. This is the build I did for my own business first.',
+        depth:
+            'This is the build I did for my own company before I sold it to anybody. Enquiries arrive '
+            + 'by email, by form and by phone and become tickets with the job details already attached; '
+            + 'work orders that no product has a name for get read and scheduled; invoices are raised '
+            + 'from completed work rather than from somebody’s memory; receipts are read and filed; the '
+            + 'books reconcile. $285K invoiced and 3,648 transactions auto-categorised through it, and '
+            + 'about 140 hours of admin removed from my own week. The point is not the '
+            + 'automation. It is that the business stops depending on one person being available.',
+        products: ['opsPlatform', 'ballast', 'payments'] as ProductKey[],
         color: 'neon-purple',
         features: [
             { category: 'What gets automated', items: ['Lead intake → ticketing → scheduling → invoicing', 'Receipt and document OCR', 'QuickBooks / Plaid sync and clean books', 'The follow-up that only happens when someone remembers'] },
@@ -142,6 +182,16 @@ const pricingPlans = [
         title: 'Front Office',
         subtitle: subtitle(OFFERS.frontOffice),
         description: 'The work your office does between jobs — answering, chasing, following up — happens whether or not anyone remembers it. This runs my own business.',
+        depth:
+            'The follow-up is the work that only gets done when someone remembers, which means it '
+            + 'gets done when things are quiet and not when they are busy — exactly backwards. '
+            + 'Enquiries answered, quotes chased, invoices followed up, review requests sent: it runs '
+            + 'whether or not anyone is thinking about it. You read every message before it goes; '
+            + 'nothing is sent in your name that you have not seen. Priced per business rather than per '
+            + 'message, because a handyman fielding forty enquiries a month and a med spa fielding four '
+            + 'hundred are not the same job, and a volume table prices the thing by message count when '
+            + 'what you are actually buying is \u201cnobody gets missed\u201d.',
+        products: ['payments'] as ProductKey[],
         color: 'neon-purple',
         features: [
             { category: 'What gets handled', items: ['Every new enquiry picked up and answered', 'Every quote chased until there is an answer', 'Invoices followed up without you chasing them', 'Replies read and routed, not left sitting in an inbox'] },
@@ -160,6 +210,15 @@ const pricingPlans = [
         title: 'Embedded Engineering',
         subtitle: 'Monthly retainer · fractional',
         description: 'You need an engineer inside the business for a stretch — not a contractor lobbing code over a wall.',
+        depth:
+            'Forward-deployed, in the sense the term is actually used: I work inside your business '
+            + 'for a stretch, learn the domain the way your staff know it, and ship on your real '
+            + 'systems rather than on a sanitised copy. That means standups if you have them, your '
+            + 'repository, your deploys and your on-call reality. It suits a team that has more work '
+            + 'than engineers and does not want a recruiter, a six-week ramp or a contractor lobbing '
+            + 'code over a wall. It starts with the free Operations Audit like everything else, because '
+            + 'neither of us should commit a month to the wrong thing.',
+        products: ['hoodDev', 'opsPlatform'] as ProductKey[],
         color: 'neon-purple',
         features: [
             { category: 'How it works', items: ['I embed with your team for a defined period', 'I learn your domain and your data before I build', 'I ship on your real systems, and I support what I ship'] },
@@ -245,6 +304,16 @@ function PricingCard({ plan, index }: { plan: typeof pricingPlans[0]; index: num
                     <p className="text-sm text-white/50 uppercase tracking-wider mb-3">{plan.subtitle}</p>
                     <p className="text-white/60 text-sm">{plan.description}</p>
                 </div>
+
+                {/* ⚠️ THE LONG PARAGRAPH IS THE POINT, NOT FILLER. JD, 13 Dec:
+                    "talk more in depth about the services". The bullets below
+                    say what you GET; this says what the work actually is and
+                    what failure it is aimed at, which is the thing a buyer is
+                    trying to work out and the thing bullet lists are worst at.
+                    Left-aligned on purpose — centred prose at this length is
+                    unreadable, and `mobile-center` on the wrapper would
+                    otherwise centre it on a phone. */}
+                <p className="mb-8 text-left text-sm leading-relaxed text-white/60">{plan.depth}</p>
                 <div className="space-y-6 mb-8">
                     {plan.features.map((feature, idx) => (
                         <div key={idx}>
@@ -260,6 +329,29 @@ function PricingCard({ plan, index }: { plan: typeof pricingPlans[0]; index: num
                         </div>
                     ))}
                 </div>
+                {/* What already exists that touches this service. A buyer
+                    reading about a build should be able to see the thing I
+                    built, and each product carries its own status from
+                    lib/products.ts rather than a word invented here. */}
+                {plan.products.length > 0 && (
+                    <div className="mb-6 border-t border-white/10 pt-6 text-left">
+                        <h4 className={`mb-3 font-semibold ${colors.text}`}>Already built</h4>
+                        <ul className="space-y-3">
+                            {plan.products.map((key) => (
+                                <li key={key}>
+                                    <Link href={PRODUCTS[key].href} className="group flex items-start gap-2 text-sm">
+                                        <span className={`mt-1 shrink-0 ${colors.text}`}>&rarr;</span>
+                                        <span className="flex-1">
+                                            <span className="font-medium text-white group-hover:underline">{PRODUCTS[key].name}</span>
+                                            <span className="text-white/40"> — {PRODUCTS[key].status}</span>
+                                        </span>
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                )}
+
                 <Link href="/contact" className={`block w-full py-4 rounded-xl font-medium text-center transition-all duration-300 ${isActive ? `${colors.bg} text-white shadow-lg` : 'bg-white/5 text-white hover:bg-white/10'}`}>Start with the free Operations Audit</Link>
             </div>
         </motion.div>

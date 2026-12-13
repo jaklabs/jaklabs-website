@@ -1,7 +1,23 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { INDUSTRIES, ALSO_SERVED, OFFERS } from '@/lib/industries'
+import { PRODUCTS } from '@/lib/products'
 import { social } from '@/lib/social'
+import { HubCard, Reveal, type Accent } from '@/components/industries/IndustrySections'
+
+/** Mirrors ACCENT_BY_SLUG on the industry page, so a card on the hub and the
+ *  page it opens are the same colour. Two places, one short map — a shared
+ *  constant would have to live in lib/industries.ts and drag a client-component
+ *  type into the data layer. */
+const ACCENT_BY_SLUG: Record<string, Accent> = {
+  'home-and-trade-services': 'purple',
+  'health-wellness-and-beauty': 'pink',
+  'financial-and-insurance': 'cyan',
+  'real-estate-and-property': 'blue',
+  'staffing-and-recruiting': 'purple',
+  'logistics-and-field-operations': 'cyan',
+  'technology-and-ai-products': 'pink',
+}
 
 /**
  * The industries hub.
@@ -65,26 +81,19 @@ export default function IndustriesPage() {
         <div className="container-custom">
           <p className="subheading mb-8">Where I have shipped and can show you</p>
           <div className="grid md:grid-cols-2 gap-8">
-            {proven.map((ind) => (
-              <Link
+            {proven.map((ind, i) => (
+              <HubCard
                 key={ind.slug}
                 href={`/industries/${ind.slug}`}
-                className="group block rounded-2xl border border-white/10 bg-background/40 p-8 hover:border-neon-purple/50 transition-colors"
-              >
-                <h2 className="text-2xl font-semibold mb-3 group-hover:text-neon-purple transition-colors">
-                  {ind.name}
-                </h2>
-                <p className="text-sm text-white/50 mb-4">{ind.includes}</p>
-                <p className="text-white/70 mb-4">{ind.pain}</p>
-                {ind.proof && (
-                  <p className="text-sm text-neon-purple/90 border-l-2 border-neon-purple/40 pl-4">
-                    {ind.proof}
-                  </p>
-                )}
-                <span className="inline-block mt-6 text-sm text-neon-purple">
-                  What I build for {ind.name.toLowerCase()} →
-                </span>
-              </Link>
+                name={ind.name}
+                includes={ind.includes}
+                pain={ind.pain}
+                proof={ind.proof}
+                products={ind.products.map((pr) => PRODUCTS[pr.key].name)}
+                accent={ACCENT_BY_SLUG[ind.slug] ?? 'purple'}
+                index={i}
+                featured
+              />
             ))}
           </div>
         </div>
@@ -99,23 +108,18 @@ export default function IndustriesPage() {
             currently reads one at a time.
           </p>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {active.map((ind) => (
-              <Link
+            {active.map((ind, i) => (
+              <HubCard
                 key={ind.slug}
                 href={`/industries/${ind.slug}`}
-                className="group block rounded-xl border border-white/10 p-6 hover:border-neon-purple/50 transition-colors"
-              >
-                <h3 className="font-semibold mb-2 group-hover:text-neon-purple transition-colors">
-                  {ind.name}
-                </h3>
-                <p className="text-xs text-white/40 mb-3">{ind.includes}</p>
-                <p className="text-sm text-white/60">{ind.pain}</p>
-                {ind.offer && (
-                  <p className="mt-4 text-xs text-white/40">
-                    {OFFERS[ind.offer].name} · fixed scope, quoted after the free audit
-                  </p>
-                )}
-              </Link>
+                name={ind.name}
+                includes={ind.includes}
+                pain={ind.pain}
+                products={ind.products.map((pr) => PRODUCTS[pr.key].name)}
+                offerLine={ind.offer ? `${OFFERS[ind.offer].name} · fixed scope, quoted after the free audit` : undefined}
+                accent={ACCENT_BY_SLUG[ind.slug] ?? 'purple'}
+                index={i}
+              />
             ))}
           </div>
         </div>
@@ -161,7 +165,7 @@ export default function IndustriesPage() {
                 Run the free audit
               </Link>
               <Link href="/services" className="btn-secondary">
-                See pricing
+                See everything I build
               </Link>
             </div>
             {/* The other axis. This page sorts by what a business DOES; the
@@ -181,6 +185,24 @@ export default function IndustriesPage() {
               work in.
             </p>
           </div>
+
+          <Reveal className="mt-16 rounded-2xl border border-white/10 bg-secondary/40 p-8 md:p-10">
+            <h2 className="heading-md mb-4">Or just bring me the idea</h2>
+            <p className="mb-8 max-w-2xl text-white/70">
+              You do not have to fit a category to book the half hour. Most of what I build
+              started as an owner describing the one thing they keep meaning to fix. Bring
+              that — and if the answer turns out to be a reminder and a template rather than
+              software, I will tell you so and we are done.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <Link href="/contact" className="btn-primary">
+                Book the free 30 minutes
+              </Link>
+              <Link href="/work" className="btn-secondary">
+                See what I have shipped
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
     </>
