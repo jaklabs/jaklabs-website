@@ -3,14 +3,13 @@
 import { useRef } from 'react'
 import Link from 'next/link'
 import { motion, useInView } from 'framer-motion'
-import { Megaphone, Smartphone, Palette, Search, ArrowRight, ArrowUpRight } from 'lucide-react'
-import { OFFERS } from '@/lib/pricing'
+import { ScanEye, BrainCircuit, Workflow, Blocks, ArrowRight, ArrowUpRight } from 'lucide-react'
 
 const services = [
     {
-        icon: Megaphone,
+        icon: ScanEye,
         title: 'AI Reliability Audit',
-        description: `${OFFERS.aiReliability.price} one-time. Your AI feature reviewed before it ships a wrong answer — eval harness, retrieval gates, a prioritised fix list. About a week.`,
+        description: 'Your AI feature reviewed before it ships a wrong answer — eval harness, retrieval gates, a prioritised fix list. About a week, start to finish.',
         features: ['Eval harness', 'Retrieval gates', 'Prioritised fix list'],
         gradient: 'from-neon-purple to-neon-pink',
         glowColor: 'shadow-[0_0_30px_rgba(168,85,247,0.3),0_0_60px_rgba(168,85,247,0.1)]',
@@ -21,9 +20,9 @@ const services = [
         number: '01',
     },
     {
-        icon: Smartphone,
+        icon: BrainCircuit,
         title: 'LLM Integration Sprint',
-        description: `${OFFERS.llmSprint.price}. One production-ready AI feature built end to end on your stack, with the evaluation gates that keep it honest. Two to four weeks.`,
+        description: 'One production-ready AI feature built end to end on your stack, with the evaluation gates that keep it honest. Two to four weeks.',
         features: ['One feature, end to end', 'Your stack', 'Deployed and handed over'],
         gradient: 'from-neon-pink to-neon-cyan',
         glowColor: 'shadow-[0_0_30px_rgba(255,45,146,0.3),0_0_60px_rgba(255,45,146,0.1)]',
@@ -34,9 +33,9 @@ const services = [
         number: '02',
     },
     {
-        icon: Palette,
+        icon: Workflow,
         title: 'Ops-Automation Build',
-        description: `${OFFERS.opsAutomation.price}. One manual workflow automated — intake to ticketing to invoicing, OCR, accounting sync. The build I did for my own business first.`,
+        description: 'One manual workflow automated — intake to ticketing to invoicing, OCR, accounting sync. The build I did for my own business first.',
         features: ['Intake to invoice', 'Receipt OCR', 'Accounting sync'],
         gradient: 'from-neon-cyan to-neon-blue',
         glowColor: 'shadow-[0_0_30px_rgba(0,255,255,0.3),0_0_60px_rgba(0,255,255,0.1)]',
@@ -47,9 +46,9 @@ const services = [
         number: '03',
     },
     {
-        icon: Search,
+        icon: Blocks,
         title: 'Embedded Engineering',
-        description: 'Monthly retainer. I join your team for a stretch, learn your domain, and ship on your real systems. Forward-deployed — and the free Operations Audit is how it starts.',
+        description: 'I join your team for a stretch, learn your domain, and ship on your real systems. Forward-deployed — and the free Operations Audit is how it starts.',
         features: ['Your team', 'Your systems', 'Starts with the free audit'],
         gradient: 'from-neon-blue to-neon-purple',
         glowColor: 'shadow-[0_0_30px_rgba(0,136,255,0.3),0_0_60px_rgba(0,136,255,0.1)]',
@@ -94,8 +93,8 @@ export function Services() {
                     </h2>
 
                     <p className="text-lg text-white/50 max-w-xl mx-auto">
-                        Four service areas. Start with the free Operations Audit — thirty minutes, no charge, and I will tell you when you do not need
-                        solutions that actually grow your business.
+                        Four service areas, no price tags. Start with the free Operations Audit — thirty minutes, no charge, and I will
+                        tell you if you do not need me. We scope the work on that call and talk numbers once I know what the job is.
                     </p>
                 </motion.div>
 
@@ -114,19 +113,33 @@ export function Services() {
                             whileHover={{ y: -8, transition: { duration: 0.3 } }}
                             className="group"
                         >
-                            <div className={`relative h-full p-5 md:p-8 rounded-2xl bg-secondary/50 border ${service.borderColor} backdrop-blur-sm transition-all duration-500 ${service.glowColor} ${service.hoverGlow}`}>
+                            <div className={`relative h-full p-5 md:p-8 rounded-2xl bg-secondary/50 border ${service.borderColor} backdrop-blur-sm text-center transition-all duration-500 ${service.glowColor} ${service.hoverGlow}`}>
                                 {/* Number badge */}
                                 <span className={`absolute top-4 right-4 md:top-6 md:right-6 text-5xl md:text-6xl font-bold bg-gradient-to-br ${service.gradient} bg-clip-text text-transparent opacity-10 group-hover:opacity-20 transition-opacity`}>
                   {service.number}
                 </span>
 
-                                {/* Icon */}
-                                <motion.div
-                                    className={`w-12 h-12 md:w-14 md:h-14 rounded-xl ${service.iconBg} flex items-center justify-center mb-4 md:mb-6 transition-all duration-300`}
-                                    whileHover={{ rotate: [0, -10, 10, 0], transition: { duration: 0.5 } }}
-                                >
-                                    <service.icon className={`w-7 h-7 ${service.iconColor}`} />
-                                </motion.div>
+                                {/* Icon
+                                    ⚠️ THE TILE SIZE IS DELIBERATELY UNCHANGED (w-12 on
+                                    mobile). Everything here is transform and opacity, which
+                                    cost no layout height — check:mobile's 7,200px budget has
+                                    only ~84px of headroom on this page.
+
+                                    The tile tilts and the glyph counter-rotates by the same
+                                    amount, so the icon stays upright while its plate leans.
+                                    Driven by `group-hover` (the card), not the icon's own
+                                    hover: the old motion.div wiggled only when the pointer
+                                    landed on the 48px tile, which on a card this size almost
+                                    never happened. */}
+                                <div className="relative w-12 h-12 md:w-14 md:h-14 mx-auto mb-4 md:mb-6">
+                                    <div className={`absolute -inset-1 rounded-2xl bg-gradient-to-br ${service.gradient} opacity-0 blur-md group-hover:opacity-50 transition-opacity duration-500`} />
+                                    <div className={`relative w-full h-full rounded-xl ${service.iconBg} border ${service.borderColor} flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:-rotate-[10deg]`}>
+                                        <service.icon
+                                            className={`w-7 h-7 ${service.iconColor} transition-transform duration-500 group-hover:rotate-[10deg]`}
+                                            strokeWidth={1.75}
+                                        />
+                                    </div>
+                                </div>
 
                                 {/* Content */}
                                 <h3 className="text-xl md:text-2xl font-bold mb-2 md:mb-3 group-hover:text-white transition-colors">
@@ -138,7 +151,7 @@ export function Services() {
                                 </p>
 
                                 {/* Features */}
-                                <div className="flex flex-wrap gap-2 mb-4 md:mb-6">
+                                <div className="flex flex-wrap justify-center gap-2 mb-4 md:mb-6">
                                     {service.features.map((feature, idx) => (
                                         <motion.span
                                             key={idx}

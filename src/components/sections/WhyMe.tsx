@@ -1,7 +1,6 @@
 'use client'
 
 import { Target, Rocket, Shield, HeartHandshake } from 'lucide-react'
-import { BUILD_RANGE } from '@/lib/pricing'
 
 /**
  * The four reasons to pick one engineer over an agency, sitting just above the
@@ -43,8 +42,8 @@ const reasons = [
     },
     {
         icon: Shield,
-        title: 'Published pricing',
-        description: `Most builds land within ${BUILD_RANGE}. It is on the blog, in public, so you do not spend three calls finding out.`,
+        title: 'Scoped before it is priced',
+        description: 'Thirty free minutes first, then one number for the job in front of us. No menu price for work I have not looked at, and no surprise at the end of it.',
     },
     {
         icon: HeartHandshake,

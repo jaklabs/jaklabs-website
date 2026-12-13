@@ -34,8 +34,14 @@
 //  Usage:  npm run build && npx next start -p 3999 &   then  npm run check:mobile
 //          npm run check:mobile -- https://jaklabs.io
 
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import puppeteer from 'puppeteer-core'
+
+// NOT `new URL('..', import.meta.url)` — the URL to measure is a module-level
+// `const URL` below, which shadows the global and makes that line throw
+// "Cannot access 'URL' before initialization" at import time.
+const ROOT = join(import.meta.dirname, '..')
 
 // iPhone 14 Pro logical viewport. Narrower than most, which is the point: the
 // budget should hold for the small end, not the comfortable middle.
@@ -76,7 +82,12 @@ const BUDGET = {
     //   =7,274px measured now, against 7,350
     //
     // 76px of headroom, which is about one line of body copy at mobile width.
-    totalPx: 7350,        // measured 7,274
+    //
+    // 13 Dec 2026: 7,245px. Taking the prices off the service cards and the
+    // hero stat gave back 29px. Left at 7,350 rather than ratcheted — 29px is
+    // inside the noise of a reworded line, and the budget was set 11 days ago
+    // against a page that measures the same to within half a percent.
+    totalPx: 7350,        // measured 7,245
 
     // ⚠️ RAISED 1.0 -> 1.15 ON 8 Dec 2026. JD's call, made with the trade stated.
     //
@@ -103,8 +114,25 @@ const BUDGET = {
     // written here, and if the badge is ever removed, put it back to 1.0.
     heroScreens: 1.15,
 
-    firstPricePx: 2000,   // measured 1,799. This is the real metric: how far a
-                          // visitor scrolls before seeing what anything costs
+    // ⚠️ THIS WAS `firstPricePx` UNTIL 13 Dec 2026 AND IT MEASURED THE OPPOSITE
+    // THING. It asserted that a dollar figure appeared within 2,000px, because
+    // "how far a visitor scrolls before seeing what anything costs" was the
+    // metric while the price ladder was on the homepage. JD took the prices off
+    // this page that day: the first conversation is the free Operations Audit,
+    // and the number comes after he has seen the job.
+    //
+    // ⚠️ IT WOULD HAVE GONE ON PASSING. The hero's third stat slot is now the
+    // registered $285K invoiced figure, which matches `\$[\d,]+` exactly as a
+    // price did — so the old check would have found it, printed "first price
+    // reachable 966px" and reported success while guarding nothing. A guard
+    // that keeps passing after the thing it guarded was deliberately removed is
+    // not a surviving guard; it is a decorative one. Fleet rule 5.
+    //
+    // What replaces it is the same question asked about the thing the page now
+    // leads with: how far does a visitor scroll before the free audit is on
+    // screen. Plus the new invariant, checked directly — no published price
+    // appears on this page at all.
+    firstOfferPx: 2000,   // measured 1,184
 
     // ⚠️ ADDED 8 Dec 2026, BECAUSE heroScreens WAS RELAXED ABOVE AND IT WAS A
     // PROXY. What that check actually protected was "a visitor can act without
@@ -192,18 +220,20 @@ try {
     m = await page.evaluate(() => {
         const doc = document.documentElement
         const hero = document.querySelector('section')
-        // The first element carrying a dollar figure, whatever section it is in.
+        // The first element offering the free audit, whatever section it is in.
         // Deliberately NOT "the second section" — that encodes today's page order
         // and would pass silently if the order regressed.
-        const priceEl = [...document.querySelectorAll('p,span,h3')]
-            .find((e) => /\$[\d,]+/.test(e.textContent) && e.children.length === 0)
+        const offerEl = [...document.querySelectorAll('p,span,h3,a,li')]
+            .find((e) => /free Operations Audit/i.test(e.textContent) && e.children.length === 0)
         return {
             total: doc.scrollHeight,
             hero: hero ? Math.round(hero.getBoundingClientRect().height) : null,
             scrollW: doc.scrollWidth,
             clientW: doc.clientWidth,
-            firstPrice: priceEl ? Math.round(priceEl.getBoundingClientRect().top + window.scrollY) : null,
-            priceText: priceEl ? priceEl.textContent.trim().slice(0, 40) : null,
+            firstOffer: offerEl ? Math.round(offerEl.getBoundingClientRect().top + window.scrollY) : null,
+            offerText: offerEl ? offerEl.textContent.trim().replace(/\s+/g, ' ').slice(0, 40) : null,
+            // innerText, not textContent: what a visitor can actually read.
+            text: document.body.innerText.replace(/\s+/g, ' '),
             // The first link or button inside the hero that is a real call to
             // action. Matched on the destination, not on the words, so rewording
             // the button cannot silently switch this off.
@@ -265,14 +295,30 @@ if (m.cta === null) {
 line(m.scrollW <= m.clientW, 'no horizontal overflow',
     m.scrollW > m.clientW ? `${m.scrollW}px vs ${m.clientW}px` : 'none', `${m.clientW}px`)
 
-if (m.firstPrice === null) {
-    // A homepage with no price on it is itself the regression this guards.
-    line(false, 'a price is on the page', 'NO PRICE FOUND', `within ${BUDGET.firstPricePx}px`)
+if (m.firstOffer === null) {
+    // A homepage that does not offer the free audit is itself the regression
+    // this guards — the audit is the only entry point to the work now.
+    line(false, 'the free audit is on the page', 'NOT OFFERED ANYWHERE', `within ${BUDGET.firstOfferPx}px`)
 } else {
-    line(m.firstPrice <= BUDGET.firstPricePx, 'first price reachable',
-        `${m.firstPrice}px / ${(m.firstPrice / VH).toFixed(2)} screens — "${m.priceText}"`,
-        `${BUDGET.firstPricePx}px`)
+    line(m.firstOffer <= BUDGET.firstOfferPx, 'free audit reachable',
+        `${m.firstOffer}px / ${(m.firstOffer / VH).toFixed(2)} screens — "${m.offerText}"`,
+        `${BUDGET.firstOfferPx}px`)
 }
+
+// ⚠️ READ FROM src/lib/pricing.ts, not from a list kept here. check-pricing.mjs
+// reads the same file the same way; a guard carrying its own copy of the prices
+// is a second place for them to live, and the next reprice updates one of them.
+const published = (() => {
+    const src = readFileSync(join(ROOT, 'src', 'lib', 'pricing.ts'), 'utf8')
+    const out = new Set()
+    for (const x of src.matchAll(/price:\s*'([^']+)'/g)) out.add(x[1].replace(/^From\s+/i, ''))
+    for (const x of src.matchAll(/^export const BUILD_RANGE\w*\s*=\s*'([^']+)'/gm)) out.add(x[1])
+    out.delete('')
+    return [...out]
+})()
+const onPage = published.filter((price) => m.text.includes(price))
+line(onPage.length === 0, 'no published price on the page',
+    onPage.length ? onPage.join(', ') : `none of ${published.length} checked`, 'none')
 
 console.log()
 if (fails.length) {

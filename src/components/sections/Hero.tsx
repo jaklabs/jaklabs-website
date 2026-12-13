@@ -3,7 +3,6 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import { BUILD_RANGE_SHORT } from '@/lib/pricing'
 import { Lanyard } from './Lanyard'
 
 /**
@@ -149,7 +148,7 @@ export function Hero() {
                         {[
                             { v: '456', l: 'Michigan sites audited' },
                             { v: '1', l: 'Engineer on your project' },
-                            { v: BUILD_RANGE_SHORT, l: 'Typical build' },
+                            { v: '$285K', l: 'Invoiced through my own CRM' },
                         ].map((s) => (
                             <div key={s.l} className="md:flex md:items-baseline md:gap-2">
                                 <dt className="sr-only">{s.l}</dt>
