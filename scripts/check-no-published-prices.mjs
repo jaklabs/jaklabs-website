@@ -89,20 +89,33 @@ console.log(`\n  ${PRICES.length} price(s) from ${SOURCE_OF_TRUTH}, ${scanned} b
 // A post's body comes from DynamoDB (`jaklabs-blogs`) at build time, so a price
 // inside one is CONTENT, not code: no edit in this repo can remove it, and a
 // guard that fails the build on something the repo cannot fix is a guard that
-// gets commented out within the week. 58 posts carry one on 2026-12-13 — mostly
-// the closing CTA, which names the audit price in nearly every post, plus a
-// handful that are ABOUT pricing ("everything I do, what it costs...").
+// gets commented out within the week.
+//
+// ⚠️ THIS COUNT IS ROUTES, NOT POSTS, AND THE DIFFERENCE MISLED ME ONCE.
+// It read 58 on 2026-12-13 and I reported "58 posts quote a price" to JD. The
+// real number was 19. Every blog page's RSC payload carries the FULL CONTENT
+// of the posts it links to, so one post's price lands in the HTML of dozens
+// that never mentioned it — the guard was counting the leak, correctly, while
+// nothing in its output said that was what it measured. Clearing the 19 took
+// the 58 to 2.
+//
+// What remains is one post and the index that excerpts it:
+// `a-fact-register-stopping-an-llm-inventing-your-statistics` carries "$2,500"
+// inside a fenced code block, as a comment in a regex that matches numbers,
+// beside "$155K" and "$1.5M" as examples of the shapes it catches. It is not an
+// offer, and editing it would break the code sample the post exists to show.
 //
 // What is NOT exempted is growth. The count is a ratchet: a new post quoting a
-// figure fails this check, so the debt can be paid down and cannot quietly
-// double. Clearing it needs the CMS and JD's token — a direct write to that
-// table is a route that has been refused, and rightly.
+// figure fails this check. Clearing one needs the CMS and JD's token — see
+// jak-labs/content-engine/remove-published-prices.py, which did the 19. A
+// direct write to that table is a route that has been refused, and rightly.
 const isCms = (f) => /[/\\]blog([/\\.]|$)/.test(f)
 
 const covered = hits.filter((h) => h.label === 'chunk' || !isCms(h.file))
 const cms = hits.filter((h) => h.label !== 'chunk' && isCms(h.file))
 
-const BLOG_BASELINE = 58   // measured 2026-12-13, distinct routes
+const BLOG_BASELINE = 2   // measured 2026-12-13 after the CMS pass: the code-sample
+                          // post and the /blog index that excerpts it. Was 58 before it.
 
 const cmsRoutes = new Set(cms.map((h) => h.file.replace(/\.(html|rsc|body)$/, '')))
 if (cmsRoutes.size) {
