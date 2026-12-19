@@ -88,7 +88,14 @@ const BUDGET = {
     // hero stat gave back 29px. Left at 7,350 rather than ratcheted — 29px is
     // inside the noise of a reworded line, and the budget was set 11 days ago
     // against a page that measures the same to within half a percent.
-    totalPx: 7350,        // measured 7,245
+    //
+    // ⚠️ RAISED 7350 -> 9300 ON 19 Dec 2026, JD's call: the industries section
+    // became a PINNED scroll ("Watch the software run a plumber"), nine moments
+    // that hold the page still while a phone plays each one. The pin is scroll
+    // distance, not stacked content: on a phone the track is 9 x 24svh plus one
+    // pinned screen, about 2,860px, where the card grid it replaced was 948px.
+    // Measured 9,237px with it. If the pin ever goes, this goes back to 7,350.
+    totalPx: 9300,        // measured 9,237 (7,327 before the pinned section)
 
     // ⚠️ RAISED 1.0 -> 1.15 ON 8 Dec 2026. JD's call, made with the trade stated.
     //

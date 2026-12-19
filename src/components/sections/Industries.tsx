@@ -1,36 +1,25 @@
 import { INDUSTRIES, ALSO_SERVED } from '@/lib/industries'
-import { IndustriesPipeline, type PipelineIndustry } from './IndustriesPipeline'
+import { IndustriesShowcase, type ShowcaseProof } from './IndustriesShowcase'
 
 /**
  * Home page: "Built for Service Businesses".
  *
- * ⚠️ THIS IS A SERVER COMPONENT ON PURPOSE, AND THE CLIENT HALF GETS A SUBSET.
- * lib/industries.ts carries FAQs, product copy and an import of offers.ts. The
- * animated half only needs a name, a one-line "who this is", three build
- * titles and the proof line, so that is all that crosses into the browser
- * bundle. Importing the whole module into a 'use client' file is how the rate
- * card leaked on 13 Dec (see lib/pricing.test.ts).
- *
- * ⚠️ DRIVEN BY THE SAME LIST AS /industries, NOT BY HAND-WRITTEN CARDS. The
- * section it replaces (until 2026-12-19) listed Legal, Restaurants and
- * Automotive as industries I work with, while the hub deliberately lists those
- * as tier 3, "I work here too", with no page, because there is no case study or
- * offer behind them. A home page claiming more than the hub it links to is the
- * flattering-version drift lib/industries.ts warns about. Tiers 1 and 2 get a
- * pipeline; tier 3 is one honest line underneath.
+ * ⚠️ SERVER COMPONENT ON PURPOSE. lib/industries.ts imports offers.ts and holds
+ * FAQs and product copy; the showcase needs only each industry's name, slug
+ * and proof line. Proof is read from here rather than retyped in the client
+ * component, so a figure on the home page is the same figure as on the
+ * industry page — never a second copy that drifts.
  */
-export function Industries() {
-    const items: PipelineIndustry[] = INDUSTRIES
-        .filter((i) => i.tier === 1 || i.tier === 2)
-        .sort((a, b) => a.tier - b.tier)
-        .map((i) => ({
-            slug: i.slug,
-            name: i.name,
-            includes: i.includes,
-            tier: i.tier as 1 | 2,
-            proof: i.proof,
-            builds: i.builds.slice(0, 3).map((b) => ({ title: b.title, detail: b.detail })),
-        }))
+const SHOWN = ['home-and-trade-services', 'health-wellness-and-beauty', 'real-estate-and-property'] as const
 
-    return <IndustriesPipeline items={items} also={ALSO_SERVED} />
+export function Industries() {
+    const proofs: ShowcaseProof[] = SHOWN.map((slug) => {
+        const i = INDUSTRIES.find((x) => x.slug === slug)
+        if (!i) throw new Error(`Industries showcase: no industry with slug "${slug}"`)
+        return { slug: i.slug, name: i.name, proof: i.proof }
+    })
+    const others = INDUSTRIES.filter((i) => !SHOWN.includes(i.slug as (typeof SHOWN)[number]) && i.tier !== 3)
+        .map((i) => ({ slug: i.slug, name: i.name }))
+
+    return <IndustriesShowcase proofs={proofs} others={others} also={ALSO_SERVED} />
 }
