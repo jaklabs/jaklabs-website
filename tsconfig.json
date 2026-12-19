@@ -22,5 +22,9 @@
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
-  "exclude": ["infrastructure", "node_modules"]
+  // src/**/*.test.ts is excluded because Next has no reason to compile the
+  // colocated tests, and because this file sets no "target" — so TypeScript
+  // checks them as ES5, where a for...of over an iterator is an error. They are
+  // type-checked by tsconfig.test.json instead, which CI runs as well.
+  "exclude": ["infrastructure", "node_modules", "src/**/*.test.ts", "src/**/*.test.tsx"]
 }

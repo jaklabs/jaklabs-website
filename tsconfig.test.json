@@ -1,0 +1,29 @@
+{
+  // The colocated *.test.ts files run under ts-node, which reads tsconfig.json
+  // and then needs three things changed. Each one is here because leaving it out
+  // broke something quietly rather than loudly.
+  //
+  // ⚠️ `target` IS THE DANGEROUS ONE. tsconfig.json sets no target at all, which
+  // Next does not need and TypeScript answers by defaulting to **ES5**. Under
+  // ES5 without downlevelIteration, `for (const m of text.matchAll(re))`
+  // compiles to an indexed loop over an object that has no `.length`, so it
+  // iterates ZERO times and returns no matches. pricing.test.ts reads every
+  // page's imports that way: it reported "no imports anywhere", found no leak,
+  // and passed. A guard reporting a clean site because it could not read the
+  // site is this fleet's recurring failure, and it took the paired-positive test
+  // beside it to notice.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "target": "es2022",
+    // ts-node resolves through node, not a bundler; tsconfig.json says
+    // "moduleResolution": "bundler", which TypeScript refuses to combine with
+    // commonjs (error TS5095) — so both move together.
+    "module": "commonjs",
+    "moduleResolution": "node",
+    // tsconfig.json leaves JSX for Next to transform. A test importing a
+    // component needs it transformed here instead.
+    "jsx": "react-jsx",
+    "noEmit": true
+  },
+  "include": ["src/**/*.test.ts", "src/**/*.ts", "src/**/*.tsx"]
+}

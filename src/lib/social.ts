@@ -49,7 +49,11 @@ type OpenGraph = OmitFrom<NonNullable<Metadata['openGraph']>, 'images'>
 // /payments still carries figures and they stay: that page sells a product with
 // a rate card, not bespoke work. The old warning still holds for it — a number
 // baked into a PNG cannot be fixed by editing copy.
-const CARDS = {
+// Exported so social.test.ts can check the register itself — that every
+// industry and city page has a card, that no two pages share one, and that each
+// carries alt text. Those are properties of this table, and a test that cannot
+// read the table can only check them after a build.
+export const CARDS = {
   image: [
     '/images/og-image.png',
     'it runs without me — The software my own service business runs on. I build it for other local businesses.',

@@ -36,6 +36,13 @@ jobs:
       - name: Type-check if TypeScript
         run: |
           if [ -f tsconfig.json ]; then npx tsc --noEmit; else echo "no tsconfig"; fi
+          # The colocated src/**/*.test.ts files are EXCLUDED from tsconfig.json —
+          # Next has no reason to compile them, and tsconfig.json sets no `target`,
+          # so they would be checked as ES5 and a for...of over an iterator is an
+          # error there. They are checked here instead, under the config they
+          # actually run with. Without this step they would be type-checked by
+          # nothing at all, which is how the exclusion turns into a blind spot.
+          if [ -f tsconfig.test.json ]; then npx tsc --noEmit -p tsconfig.test.json; fi
 
       - name: Images are servable
         run: node scripts/check-images.mjs
@@ -58,6 +65,22 @@ jobs:
 
       # After the build, because it reads the rendered HTML rather than the
       # source — metadata can be present in the source and overridden at render.
+      # ⚠️ ADDED 2026-12-18, AND IT WAS NOT RUNNING ANYWHERE BEFORE. src/lib/
+      # pricing.ts says of this script: "scans the built HTML and fails the build
+      # if one reappears". It did not. It was in package.json and in no workflow,
+      # so JD's 2026-12-13 decision that no price appears on the site rested on
+      # somebody choosing to run a command — and the leak it exists to catch
+      # (a client component importing the offer table and shipping five figures
+      # into a chunk) is invisible until exactly this check runs.
+      #
+      # ⚠️ IT MUST RUN AFTER THE BUILD, and it reads .next. On a developer's Mac
+      # that directory may also hold UNMINIFIED dev-server chunks, which carry
+      # source comments — WhyMe.tsx discusses "$2,500 and $10,000" in prose and
+      # trips it locally while every hashed production chunk is clean. On a clean
+      # runner there is no dev server and no such artifact.
+      - name: No price is published
+        run: node scripts/check-no-published-prices.mjs
+
       - name: Every page ships a social card
         run: node scripts/check-og.mjs
 
