@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
@@ -303,62 +303,202 @@ function ProofLine({ proof, accentText, className = '' }: { proof?: ShowcaseProo
     )
 }
 
+/**
+ * The phone. Each scene plays out like the real app, in sequence, and replays
+ * whenever scrolling brings its moment back (the scene is keyed by moment).
+ *
+ * ⚠️ SEQUENCED BY A PHASE COUNTER, NOT BY STACKED DELAYS. A typing bubble has to
+ * be REPLACED by the message, which a delay cannot express; `usePhases` steps
+ * 0..n on a timer and each element appears from the phase it belongs to. Under
+ * reduced motion it starts at the last phase, so everything is simply there.
+ */
+function usePhases(count: number, stepMs: number, reduce: boolean) {
+    const [phase, setPhase] = useState(reduce ? count : 0)
+    useEffect(() => {
+        if (reduce) { setPhase(count); return }
+        setPhase(0)
+        const ids = Array.from({ length: count }, (_, i) => setTimeout(() => setPhase(i + 1), stepMs * (i + 1)))
+        return () => ids.forEach(clearTimeout)
+    }, [count, stepMs, reduce])
+    return phase
+}
+
+const EASE = [0.2, 0.8, 0.2, 1] as const
+const rise = (reduce: boolean, d = 0) => (reduce ? { initial: false as const } : {
+    initial: { opacity: 0, y: 16, scale: 0.96 }, animate: { opacity: 1, y: 0, scale: 1 },
+    transition: { duration: 0.45, delay: d, ease: EASE },
+})
+
 function Phone({ scene, accent, sceneKey, reduce }: { scene: Scene; accent: Story['accent']; sceneKey: string; reduce: boolean }) {
-    const pop = (d = 0) => (reduce ? {} : {
-        initial: { opacity: 0, y: 14, scale: 0.97 }, animate: { opacity: 1, y: 0, scale: 1 },
-        transition: { duration: 0.45, delay: d, ease: [0.2, 0.8, 0.2, 1] as const },
-    })
     return (
         <div
             aria-hidden
-            className="relative h-full max-h-[620px] md:h-[min(620px,calc(100svh-200px))] rounded-[40px] md:rounded-[44px] bg-[#15151d] border border-white/10 p-3 shadow-[0_40px_120px_rgba(0,0,0,0.6)]"
-            style={{ aspectRatio: '1 / 2' }}
+            className="relative h-full max-h-[620px] md:h-[min(620px,calc(100svh-200px))] aspect-[1/2] [@media(max-height:720px)]:aspect-[5/8] rounded-[40px] md:rounded-[44px] bg-[#15151d] border border-white/10 p-3 shadow-[0_40px_120px_rgba(0,0,0,0.6)]"
         >
-            <div className="h-full w-full rounded-[30px] md:rounded-[32px] bg-[#0e0e14] overflow-hidden flex flex-col">
+            <div className="relative h-full w-full rounded-[30px] md:rounded-[32px] bg-[#0e0e14] overflow-hidden flex flex-col">
                 <div className="h-11 md:h-14 shrink-0 flex items-center justify-center text-[11px] md:text-xs text-white/40 border-b border-white/5">
                     {scene.screen}
                 </div>
-                <div key={sceneKey} className="flex-1 p-3 md:p-4 flex flex-col gap-2.5 md:gap-3 text-left min-h-0">
-                    {scene.kind === 'message' && (
-                        <>
-                            <motion.div {...pop()} className="self-start max-w-[88%] bg-[#262633] rounded-[18px] rounded-bl-md px-3 py-2.5 text-[12px] md:text-sm leading-snug">
-                                {scene.msg}
-                            </motion.div>
-                            <motion.p {...pop(0.1)} className="text-[10px] md:text-[11px] text-white/40">{scene.meta}</motion.p>
-                            <motion.div {...pop(0.35)} className={`mt-auto rounded-xl border ${accent.border} bg-white/[0.03] px-3 py-2.5 text-[11px] md:text-[13px] leading-snug`}>
-                                <span className={`font-semibold ${accent.text}`}>Ticket created. </span>{scene.result}
-                            </motion.div>
-                        </>
-                    )}
-                    {scene.kind === 'schedule' && (
-                        <>
-                            <motion.p {...pop()} className="text-[10px] md:text-xs uppercase tracking-[0.1em] text-white/40">Today</motion.p>
-                            <div className="h-8 md:h-10 rounded-lg bg-white/[0.04]" />
-                            <motion.div {...pop(0.15)} className={`rounded-xl px-3 py-3 border-l-[3px] ${accent.border} ${accent.soft}`}>
-                                <p className="font-semibold text-[13px] md:text-[15px]">{scene.job}</p>
-                                <p className="text-[10px] md:text-xs text-white/55 mt-1 leading-snug">{scene.meta}</p>
-                            </motion.div>
-                            <div className="h-8 md:h-10 rounded-lg bg-white/[0.04]" />
-                            <div className="h-8 md:h-10 rounded-lg bg-white/[0.04]" />
-                        </>
-                    )}
-                    {scene.kind === 'doc' && (
-                        <motion.div {...pop()} className="relative rounded-2xl bg-zinc-100 text-background p-4 pb-14 md:p-5 md:pb-16">
-                            <p className="text-[10px] md:text-[11px] uppercase tracking-[0.12em] text-zinc-500">{scene.docKind}</p>
-                            <p className="font-bold text-[15px] md:text-lg mt-1 leading-tight">{scene.doc}</p>
-                            <div className="h-px bg-zinc-300 my-3" />
-                            <p className="text-[11px] md:text-[13px] leading-relaxed text-zinc-700">{scene.body}</p>
-                            <motion.span
-                                {...(reduce ? {} : { initial: { opacity: 0, scale: 1.8, rotate: -14 }, animate: { opacity: 1, scale: 1, rotate: -14 }, transition: { delay: 0.3, duration: 0.4 } })}
-                                style={reduce ? { transform: 'rotate(-14deg)' } : undefined}
-                                className="absolute right-3 bottom-3 border-[3px] border-green-600 text-green-600 font-extrabold uppercase tracking-[0.1em] text-sm md:text-base px-2 py-0.5 rounded-md"
-                            >
-                                {scene.stamp}
-                            </motion.span>
-                        </motion.div>
-                    )}
+                <div key={sceneKey} className="relative flex-1 p-3 md:p-4 flex flex-col gap-2.5 md:gap-3 text-left min-h-0">
+                    {scene.kind === 'message' && <MessageScene scene={scene} accent={accent} reduce={reduce} />}
+                    {scene.kind === 'schedule' && <ScheduleScene scene={scene} accent={accent} reduce={reduce} />}
+                    {scene.kind === 'doc' && <DocScene scene={scene} accent={accent} reduce={reduce} />}
                 </div>
             </div>
         </div>
+    )
+}
+
+type Of<K extends Scene['kind']> = Extract<Scene, { kind: K }>
+
+function MessageScene({ scene, accent, reduce }: { scene: Of<'message'>; accent: Story['accent']; reduce: boolean }) {
+    // 1 banner · 2 message replaces typing · 3 meta · 4 reading shimmer · 5 ticket
+    const p = usePhases(5, 380, reduce)
+    return (
+        <>
+            {p >= 1 && (
+                <motion.div {...(reduce ? {} : { initial: { y: -40, opacity: 0 }, animate: { y: 0, opacity: 1 }, transition: { type: 'spring', stiffness: 420, damping: 30 } })}
+                    className="flex items-center gap-2 rounded-xl bg-white/[0.06] border border-white/10 px-2.5 py-1.5 text-[10px] md:text-[11px] text-white/70 [@media(max-height:720px)]:hidden">
+                    <span className={`w-1.5 h-1.5 rounded-full ${accent.bg}`} />
+                    New {scene.screen === 'Messages' ? 'message' : 'request'}
+                    <span className="ml-auto text-white/35">now</span>
+                </motion.div>
+            )}
+            <AnimatePresence mode="wait" initial={false}>
+                {p < 2 ? (
+                    <motion.div key="typing" exit={reduce ? undefined : { opacity: 0, scale: 0.9 }} transition={{ duration: 0.15 }}
+                        className="self-start bg-[#262633] rounded-[18px] rounded-bl-md px-3.5 py-3 flex gap-1">
+                        {[0, 1, 2].map((d) => (
+                            <motion.span key={d} className="w-1.5 h-1.5 rounded-full bg-white/60"
+                                animate={reduce ? undefined : { y: [0, -4, 0] }} transition={{ duration: 0.6, repeat: Infinity, delay: d * 0.12 }} />
+                        ))}
+                    </motion.div>
+                ) : (
+                    <motion.div key="msg" {...rise(reduce)} className="self-start max-w-[88%] bg-[#262633] rounded-[18px] rounded-bl-md px-3 py-2.5 text-[12px] md:text-sm leading-snug">
+                        {scene.msg}
+                    </motion.div>
+                )}
+            </AnimatePresence>
+            {p >= 3 && <motion.p {...rise(reduce)} className="text-[10px] md:text-[11px] text-white/40 [@media(max-height:720px)]:hidden">{scene.meta}</motion.p>}
+            <div className="mt-auto">
+                <AnimatePresence mode="wait" initial={false}>
+                    {p === 4 && (
+                        <motion.div key="reading" exit={{ opacity: 0 }} className="relative overflow-hidden rounded-xl bg-white/[0.04] px-3 py-2.5 text-[11px] md:text-xs text-white/45">
+                            Reading the message…
+                            <motion.span className="absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-white/10 to-transparent"
+                                initial={{ x: '-100%' }} animate={{ x: '250%' }} transition={{ duration: 0.8, repeat: Infinity }} />
+                        </motion.div>
+                    )}
+                    {p >= 5 && (
+                        <motion.div key="ticket" {...(reduce ? {} : { initial: { opacity: 0, y: 30 }, animate: { opacity: 1, y: 0 }, transition: { type: 'spring', stiffness: 300, damping: 24 } })}
+                            className={`flex gap-2.5 items-start rounded-xl border ${accent.border} bg-white/[0.03] px-3 py-2.5 text-[11px] md:text-[13px] leading-snug`}>
+                            <Check accent={accent} reduce={reduce} />
+                            <span><span className={`font-semibold ${accent.text}`}>Ticket created. </span>{scene.result}</span>
+                        </motion.div>
+                    )}
+                </AnimatePresence>
+            </div>
+        </>
+    )
+}
+
+function ScheduleScene({ scene, accent, reduce }: { scene: Of<'schedule'>; accent: Story['accent']; reduce: boolean }) {
+    // 1 slots · 2 job drops into 2:00 · 3 slot pulse · 4 chip
+    const p = usePhases(4, 330, reduce)
+    const slots = ['8:00', '10:00', '12:00', '2:00', '4:00']
+    return (
+        <>
+            <p className="text-[10px] md:text-xs uppercase tracking-[0.1em] text-white/40">Today</p>
+            <div className="flex flex-col gap-1.5 md:gap-2">
+                {slots.map((t, i) => (
+                    <motion.div key={t} {...(reduce ? {} : { initial: { opacity: 0, x: -10 }, animate: { opacity: 1, x: 0 }, transition: { delay: i * 0.05 } })}
+                        className={`flex items-stretch gap-2 ${t !== '10:00' && t !== '2:00' ? '[@media(max-height:720px)]:hidden' : ''}`}>
+                        <span className="w-9 shrink-0 pt-1.5 text-[9px] md:text-[10px] font-mono text-white/30">{t}</span>
+                        {t === '2:00' ? (
+                            <div className="relative flex-1 min-h-[52px] md:min-h-[64px] rounded-xl bg-white/[0.03]">
+                                {p >= 3 && !reduce && (
+                                    <motion.span className={`absolute inset-0 rounded-xl border-2 ${accent.border}`}
+                                        initial={{ opacity: 0.9, scale: 1 }} animate={{ opacity: 0, scale: 1.08 }} transition={{ duration: 0.7 }} />
+                                )}
+                                {p >= 2 && (
+                                    <motion.div {...(reduce ? {} : { initial: { y: -70, opacity: 0, rotate: -3 }, animate: { y: 0, opacity: 1, rotate: 0 }, transition: { type: 'spring', stiffness: 360, damping: 20 } })}
+                                        className={`h-full rounded-xl px-2.5 py-2 border-l-[3px] ${accent.border} ${accent.soft}`}>
+                                        <p className="font-semibold text-[12px] md:text-[14px] leading-tight">{scene.job}</p>
+                                        <p className="text-[9px] md:text-[11px] text-white/55 mt-0.5 leading-snug">{scene.meta}</p>
+                                    </motion.div>
+                                )}
+                            </div>
+                        ) : (
+                            <div className="flex-1 h-7 md:h-9 rounded-lg bg-white/[0.04]" />
+                        )}
+                    </motion.div>
+                ))}
+            </div>
+            {p >= 4 && (
+                <motion.div {...(reduce ? {} : { initial: { opacity: 0, scale: 0.6 }, animate: { opacity: 1, scale: [0.6, 1.1, 1] }, transition: { duration: 0.4 } })}
+                    className="mt-auto self-start flex items-center gap-2 rounded-full bg-white/[0.06] border border-white/10 pl-1 pr-3 py-1 text-[10px] md:text-[11px] text-white/75">
+                    <span className={`w-5 h-5 rounded-full ${accent.bg} text-background text-[9px] font-bold flex items-center justify-center`}>✓</span>
+                    Scheduled and notified
+                </motion.div>
+            )}
+        </>
+    )
+}
+
+function DocScene({ scene, accent, reduce }: { scene: Of<'doc'>; accent: Story['accent']; reduce: boolean }) {
+    // 1-3 lines fill · 4 sending bar · 5 stamp + shake
+    const p = usePhases(5, 300, reduce)
+    const lines = scene.body.split('. ').filter(Boolean).map((l) => l.replace(/\.$/, ''))
+    return (
+        <>
+            <motion.div
+                {...(reduce ? {} : { initial: { opacity: 0, y: 40 }, animate: p >= 5 ? { opacity: 1, y: 0, x: [0, -5, 5, -3, 0] } : { opacity: 1, y: 0 }, transition: { duration: 0.4, ease: EASE } })}
+                className="relative rounded-2xl bg-zinc-100 text-background p-4 pb-14 md:p-5 md:pb-16 overflow-hidden">
+                <p className="text-[10px] md:text-[11px] uppercase tracking-[0.12em] text-zinc-500">{scene.docKind}</p>
+                <p className="font-bold text-[15px] md:text-lg mt-1 leading-tight">{scene.doc}</p>
+                <div className="h-px bg-zinc-300 my-3" />
+                <ul className="flex flex-col gap-1.5">
+                    {lines.map((l, i) => (
+                        <li key={l} className={`flex items-start gap-2 text-[11px] md:text-[13px] leading-snug text-zinc-700 ${i > 0 ? '[@media(max-height:720px)]:hidden' : ''}`}>
+                            {p >= i + 1 ? (
+                                <motion.span {...rise(reduce)} className="flex gap-2"><span className={`mt-[5px] w-1.5 h-1.5 shrink-0 rounded-full ${accent.bg}`} />{l}.</motion.span>
+                            ) : (
+                                <span className="h-3 w-full rounded bg-zinc-200" />
+                            )}
+                        </li>
+                    ))}
+                </ul>
+                {p >= 4 && p < 5 && !reduce && (
+                    <div className="absolute left-4 right-4 bottom-5 h-1.5 rounded-full bg-zinc-200 overflow-hidden">
+                        <motion.div className={`h-full ${accent.bg}`} initial={{ width: '0%' }} animate={{ width: '100%' }} transition={{ duration: 0.3 }} />
+                    </div>
+                )}
+                {p >= 5 && (
+                    <motion.span
+                        {...(reduce ? {} : { initial: { opacity: 0, scale: 2.2, rotate: -14 }, animate: { opacity: 1, scale: 1, rotate: -14 }, transition: { type: 'spring', stiffness: 500, damping: 18 } })}
+                        style={reduce ? { transform: 'rotate(-14deg)' } : undefined}
+                        className="absolute right-3 bottom-3 border-[3px] border-green-600 text-green-600 font-extrabold uppercase tracking-[0.1em] text-sm md:text-base px-2 py-0.5 rounded-md"
+                    >
+                        {scene.stamp}
+                    </motion.span>
+                )}
+            </motion.div>
+            {p >= 5 && (
+                <motion.p {...rise(reduce, 0.2)} className="text-[10px] md:text-[11px] text-white/40 text-center [@media(max-height:720px)]:hidden">
+                    {scene.docKind === 'Invoice' ? 'Sent from the finished job' : 'Done without a phone call'}
+                </motion.p>
+            )}
+        </>
+    )
+}
+
+function Check({ accent, reduce }: { accent: Story['accent']; reduce: boolean }) {
+    return (
+        <span className={`mt-0.5 w-4 h-4 shrink-0 rounded-full ${accent.bg} flex items-center justify-center`}>
+            <svg viewBox="0 0 12 12" className="w-2.5 h-2.5" fill="none">
+                <motion.path d="M2.5 6.5l2.2 2.2L9.5 3.8" stroke="#0a0a0f" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+                    initial={reduce ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.35, delay: 0.15 }} />
+            </svg>
+        </span>
     )
 }
