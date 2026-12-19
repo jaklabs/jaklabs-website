@@ -59,7 +59,24 @@ MIN_DAYS=7
 # drifts out of date makes this script quietly stop releasing, and a release
 # script that never releases looks exactly like a quiet month (fleet rule 5).
 # It prints the files it judged on either way, so the judgment is reviewable.
-NOT_SHIPPED='(^|/)[^/]*\.md$|^drafts/|^graphify-out/|^\.github/|(^|/)tests?/|\.test\.|\.spec\.'
+#
+# ⚠️ scripts/ WAS MISSING AND THIS SCRIPT CAUGHT ITSELF ON IT. Its own commit
+# (3f14e1a, which only touched scripts/release.sh) was then offered as a release
+# — "1 file(s) that actually ship changed" — and a release whose whole content
+# is the release tool is a release that says nothing.
+#
+# ⚠️ AND THE OBVIOUS OBJECTION IS WRONG, which is why it is written down: the
+# Amplify build DOES run scripts from here. amplify.yml calls check:og,
+# check:images, check:pricing and check:cities after `npm run build`. But every
+# one of those is a GUARD — it can change whether a deploy SUCCEEDS, never what
+# the site serves when it does. A release tag claims "jaklabs.io is serving this
+# commit", and a guard edit does not change that sentence. The content
+# generators here (fetch-fonts.py, md-to-html.py) alter the site only through
+# their OUTPUT, which lands in public/, src/ or the CMS — paths this list
+# already counts.
+#
+# So this excludes the tooling and keeps counting everything the tooling writes.
+NOT_SHIPPED='(^|/)[^/]*\.md$|^drafts/|^graphify-out/|^\.github/|^scripts/|(^|/)tests?/|\.test\.|\.spec\.'
 
 MODE="run"
 NOW=0
@@ -262,6 +279,24 @@ if [ "$MODE" = "selftest" ]; then
   [ $rc -eq 2 ] && [ -z "$(tags_at "$d")" ] && echo "$out" | grep -q "document, a draft or a test" \
     && ok "a docs-only week is not a release" \
     || bad "nothing shipped: rc=$rc tags='$(tags_at "$d")' — $out"
+
+  # The case this script failed on itself: a commit whose only change is the
+  # release tooling. --now is passed so the CADENCE rule cannot be what refuses,
+  # leaving the shipped-files judgment as the only thing that can.
+  d=$(fixture c2 v0.3.0 2 scripts/release.sh)
+  run "$d" "$(head_of "$d")" "--now"
+  [ $rc -eq 2 ] && [ -z "$(tags_at "$d")" ] \
+    && echo "$out" | grep -q "document, a draft or a test" \
+    && ok "a change to scripts/ alone is not a release, even with --now" \
+    || bad "scripts-only: rc=$rc tags='$(tags_at "$d")' — $out"
+
+  # ...and the pair, because excluding a directory is one typo away from
+  # excluding everything under it that DOES ship.
+  d=$(fixture c3 v0.3.0 2 public/images/og-image.png)
+  run "$d" "$(head_of "$d")" "--now"
+  [ $rc -eq 0 ] && [ "$(tags_at "$d")" = "v0.4.0 " ] \
+    && ok "a change under public/ still is a release" \
+    || bad "public/ still ships: rc=$rc tags='$(tags_at "$d")' — $out"
 
   d=$(fixture d v0.3.0 30)
   run "$d" "0000000000000000000000000000000000000000"
