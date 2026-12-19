@@ -101,7 +101,14 @@ export function IndustriesShowcase({
     proofs, others, also,
 }: { proofs: ShowcaseProof[]; others: { slug: string; name: string }[]; also: readonly string[] }) {
     const track = useRef<HTMLDivElement>(null)
-    const reduce = useReducedMotion()
+    // ⚠️ HYDRATION: useReducedMotion() is null on the server and TRUE on the first browser
+    // render for a reduced-motion visitor, so branching on it directly made the two disagree
+    // (React #425, the whole page re-rendered client-side; found by the Hallmark audit,
+    // 19 Dec). Read it only once mounted: the first render matches the server, then flips.
+    const prefersReduced = useReducedMotion()
+    const [mounted, setMounted] = useState(false)
+    useEffect(() => setMounted(true), [])
+    const reduce = mounted && !!prefersReduced
     const [m, setM] = useState(0)
     const { scrollYProgress } = useScroll({ target: track, offset: [`start ${NAV}px`, 'end end'] })
     useMotionValueEvent(scrollYProgress, 'change', (p) => {
@@ -313,7 +320,7 @@ function ProofLine({ proof, accentText, className = '' }: { proof?: ShowcaseProo
  * reduced motion it starts at the last phase, so everything is simply there.
  */
 function usePhases(count: number, stepMs: number, reduce: boolean) {
-    const [phase, setPhase] = useState(reduce ? count : 0)
+    const [phase, setPhase] = useState(0) // never from `reduce`: must match the server
     useEffect(() => {
         if (reduce) { setPhase(count); return }
         setPhase(0)
