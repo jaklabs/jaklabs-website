@@ -304,6 +304,9 @@ export default function BlogArticle({ post, relatedPosts }: { post: BlogPost; re
                     month: 'long',
                     day: 'numeric',
                     year: 'numeric',
+                    // ⚠️ PINNED: the server runs in UTC; an evening post is tomorrow there,
+                    // so an unpinned date differed in the browser and broke hydration (React #425).
+                    timeZone: 'America/Detroit',
                 }).toUpperCase()}
               </span>
                         </motion.div>

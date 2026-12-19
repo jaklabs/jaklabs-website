@@ -188,6 +188,9 @@ function BlogPostCard({
                     {new Date(post.publishedAt).toLocaleDateString('en-US', {
                         month: 'short',
                         day: 'numeric',
+                        // ⚠️ PINNED: the server runs in UTC; an evening post is tomorrow there,
+                        // so an unpinned date differed in the browser and broke hydration (React #425).
+                        timeZone: 'America/Detroit',
                     })}
                 </span>
                                 <span className="flex items-center gap-1.5">
