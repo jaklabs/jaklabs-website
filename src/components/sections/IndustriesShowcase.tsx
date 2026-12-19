@@ -154,7 +154,7 @@ export function IndustriesShowcase({
                                 </AnimatePresence>
                             </h2>
 
-                            <div className="flex gap-2" role="group" aria-label="Choose an industry">
+                            <div className="grid grid-cols-3 gap-3 md:flex md:gap-2" role="group" aria-label="Choose an industry">
                                 {STORIES.map((s, i) => {
                                     const on = i === si
                                     return (
@@ -163,7 +163,7 @@ export function IndustriesShowcase({
                                             type="button"
                                             aria-pressed={on}
                                             onClick={() => jump(MOMENTS.findIndex((x) => x.si === i))}
-                                            className={`min-h-[40px] md:min-h-[44px] px-4 md:px-5 rounded-full border text-sm font-medium transition-colors ${
+                                            className={`min-h-[46px] md:min-h-[44px] px-2 md:px-5 rounded-full border text-[15px] md:text-sm font-medium text-center transition-colors ${
                                                 on ? `${s.accent.border} ${s.accent.soft} text-white` : 'border-white/10 text-white/55 hover:text-white hover:border-white/25'
                                             }`}
                                         >
