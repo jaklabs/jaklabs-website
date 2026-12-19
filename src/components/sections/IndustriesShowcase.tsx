@@ -45,7 +45,7 @@ interface Story {
     slug: string
     label: string
     who: string
-    accent: { text: string; bg: string; border: string; soft: string; glow: string; hex: string }
+    accent: { text: string; bg: string; border: string; soft: string; glow: string; hex: string; shadow: string }
     steps: { title: string; sub: string; scene: Scene }[]
 }
 
@@ -53,7 +53,7 @@ interface Story {
 const STORIES: Story[] = [
     {
         slug: 'home-and-trade-services', label: 'Trades', who: 'plumber',
-        accent: { text: 'text-neon-purple', bg: 'bg-neon-purple', border: 'border-neon-purple', soft: 'bg-neon-purple/15', glow: 'bg-neon-purple', hex: '#bf5af2' },
+        accent: { text: 'text-neon-purple', bg: 'bg-neon-purple', border: 'border-neon-purple', soft: 'bg-neon-purple/15', glow: 'bg-neon-purple', hex: '#bf5af2', shadow: 'shadow-[0_0_28px_rgba(191,90,242,0.45)]' },
         steps: [
             { title: 'Work comes in without you', sub: 'A text at 7:42 pm becomes a ticket.',
               scene: { kind: 'message', screen: 'Messages', msg: 'Hi, our water heater is leaking. Can someone come out today?', meta: 'Text to the shop number · 7:42 pm', result: 'Water heater leak, address and photos attached.' } },
@@ -65,7 +65,7 @@ const STORIES: Story[] = [
     },
     {
         slug: 'health-wellness-and-beauty', label: 'Wellness', who: 'med spa',
-        accent: { text: 'text-neon-pink', bg: 'bg-neon-pink', border: 'border-neon-pink', soft: 'bg-neon-pink/15', glow: 'bg-neon-pink', hex: '#ff2d92' },
+        accent: { text: 'text-neon-pink', bg: 'bg-neon-pink', border: 'border-neon-pink', soft: 'bg-neon-pink/15', glow: 'bg-neon-pink', hex: '#ff2d92', shadow: 'shadow-[0_0_28px_rgba(255,45,146,0.45)]' },
         steps: [
             { title: 'Booking that works on a phone', sub: 'After hours, without a phone call.',
               scene: { kind: 'message', screen: 'Booking', msg: 'Can I book a facial for Thursday after 5?', meta: 'From a phone, after hours', result: 'Thursday 5:30 held, deposit requested.' } },
@@ -77,7 +77,7 @@ const STORIES: Story[] = [
     },
     {
         slug: 'real-estate-and-property', label: 'Property', who: 'property manager',
-        accent: { text: 'text-neon-cyan', bg: 'bg-neon-cyan', border: 'border-neon-cyan', soft: 'bg-neon-cyan/10', glow: 'bg-neon-cyan', hex: '#00ffff' },
+        accent: { text: 'text-neon-cyan', bg: 'bg-neon-cyan', border: 'border-neon-cyan', soft: 'bg-neon-cyan/10', glow: 'bg-neon-cyan', hex: '#00ffff', shadow: 'shadow-[0_0_28px_rgba(0,255,255,0.35)]' },
         steps: [
             { title: 'A repair request comes in', sub: 'An email becomes a work order.',
               scene: { kind: 'message', screen: 'Maintenance', msg: 'Kitchen sink is leaking under the cabinet. Unit 4B.', meta: 'Tenant request by email', result: 'Work order opened for Unit 4B.' } },
@@ -154,21 +154,64 @@ export function IndustriesShowcase({
                                 </AnimatePresence>
                             </h2>
 
-                            <div className="grid grid-cols-3 gap-3 md:flex md:gap-2" role="group" aria-label="Choose an industry">
+                            <div
+                                className="relative grid grid-cols-3 md:inline-grid md:self-start p-1 rounded-full border border-white/10 bg-white/[0.03]"
+                                role="group"
+                                aria-label="Choose an industry"
+                            >
                                 {STORIES.map((s, i) => {
                                     const on = i === si
                                     return (
-                                        <button
+                                        <motion.button
                                             key={s.slug}
                                             type="button"
                                             aria-pressed={on}
+                                            animate={on && !reduce ? { scale: [1, 1.1, 0.98, 1] } : { scale: 1 }}
+                                            transition={{ duration: 0.45, ease: 'easeOut' }}
                                             onClick={() => jump(MOMENTS.findIndex((x) => x.si === i))}
-                                            className={`min-h-[46px] md:min-h-[44px] px-2 md:px-5 rounded-full border text-[15px] md:text-sm font-medium text-center transition-colors ${
-                                                on ? `${s.accent.border} ${s.accent.soft} text-white` : 'border-white/10 text-white/55 hover:text-white hover:border-white/25'
+                                            className={`relative min-h-[46px] md:min-h-[44px] px-2 md:px-7 rounded-full text-[15px] md:text-sm font-medium text-center transition-colors duration-300 ${
+                                                on ? 'text-white' : 'text-white/50 hover:text-white/80'
                                             }`}
                                         >
-                                            {s.label}
-                                        </button>
+                                            {/* the highlight slides between tabs (shared layoutId) */}
+                                            {on && (
+                                                <motion.span
+                                                    layoutId="industry-pill"
+                                                    aria-hidden
+                                                    className={`absolute inset-0 rounded-full border overflow-hidden ${s.accent.border} ${s.accent.soft} ${s.accent.shadow}`}
+                                                    transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 380, damping: 32 }}
+                                                >
+                                                    {/* how far through this industry's three moments */}
+                                                    <span className="absolute left-4 right-4 bottom-[5px] h-[2px] rounded-full bg-white/15 overflow-hidden">
+                                                        <motion.span
+                                                            className={`block h-full rounded-full ${s.accent.bg}`}
+                                                            initial={false}
+                                                            animate={{ width: `${((k + 1) / 3) * 100}%` }}
+                                                            transition={{ duration: reduce ? 0 : 0.4 }}
+                                                        />
+                                                    </span>
+                                                </motion.span>
+                                            )}
+                                            {/* the pop: a ring bursts out when this tab comes into focus */}
+                                            {on && !reduce && (
+                                                <motion.span
+                                                    key={`burst-${si}`}
+                                                    aria-hidden
+                                                    className={`absolute inset-0 rounded-full border-2 pointer-events-none ${s.accent.border}`}
+                                                    initial={{ opacity: 0.9, scale: 1 }}
+                                                    animate={{ opacity: 0, scale: 1.45 }}
+                                                    transition={{ duration: 0.7, ease: 'easeOut' }}
+                                                />
+                                            )}
+                                            <motion.span
+                                                key={on ? `on-${si}` : 'off'}
+                                                className="relative z-10 inline-block"
+                                                animate={on && !reduce ? { scale: [1, 1.22, 0.96, 1] } : { scale: 1 }}
+                                                transition={{ duration: 0.5, ease: 'easeOut' }}
+                                            >
+                                                {s.label}
+                                            </motion.span>
+                                        </motion.button>
                                     )
                                 })}
                             </div>
