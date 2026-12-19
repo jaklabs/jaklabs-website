@@ -72,14 +72,14 @@ export default function AuditTool() {
           onChange={(e) => setUrl(e.target.value)}
           placeholder="yourbusiness.com"
           aria-label="Your website address"
-          className="flex-1 rounded-xl border border-white/15 bg-white/5 px-5 py-4 text-white
-                     placeholder-white/30 outline-none transition focus:border-purple-400/60"
+          className="flex-1 rounded-xl border border-white/40 bg-white/5 px-5 py-4 text-white
+                     placeholder-white/30 outline-none transition focus:border-purple-400"
         />
         <button
           type="submit"
           disabled={busy || !url.trim()}
-          className="rounded-xl bg-gradient-to-r from-purple-500 to-pink-500 px-8 py-4 font-semibold
-                     text-white transition hover:opacity-90 disabled:opacity-40"
+          className="rounded-xl bg-primary-dark hover:bg-primary-deep px-8 py-4 font-semibold
+                     text-white transition  disabled:opacity-40"
         >
           {busy ? 'Checking…' : 'Check my site'}
         </button>
@@ -180,7 +180,7 @@ export default function AuditTool() {
               no pitch.
             </p>
             <Link href="/contact"
-              className="mt-5 inline-block rounded-xl bg-gradient-to-r from-purple-500 to-pink-500 px-6 py-3 font-semibold text-white transition hover:opacity-90">
+              className="mt-5 inline-block rounded-xl bg-primary-dark hover:bg-primary-deep px-6 py-3 font-semibold text-white transition ">
               Book the Operations Audit
             </Link>
           </div>

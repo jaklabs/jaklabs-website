@@ -14,7 +14,8 @@ const config: Config = {
         primary: {
           DEFAULT: '#a855f7', // Neon purple
           light: '#c084fc',
-          dark: '#9333ea',
+          dark: '#9333ea', // ⚠️ the FILL for white-text buttons: #a855f7 is 3.96:1, under 4.5
+          deep: '#7e22ce', // button hover, 6.98:1 with white
         },
         secondary: {
           DEFAULT: '#1a1a24',

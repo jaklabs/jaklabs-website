@@ -54,8 +54,8 @@
 
   .btn-primary {
     @apply inline-flex items-center justify-center px-6 py-3
-    bg-primary text-white font-medium rounded-lg
-    hover:bg-primary-dark transition-all duration-300
+    bg-primary-dark text-white font-medium rounded-lg
+    hover:bg-primary-deep transition-colors duration-300
     hover:shadow-lg hover:shadow-primary/25;
   }
 
@@ -1160,6 +1160,7 @@
   --bl-panel: #12222e;
   --bl-panel-2: #182c3a;
   --bl-line: #1f3847;
+  --bl-field: #5a8094; /* a field's edge: 4.3:1 on the ground (3:1 minimum); --bl-line is 1.49 */
   --bl-ink: #eaf2f3;
   --bl-muted: #93a7b3;
   --bl-faint: #637884;

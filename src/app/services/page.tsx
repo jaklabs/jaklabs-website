@@ -297,7 +297,7 @@ function PricingCard({ plan, index }: { plan: typeof pricingPlans[0]; index: num
 
     return (
         <motion.div id={plan.id} ref={cardRef} initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: index * 0.15 }} onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)} className={`relative rounded-2xl border transition-all duration-500 bg-secondary/50 ${isActive ? `${colors.border} ${colors.glow} scale-[1.02]` : 'border-white/10'} ${plan.featured ? 'lg:-mt-4 lg:mb-4' : ''}`}>
-            {plan.featured && <div className={`absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full ${colors.bg} text-white text-sm font-medium`}>Most Popular</div>}
+            {/* "Most Popular" removed 19 Dec 2026: no sales data behind it, so it was an invented claim. Restore only from real numbers. */}
             <div className="p-6 md:p-8 mobile-center">
                 <div className="text-center mb-6 pb-6 border-b border-white/10">
                     <h3 className={`text-2xl md:text-3xl font-bold mb-2 transition-colors duration-300 ${isActive ? colors.text : 'text-white'}`}>{plan.title}</h3>

@@ -533,7 +533,7 @@ export default function BlogArticle({ post, relatedPosts }: { post: BlogPost; re
                                 <motion.div
                                     whileHover={{ scale: 1.02 }}
                                     whileTap={{ scale: 0.98 }}
-                                    className="inline-flex items-center gap-4 px-10 py-5 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-full font-semibold tracking-wider hover:shadow-xl hover:shadow-purple-500/30 transition-shadow group"
+                                    className="inline-flex items-center gap-4 px-10 py-5 bg-primary-dark hover:bg-primary-deep text-white rounded-full font-semibold tracking-wider hover:shadow-xl hover:shadow-purple-500/30 transition-shadow group"
                                 >
                                     <span>VIEW ALL ARTICLES</span>
                                     <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />

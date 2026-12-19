@@ -14,7 +14,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
                 className={cn(
                     'inline-flex items-center justify-center font-medium rounded-lg transition-all duration-300',
                     {
-                        'bg-primary text-white hover:bg-primary-dark hover:shadow-lg hover:shadow-primary/25':
+                        'bg-primary-dark text-white hover:bg-primary-deep hover:shadow-lg hover:shadow-primary/25':
                             variant === 'primary',
                         'bg-transparent border border-white/20 text-white hover:bg-white/10':
                             variant === 'secondary',

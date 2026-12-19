@@ -58,7 +58,7 @@ export default function Error({
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <button
             onClick={reset}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-base font-medium text-white transition-all duration-300 hover:bg-primary-dark hover:shadow-lg hover:shadow-primary/25"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary-dark px-6 py-3 text-base font-medium text-white transition-colors duration-300 hover:bg-primary-deep hover:shadow-lg hover:shadow-primary/25"
           >
             <RefreshCw className="h-4 w-4" />
             Try again

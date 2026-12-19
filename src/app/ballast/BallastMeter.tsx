@@ -87,7 +87,7 @@ export default function BallastMeter() {
             </p>
             <div
               className="mt-3 flex items-center gap-2 rounded-lg border px-3 py-2.5"
-              style={{ borderColor: 'var(--bl-line)', background: 'var(--bl-panel-2)' }}
+              style={{ borderColor: 'var(--bl-field)', background: 'var(--bl-panel-2)' }}
             >
               <span className="bl-mono text-base bl-faint">$</span>
               <input

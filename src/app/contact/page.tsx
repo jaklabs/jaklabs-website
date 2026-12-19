@@ -397,7 +397,7 @@ export default function ContactPage() {
                                 className={`w-full bg-white/5 border rounded-xl px-4 py-3 text-white focus:outline-none transition-all duration-300 placeholder:text-white/30 ${
                                     focusedField === 'name'
                                         ? 'border-neon-purple shadow-[0_0_20px_rgba(168,85,247,0.3)]'
-                                        : 'border-white/10 hover:border-white/20'
+                                        : 'border-white/40 hover:border-white/60'
                                 }`}
                                 placeholder="John Doe"
                             />
@@ -418,7 +418,7 @@ export default function ContactPage() {
                                 className={`w-full bg-white/5 border rounded-xl px-4 py-3 text-white focus:outline-none transition-all duration-300 placeholder:text-white/30 ${
                                     focusedField === 'email'
                                         ? 'border-neon-pink shadow-[0_0_20px_rgba(255,45,146,0.3)]'
-                                        : 'border-white/10 hover:border-white/20'
+                                        : 'border-white/40 hover:border-white/60'
                                 }`}
                                 placeholder="john@example.com"
                             />
@@ -441,7 +441,7 @@ export default function ContactPage() {
                               className={`w-full bg-white/5 border rounded-xl px-4 py-3 text-white focus:outline-none transition-all duration-300 placeholder:text-white/30 ${
                                   focusedField === 'phone'
                                       ? 'border-neon-cyan shadow-[0_0_20px_rgba(0,255,255,0.3)]'
-                                      : 'border-white/10 hover:border-white/20'
+                                      : 'border-white/40 hover:border-white/60'
                               }`}
                               placeholder="(123) 456-7890"
                           />
@@ -464,7 +464,7 @@ export default function ContactPage() {
                               className={`w-full bg-white/5 border rounded-xl px-4 py-3 text-white focus:outline-none transition-all duration-300 placeholder:text-white/30 ${
                                   focusedField === 'subject'
                                       ? 'border-neon-blue shadow-[0_0_20px_rgba(0,136,255,0.3)]'
-                                      : 'border-white/10 hover:border-white/20'
+                                      : 'border-white/40 hover:border-white/60'
                               }`}
                               placeholder="What do you need built?"
                           />
@@ -487,7 +487,7 @@ export default function ContactPage() {
                               className={`w-full bg-white/5 border rounded-xl px-4 py-3 text-white focus:outline-none transition-all duration-300 resize-none placeholder:text-white/30 ${
                                   focusedField === 'message'
                                       ? 'border-neon-purple shadow-[0_0_20px_rgba(168,85,247,0.3)]'
-                                      : 'border-white/10 hover:border-white/20'
+                                      : 'border-white/40 hover:border-white/60'
                               }`}
                               placeholder="Tell us about your project..."
                           />
@@ -510,7 +510,7 @@ export default function ContactPage() {
                               className={`mt-0.5 w-5 h-5 rounded border flex items-center justify-center flex-shrink-0 transition-all duration-300 ${
                                   agreedToTerms
                                       ? 'bg-gradient-to-r from-neon-purple to-neon-pink border-transparent shadow-[0_0_10px_rgba(168,85,247,0.5)]'
-                                      : 'bg-transparent border-white/30 hover:border-white/50'
+                                      : 'bg-transparent border-white/40 hover:border-white/60'
                               }`}
                           >
                             {agreedToTerms && (
@@ -537,7 +537,7 @@ export default function ContactPage() {
                             disabled={isSubmitting}
                             whileHover={{ scale: 1.02 }}
                             whileTap={{ scale: 0.98 }}
-                            className="relative w-full py-4 rounded-xl font-medium tracking-wider bg-gradient-to-r from-neon-purple via-neon-pink to-neon-purple bg-[length:200%_100%] text-white hover:shadow-[0_0_30px_rgba(168,85,247,0.5)] transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed overflow-hidden group"
+                            className="relative w-full py-4 rounded-xl font-medium tracking-wider bg-primary-dark hover:bg-primary-deep text-white hover:shadow-[0_0_30px_rgba(168,85,247,0.5)] transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed overflow-hidden group"
                         >
                       <span className="relative z-10 flex items-center justify-center gap-2">
                         {isSubmitting ? (

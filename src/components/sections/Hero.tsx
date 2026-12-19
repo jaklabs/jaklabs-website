@@ -129,7 +129,7 @@ export function Hero() {
                     <div className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center md:mt-9">
                         <Link
                             href="/contact"
-                            className="group inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-primary-light"
+                            className="group inline-flex items-center justify-center gap-2 rounded-lg bg-primary-dark px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-primary-deep"
                         >
                             Book a free Operations Audit
                             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

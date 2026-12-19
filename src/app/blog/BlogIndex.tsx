@@ -378,7 +378,7 @@ export default function BlogIndex({ posts, categories }: { posts: BlogPost[]; ca
                                 className={`
                   w-full pl-12 pr-4 py-3 md:py-4 bg-white/5 rounded-xl text-white 
                   focus:outline-none transition-all duration-300 placeholder:text-white/30
-                  border ${searchFocused ? 'border-purple-500/50 bg-white/10' : 'border-white/10'}
+                  border ${searchFocused ? 'border-purple-400 bg-white/10' : 'border-white/40'}
                 `}
                             />
                         </motion.div>
@@ -392,7 +392,7 @@ export default function BlogIndex({ posts, categories }: { posts: BlogPost[]; ca
                                 className={`
                   px-4 md:px-5 py-2 md:py-2.5 rounded-xl text-xs md:text-sm font-semibold tracking-wider transition-all duration-300 whitespace-nowrap flex-shrink-0
                   ${!selectedCategory
-                                    ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-lg shadow-purple-500/30'
+                                    ? 'bg-primary-dark text-white'
                                     : 'bg-white/5 text-white/60 border border-white/10 hover:border-white/30 hover:text-white'
                                 }
                 `}
@@ -490,13 +490,13 @@ export default function BlogIndex({ posts, categories }: { posts: BlogPost[]; ca
                             <input
                                 type="email"
                                 placeholder="Enter your email"
-                                className="flex-1 px-6 py-4 bg-white/5 border border-white/10 rounded-xl text-white focus:outline-none focus:border-purple-500/50 transition-colors placeholder:text-white/30"
+                                className="flex-1 px-6 py-4 bg-white/5 border border-white/40 rounded-xl text-white focus:outline-none focus:border-purple-400 transition-colors placeholder:text-white/30"
                             />
                             <motion.button
                                 whileHover={{ scale: 1.02 }}
                                 whileTap={{ scale: 0.98 }}
                                 type="submit"
-                                className="px-8 py-4 bg-gradient-to-r from-purple-500 to-pink-500 text-white font-semibold tracking-wider rounded-xl hover:shadow-lg hover:shadow-purple-500/30 transition-shadow"
+                                className="px-8 py-4 bg-primary-dark hover:bg-primary-deep text-white font-semibold tracking-wider rounded-xl transition-colors"
                             >
                                 SUBSCRIBE
                             </motion.button>
