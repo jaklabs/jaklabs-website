@@ -23,7 +23,11 @@
 #                        aura-rank counts tags, so there is a standing incentive
 #                        to stack them; this is the line that says no.
 #    less than a week    "At most weekly." A tag per push is not release history,
-#                        it is a commit log with extra steps.
+#                        it is a commit log with extra steps. ⚠️ THIS IS THE ONLY
+#                        ONE --now OVERRIDES, because it is the only one that is
+#                        a preference about rhythm rather than a claim about the
+#                        world. The other four decide whether the tag would be
+#                        TRUE, and no flag skips those.
 #    nothing shipped     Every file changed since the last release is a document,
 #                        a draft or a test. None of those change the site.
 #
@@ -32,9 +36,17 @@
 #    2  nothing to release yet — a normal, frequent, uninteresting outcome
 #    3  REFUSED: it cannot tell the truth with a tag right now, and says why
 #
-#  Usage:  bash scripts/release.sh            # tag if a release is due
-#          bash scripts/release.sh --dry-run  # say what it would do, touch nothing
+#  Usage:  bash scripts/release.sh              # tag if a release is due
+#          bash scripts/release.sh --dry-run    # say what it would do, touch nothing
+#          bash scripts/release.sh --now        # release early, cadence rule only
+#          bash scripts/release.sh --dry-run --now
 #          bash scripts/release.sh --self-test
+#
+#  --now exists because JD asked for v0.4.0 the same day v0.3.0 went out
+#  (2026-12-18) and the honest answer was that only the cadence rule objected.
+#  It was tagged by hand that time; doing it by hand is what this flag removes,
+#  because a hand-rolled `git tag` skips the liveness check as well, and that one
+#  matters.
 #
 set -euo pipefail
 
@@ -50,12 +62,16 @@ MIN_DAYS=7
 NOT_SHIPPED='(^|/)[^/]*\.md$|^drafts/|^graphify-out/|^\.github/|(^|/)tests?/|\.test\.|\.spec\.'
 
 MODE="run"
-case "${1:-}" in
-  --dry-run)   MODE="dry" ;;
-  --self-test) MODE="selftest" ;;
-  "")          ;;
-  *) echo "usage: release.sh [--dry-run|--self-test]" >&2; exit 64 ;;
-esac
+NOW=0
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --dry-run)   MODE="dry" ;;
+    --self-test) MODE="selftest" ;;
+    --now)       NOW=1 ;;
+    *) echo "usage: release.sh [--dry-run] [--now] [--self-test]" >&2; exit 64 ;;
+  esac
+  shift
+done
 
 # Resolved LAZILY. Eagerly, `--self-test` died with "not a git repository"
 # whenever a copy of this script was run from outside a checkout -- which is
@@ -121,8 +137,16 @@ $(echo "$dirty" | sed 's/^/        /')"
     last_at=$(git for-each-ref --format='%(creatordate:unix)' "refs/tags/$last")
     age=$(( ( $(date +%s) - last_at ) / 86400 ))
     say "last release: $last, $age day(s) ago"
-    [ "$age" -ge "$MIN_DAYS" ] || nothing "$last is only $age day(s) old and releases here are
-      at most weekly. Next one is due in $(( MIN_DAYS - age )) day(s)."
+    if [ "$age" -lt "$MIN_DAYS" ]; then
+      # ⚠️ Announced, never silent. An override that leaves no trace in the
+      # output is indistinguishable from the rule having passed, and then
+      # nobody reading a release log can tell a weekly cadence from a daily one.
+      [ "$NOW" = 1 ] || nothing "$last is only $age day(s) old and releases here are
+      at most weekly. Next one is due in $(( MIN_DAYS - age )) day(s).
+      Pass --now to release early anyway; it overrides the cadence and nothing else."
+      say "⚠️  --now: releasing $age day(s) after $last, overriding the weekly rule"
+      say "    Every other check still had to pass, and did."
+    fi
     changed=$(git diff --name-only "$last..HEAD")
   else
     say "no release tag yet — this would be the first"
@@ -264,6 +288,54 @@ if [ "$MODE" = "selftest" ]; then
   [ $rc -eq 3 ] && [ -z "$(tags_at "$d")" ] \
     && ok "a failed push exits 3 and deletes the local tag, so the next run retries" \
     || bad "push fail: rc=$rc tags='$(tags_at "$d")' — $out"
+
+  # ── --now: overrides the cadence rule, and NOTHING else ──────────────────
+  #
+  # ⚠️ THE FOUR REFUSAL CASES BELOW ARE THE POINT OF THIS FLAG'S TESTS, not the
+  # one where it works. A flag that skipped every check would pass the first case
+  # perfectly and would turn this whole script into `git tag`. Each one re-runs a
+  # scenario already covered above, WITH --now, and asserts the answer did not
+  # change.
+
+  d=$(fixture h v0.3.0 2)
+  run "$d" "$(head_of "$d")" "--now"
+  [ $rc -eq 0 ] && [ "$(tags_at "$d")" = "v0.4.0 " ] \
+    && echo "$out" | grep -q "overriding the weekly rule" \
+    && ok "--now releases 2 days after the last one, and says that it did" \
+    || bad "--now happy path: rc=$rc tags='$(tags_at "$d")' — $out"
+
+  d=$(fixture i v0.3.0 2)
+  run "$d" "0000000000000000000000000000000000000000" "--now"
+  [ $rc -eq 3 ] && [ -z "$(tags_at "$d")" ] \
+    && ok "--now does NOT tag a commit Amplify has not built" \
+    || bad "--now vs not-live: rc=$rc tags='$(tags_at "$d")' — $out"
+
+  d=$(fixture j v0.3.0 2)
+  echo scratch > "$d/src/app/page.tsx"
+  run "$d" "$(head_of "$d")" "--now"
+  [ $rc -eq 3 ] && [ -z "$(tags_at "$d")" ] \
+    && ok "--now does NOT tag a dirty tree" \
+    || bad "--now vs dirty: rc=$rc tags='$(tags_at "$d")' — $out"
+
+  d=$(fixture k v0.3.0 2 docs/NOTES.md)
+  run "$d" "$(head_of "$d")" "--now"
+  [ $rc -eq 2 ] && [ -z "$(tags_at "$d")" ] \
+    && ok "--now does NOT invent a release out of a docs-only change" \
+    || bad "--now vs nothing shipped: rc=$rc tags='$(tags_at "$d")' — $out"
+
+  d=$(fixture l v0.3.0 2)
+  run "$d" "$(head_of "$d")" "--now"          # tags v0.4.0
+  run "$d" "$(head_of "$d")" "--now"          # same commit again
+  # ⚠️ THE MESSAGE IS ASSERTED, NOT JUST THE TAG COUNT. Re-running on an
+  # unchanged commit is ALSO refused by the "no files have changed" branch
+  # further down, so counting tags passes just as happily with the stacking
+  # guard bypassed — a planted `[ "$NOW" = 1 ] ||` on that guard survived the
+  # first version of this case. Naming the refusal is what distinguishes which
+  # of the two actually fired.
+  [ $rc -eq 2 ] && [ "$(git -C "$d" tag -l | wc -l | tr -d ' ')" = 2 ] \
+    && echo "$out" | grep -q "already points at this commit" \
+    && ok "--now does NOT stack a second tag on the same commit" \
+    || bad "--now vs stacking: rc=$rc tags='$(git -C "$d" tag -l | tr '\n' ' ')' — $out"
 
   echo
   if [ "$fails" = 0 ]; then
