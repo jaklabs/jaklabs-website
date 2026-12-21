@@ -249,7 +249,7 @@ export default function JakstackPage() {
         <div className="container-custom max-w-5xl">
           <h2 className="heading-lg mb-4">The tools</h2>
           <p className="mb-4 max-w-2xl text-white/65">
-            Two in development. Their repositories open when they are ready to use, not before.
+            Two in development.
           </p>
           <ul className="divide-y divide-white/10 border-y border-white/10">
             {BUILDING.map((t) => <ToolRow key={t.name} t={t} />)}
