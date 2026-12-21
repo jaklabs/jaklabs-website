@@ -8,9 +8,9 @@ import { useEffect, useRef, useState } from 'react'
  * ⚠️ EVERY ROW IS A REAL INCIDENT FROM MY OWN FLEET, each traceable to a dated
  * commit through the incident list (Claude Files/JAK Labs/JAKstack/03 - Incident
  * list.md). Nothing here is illustrative. A new row comes from that list, never
- * written for the page. The billing row
- * names no customer, address or amount, and must not: the rest of this site
- * holds the same line for screenshots.
+ * written for the page. No row names a customer, crew member, partner,
+ * address or amount, and none may: the rest of this site holds the same line
+ * for screenshots.
  *
  * ⚠️ VISIBLE WITHOUT JAVASCRIPT. The server renders every row with its truth
  * showing. Only after mount does a row that has not scrolled into view yet
