@@ -1,23 +1,30 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { INDUSTRIES, ALSO_SERVED, OFFERS } from '@/lib/industries'
+import { INDUSTRIES, ALSO_SERVED } from '@/lib/industries'
 import { PRODUCTS } from '@/lib/products'
 import { social } from '@/lib/social'
-import { HubCard, Reveal, type Accent } from '@/components/industries/IndustrySections'
+import { Reveal } from '@/components/industries/IndustrySections'
+import { ThreeProblems, IndustryPicker, type Stage } from '@/components/industries/IndustryStory'
 
-/** Mirrors ACCENT_BY_SLUG on the industry page, so a card on the hub and the
- *  page it opens are the same colour. Two places, one short map — a shared
- *  constant would have to live in lib/industries.ts and drag a client-component
- *  type into the data layer. */
-const ACCENT_BY_SLUG: Record<string, Accent> = {
-  'home-and-trade-services': 'purple',
-  'health-wellness-and-beauty': 'pink',
-  'financial-and-insurance': 'cyan',
-  'real-estate-and-property': 'blue',
-  'staffing-and-recruiting': 'purple',
-  'logistics-and-field-operations': 'cyan',
-  'technology-and-ai-products': 'pink',
-}
+/** The page's premise, shown rather than asserted: each of the three problems
+ *  on the real screen that handles it in my own company's system. */
+const STAGES: Stage[] = [
+  {
+    title: 'Getting work in',
+    line: 'Every enquiry lands in one queue, sorted by whose move it is and how long it has waited.',
+    screen: 'crmLeads',
+  },
+  {
+    title: 'Running the work',
+    line: 'A work order becomes a job on the crew’s phones, with the address, access and scope attached.',
+    screen: 'crewWorkOrder',
+  },
+  {
+    title: 'Getting paid',
+    line: 'Finished work becomes the invoice, and everything still owed stays on one screen.',
+    screen: 'crmInvoices',
+  },
+]
 
 /**
  * The industries hub.
@@ -30,6 +37,11 @@ const ACCENT_BY_SLUG: Record<string, Accent> = {
  * real case study lead, the five with an offer and a live target list follow,
  * and the rest are listed honestly as "I work here too" without a page
  * pretending to experience that has not happened.
+ *
+ * Redesigned 20 Dec 2026 (JD: the industry pages were "blah and not dynamic"):
+ * the three problems are shown on real screens, and the card grid became a
+ * picker that previews each industry in place. The tier still shows, on every
+ * row, as "shipped" or "no case study yet".
  */
 
 export const metadata: Metadata = {
@@ -56,7 +68,6 @@ export default function IndustriesPage() {
       <section className="pt-32 pb-16">
         <div className="container-custom">
           <div className="max-w-3xl">
-            <p className="subheading mb-4">Industries</p>
             <h1 className="heading-xl mb-8">
               Different businesses,{' '}
               <span className="text-gradient-neon">the same three problems</span>
@@ -67,61 +78,39 @@ export default function IndustriesPage() {
                 for is stuck on one of those three, and the reason it feels unique is that the
                 paperwork around it is different every time.
               </p>
-              <p>
-                What actually changes by industry is which one hurts most, and what the documents
-                are called. Find yours below.
-              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Tier 1 — a case study exists. */}
-      <section className="py-16 bg-secondary/30">
+      {/* The premise, on real screens. */}
+      <section className="pb-20">
         <div className="container-custom">
-          <p className="subheading mb-8">Where I have shipped and can show you</p>
-          <div className="grid md:grid-cols-2 gap-8">
-            {proven.map((ind, i) => (
-              <HubCard
-                key={ind.slug}
-                href={`/industries/${ind.slug}`}
-                name={ind.name}
-                includes={ind.includes}
-                pain={ind.pain}
-                proof={ind.proof}
-                products={ind.products.map((pr) => PRODUCTS[pr.key].name)}
-                accent={ACCENT_BY_SLUG[ind.slug] ?? 'purple'}
-                index={i}
-                featured
-              />
-            ))}
-          </div>
+          <ThreeProblems stages={STAGES} />
         </div>
       </section>
 
-      {/* Tier 2 — an offer and a list, no case study yet. */}
-      <section className="section-padding">
+      {/* Every industry, previewed in place. Shipped ones first. */}
+      <section className="section-padding bg-secondary/30">
         <div className="container-custom">
-          <p className="subheading mb-2">Where the work is document-heavy</p>
-          <p className="text-white/50 mb-8 max-w-2xl">
-            These businesses all share one shape: a queue of documents or enquiries that a person
-            currently reads one at a time.
-          </p>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {active.map((ind, i) => (
-              <HubCard
-                key={ind.slug}
-                href={`/industries/${ind.slug}`}
-                name={ind.name}
-                includes={ind.includes}
-                pain={ind.pain}
-                products={ind.products.map((pr) => PRODUCTS[pr.key].name)}
-                offerLine={ind.offer ? `${OFFERS[ind.offer].name} · fixed scope, quoted after the free audit` : undefined}
-                accent={ACCENT_BY_SLUG[ind.slug] ?? 'purple'}
-                index={i}
-              />
-            ))}
-          </div>
+          <Reveal>
+            <h2 className="heading-lg mb-4 max-w-2xl">Find your business</h2>
+            <p className="mb-10 max-w-2xl text-white/60">
+              Two of these I have shipped and can show you. The rest share one shape: a queue of
+              documents or enquiries that a person reads one at a time.
+            </p>
+          </Reveal>
+          <IndustryPicker
+            items={[...proven, ...active].map((ind) => ({
+              slug: ind.slug,
+              name: ind.name,
+              includes: ind.includes,
+              pain: ind.pain,
+              proof: ind.proof,
+              products: ind.products.map((pr) => PRODUCTS[pr.key].name),
+              shipped: ind.tier === 1,
+            }))}
+          />
         </div>
       </section>
 

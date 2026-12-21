@@ -49,9 +49,9 @@ export const PRODUCTS = {
     line: 'Job management, invoicing and books priced per shop, not per technician.',
   },
   payments: {
-    name: 'Payments',
-    href: '/payments',
-    status: 'Rates published',
+    name: 'Ballast Payments',
+    href: '/ballast#payments',
+    status: 'On a test network, no live money yet',
     line: 'Take payment at a counter, on a job, at a desk or on an invoice. The fee is invoiced monthly and never deducted from the payment.',
   },
   telehealth: {

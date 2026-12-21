@@ -3,6 +3,7 @@
 import { useRef, useState, useEffect } from 'react'
 import { motion, useInView, useScroll, useTransform } from 'framer-motion'
 import Link from 'next/link'
+import { SCREENS, PRIVACY_NOTE } from '@/lib/screens'
 import Image from 'next/image'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { OFFERS, subtitle } from '@/lib/offers'
@@ -256,7 +257,10 @@ function ServiceRow({ service, index, hoveredService, setHoveredService, service
     )
 }
 
-function PhotoCard({ image, label, isRight = false }: { image: string; label: string; isRight?: boolean }) {
+// The two cards and the parallax panel below showed stock photos until 20 Dec
+// 2026. They now show the software itself (customer data changed, see
+// lib/screens.ts): a page selling builds should show a build.
+function PhotoCard({ image, alt, label, isRight = false }: { image: string; alt: string; label: string; isRight?: boolean }) {
     const cardRef = useRef(null)
     const isInView = useInView(cardRef, { once: false, margin: '-30% 0px -30% 0px' })
     const [isHovered, setIsHovered] = useState(false)
@@ -268,7 +272,7 @@ function PhotoCard({ image, label, isRight = false }: { image: string; label: st
         <motion.div ref={cardRef} initial={{ opacity: 0, x: isRight ? 50 : -50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="relative overflow-hidden cursor-pointer" onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)}>
             <div className="relative aspect-[4/3] overflow-hidden">
                 <motion.div animate={{ scale: isActive ? 1.1 : 1 }} transition={{ duration: 0.6, ease: 'easeOut' as const }} className="absolute inset-0">
-                    <Image src={image} alt={label} fill className="object-cover" />
+                    <Image src={image} alt={alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-left-top" />
                 </motion.div>
                 <motion.div animate={{ opacity: isActive ? 0.3 : 0.6 }} transition={{ duration: 0.4 }} className="absolute inset-0 bg-black" />
                 <div className="absolute inset-0 flex items-center justify-center">
@@ -399,9 +403,10 @@ function StrategyAnalyticsSection() {
         <section className="section-padding bg-secondary/30">
             <div className="container-custom">
                 <div className="grid md:grid-cols-2 gap-4 md:gap-8 mb-16">
-                    <PhotoCard image="/images/strategy.jpg" label="STRATEGY" isRight={false} />
-                    <PhotoCard image="/images/analytics.jpg" label="ANALYTICS" isRight={true} />
+                    <PhotoCard image={SCREENS.crmDashboard.src} alt={SCREENS.crmDashboard.alt} label="THE OFFICE" isRight={false} />
+                    <PhotoCard image={SCREENS.crmScorePillars.src} alt={SCREENS.crmScorePillars.alt} label="THE NUMBERS" isRight={true} />
                 </div>
+                <p className="-mt-12 mb-16 text-sm text-white/45">Screens from the system I built for my own handyman company. {PRIVACY_NOTE}</p>
                 <div ref={textRef} className="overflow-hidden py-16">
                     <motion.div style={{ x: textX }} className="whitespace-nowrap">
                         <h2 className="text-4xl md:text-6xl lg:text-7xl font-bold">
@@ -522,7 +527,7 @@ export default function ServicesPage() {
                         </div>
                         <div ref={teamRef} className="relative overflow-hidden rounded-2xl h-[400px] md:h-[500px]">
                             <motion.div style={{ y: teamY, x: mousePosition.x }} className="absolute inset-0">
-                                <Image src="/images/team-working.jpg" alt="Team collaborating" fill className="object-cover scale-110" />
+                                <Image src={SCREENS.crmOperatingScore.src} alt={SCREENS.crmOperatingScore.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover object-left-top scale-110" />
                             </motion.div>
                             <div className="absolute inset-0 bg-gradient-to-t from-background/30 to-transparent" />
                         </div>

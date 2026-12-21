@@ -57,6 +57,11 @@ const nextConfig = {
       // get typed into a post or an email. A link JD pastes somewhere has to
       // land, and finding out it 404s after it is published is too late.
       { source: '/services/ai-for-small-business', destination: '/ai-for-small-business', permanent: true },
+      // Ballast and Ballast Payments became ONE page on 20 Dec 2026 (JD). The
+      // payments content now lives in /ballast#payments and the old page file
+      // is deleted. Like the entries above, this redirect is permanent and must
+      // outlive the page: /payments has been posted and shared.
+      { source: '/payments', destination: '/ballast#payments', permanent: true },
     ]
   },
 };

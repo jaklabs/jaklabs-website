@@ -2,6 +2,43 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { social } from '@/lib/social'
+import { BuildStory, type StoryBuild } from '@/components/industries/IndustryStory'
+import ProductShot from '@/components/sections/ProductShot'
+import { PRIVACY_NOTE } from '@/lib/screens'
+
+/**
+ * One Haslett job, start to finish, on the real screens (added 20 Dec 2026).
+ * Every screen has had its customer data replaced; see lib/screens.ts. The
+ * copy describes what each screen does, never a figure read off it, because the
+ * figures in the screenshots are changed too.
+ */
+const JOURNEY: StoryBuild[] = [
+  {
+    title: 'An enquiry becomes a lead',
+    detail: 'Website, email, phone and marketplace leads land in one queue, sorted by whose move it is and how long they have waited. Nobody has to remember who is owed a call.',
+    screen: 'crmLeads',
+  },
+  {
+    title: 'The work lands on a phone',
+    detail: 'A work order arrives with the address, the access instructions and the scope already attached, so the tech walks in knowing what the job is.',
+    screen: 'crewWorkOrder',
+  },
+  {
+    title: 'The tech closes it out on site',
+    detail: 'What was done, the materials, the receipt and the hours, entered before leaving the driveway. That close-out is what the invoice is built from, so nothing is retyped.',
+    screen: 'crewCloseout',
+  },
+  {
+    title: 'The invoice goes out, and what is owed stays visible',
+    detail: 'Invoices are read live from QuickBooks and aged by how late they are. Work a customer paid for and is still owed is tracked just as hard.',
+    screen: 'crmInvoices',
+  },
+  {
+    title: 'The owner sees how the machine is running',
+    detail: 'A score recomputed every night from the things that have already gone wrong here: work never invoiced, jobs with no date, reviews never asked for.',
+    screen: 'crmOperatingScore',
+  },
+]
 
 /**
  * Work — the sites and systems I have actually built and still run.
@@ -137,12 +174,12 @@ export default function WorkPage() {
       </section>
 
       <section className="pb-24">
-        <div className="container-custom max-w-3xl">
+        <div className="container-custom">
           <div className="flex flex-col gap-8">
-            {PROJECTS.map((p) => (
+            {PROJECTS.map((p, idx) => (
+              <div key={p.name} className="flex flex-col gap-8">
               <article
-                key={p.name}
-                className="rounded-2xl border border-white/10 bg-secondary/40 p-7 md:p-9"
+                className="mx-auto w-full max-w-3xl rounded-2xl border border-white/10 bg-secondary/40 p-7 md:p-9"
               >
                 <div className="mb-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
                   <h2 className="text-2xl font-bold font-heading text-white">{p.name}</h2>
@@ -180,10 +217,12 @@ export default function WorkPage() {
                   </a>
                 </div>
               </article>
+              {idx === 0 && <HaslettStory />}
+              </div>
             ))}
           </div>
 
-          <p className="mt-10 text-sm text-white/50">
+          <p className="mx-auto mt-10 max-w-3xl text-sm text-white/50">
             This is work, not a client roster — I own Haslett Handyman as well as having built it,
             and Morrell is a nonprofit rather than a paid engagement. Both are disclosed above for
             that reason. The development, the infrastructure and the IT were the same work either
@@ -200,5 +239,33 @@ export default function WorkPage() {
         </div>
       </section>
     </>
+  )
+}
+
+/** The Haslett build shown working: the journey, then the public site. Breaks
+ *  wider than the page's text column on purpose, because screenshots read at
+ *  width and the prose around them does not. */
+function HaslettStory() {
+  return (
+    <section className="py-10">
+      <h2 className="heading-md mb-3 max-w-2xl">One job, start to finish</h2>
+      <p className="mb-12 max-w-2xl text-white/65">
+        The same job as it moves through the system, on the screens the office and the crew
+        actually use.
+      </p>
+      <BuildStory industry="Haslett Handyman" builds={JOURNEY} />
+
+      <h3 className="mt-20 mb-3 text-2xl font-semibold text-white">And the front door</h3>
+      <p className="mb-8 max-w-2xl text-white/65">
+        The public site quotes in writing, explains rebates most homeowners never hear about, and
+        says plainly which jobs it will not take.
+      </p>
+      <div className="-mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0">
+        <ProductShot screen="siteHome" className="w-[62vw] shrink-0 snap-center md:w-auto" sizes="(min-width: 768px) 360px, 62vw" />
+        <ProductShot screen="siteHowWeWork" className="w-[62vw] shrink-0 snap-center md:w-auto" sizes="(min-width: 768px) 360px, 62vw" />
+        <ProductShot screen="siteWhereThisStops" className="w-[62vw] shrink-0 snap-center md:w-auto" sizes="(min-width: 768px) 360px, 62vw" />
+      </div>
+      <p className="mt-6 text-sm text-white/45">{PRIVACY_NOTE}</p>
+    </section>
   )
 }

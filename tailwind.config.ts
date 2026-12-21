@@ -8,6 +8,10 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      // The lift under a product screenshot (ProductShot, IndustryStory).
+      boxShadow: {
+        shot: '0 30px 70px -25px rgba(0, 0, 0, 0.7)',
+      },
       colors: {
         background: '#0a0a0f',
         foreground: '#ffffff',

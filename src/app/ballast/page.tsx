@@ -4,16 +4,31 @@ import localFont from 'next/font/local'
 import { social } from '@/lib/social'
 import BallastMeter from './BallastMeter'
 import { MAILTO as CONTACT_MAILTO } from '@/lib/business'
+import ProductShot from '@/components/sections/ProductShot'
+import { PRIVACY_NOTE } from '@/lib/screens'
+
+const SITE = 'https://runballast.com'
 
 /**
  * Ballast — the multi-tenant service-business platform.
  *
  * WHAT THIS PAGE IS, AND WHAT IT IS NOT
  *
- * It is the INFORMATION page for the product. The product itself will live at
- * runballast.com once that is registered; this page exists on jaklabs.io the way
- * /verdikt, /quarry and /telehealth do — one page per product, on the house
- * brand, so a crawler and a reader can both find it from here.
+ * It is the INFORMATION page for the product, on the house brand, the way
+ * /verdikt, /quarry and /telehealth are. The product's own site, runballast.com,
+ * has been live since 20 Dec 2026 (ballast-website repo) but is still HIDDEN FROM
+ * SEARCH (noindex in its layout, disallow in its robots) until counsel has read
+ * its payment and legal pages. Until then THIS page is the searchable one, so:
+ * link out to runballast.com, but never redirect there, never delete this page
+ * and never set a canonical pointing at it. Revisit once its search is on.
+ *
+ * ⚠️ PAYMENTS LIVES HERE NOW (JD, 20 Dec 2026: Ballast and Ballast Payments are
+ * one page). /payments redirects to #payments. That reverses JD's 24 Oct call
+ * that payments must not read as a Ballast page, so the section still says it
+ * sells on its own to any business, not only to service shops. No payment rates
+ * are shown: JD stopped publishing prices on 13 Dec (check-no-published-prices).
+ * Never write "chargeback-proof". The protection claim is exactly: it collects
+ * the evidence that answers a dispute, at the moment the customer pays.
  *
  * ⚠️ BALLAST HAS NO CUSTOMERS. One shop runs on it and it is MINE (Haslett
  * Handyman). Every figure on this page is Haslett's production record, and the
@@ -231,6 +246,11 @@ export default function BallastPage() {
               <a href={MAILTO} className="bl-btn">Ask about a founding spot</a>
               <a href="#meter" className="bl-btn-ghost">Do the arithmetic first</a>
             </div>
+            <p className="mt-5 text-[15px]">
+              <a href={SITE} className="bl-level font-medium hover:underline">
+                Visit the Ballast site at runballast.com
+              </a>
+            </p>
           </div>
         </div>
       </section>
@@ -270,6 +290,26 @@ export default function BallastPage() {
               </p>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* What it looks like. Real screens from my own shop, customer data changed. */}
+      <section className="pb-16">
+        <div className="container-custom max-w-5xl">
+          <Head eyebrow="What it looks like">The owner&rsquo;s screen and the crew&rsquo;s</Head>
+          <p className="bl-in mb-8 max-w-2xl text-[15px] leading-relaxed">
+            The office runs the day from the dashboard. The crew runs it from their phones, and a
+            job closed out on a phone is what the invoice is built from.
+          </p>
+          <div className="bl-in relative">
+            <ProductShot screen="crmDashboard" className="md:mr-40" />
+            {/* Phones get the dashboard alone: this page sits near the phone
+                height budget (scripts/check-mobile-height.mjs). */}
+            <div className="hidden md:absolute md:-bottom-10 md:right-0 md:block md:w-52">
+              <ProductShot screen="crewHome" sizes="208px" />
+            </div>
+          </div>
+          <p className="bl-mono mt-6 text-[11px] bl-faint md:mt-14">{PRIVACY_NOTE}</p>
         </div>
       </section>
 
@@ -339,6 +379,58 @@ export default function BallastPage() {
                 <p className="text-[14px] leading-relaxed">{p}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Getting paid. Was /payments until 20 Dec 2026; see the header. */}
+      <section id="payments" className="scroll-mt-24 pb-16">
+        <div className="container-custom max-w-4xl">
+          <Head eyebrow="Getting paid">Take the payment on the job, and keep the proof</Head>
+          <div className="bl-in grid gap-8 md:grid-cols-[minmax(0,1fr)_220px]">
+            <div>
+              <p className="mb-4 text-[15px] leading-relaxed">
+                Ballast takes the payment too: standing in the kitchen you just finished, at a front
+                desk, or from a link on the invoice. The money goes straight to your own account,
+                and the fee arrives as a monthly bill instead of coming out of the payment. I never
+                hold your money or a key to it.
+              </p>
+              <p className="mb-5 text-[15px] leading-relaxed">
+                <strong className="bl-ink">The part that protects you:</strong> at the moment the
+                customer pays, Ballast collects the evidence that answers a dispute, so the answer
+                exists before anyone asks the question.{' '}
+                <a href={`${SITE}/payment-protection`} className="bl-level hover:underline">
+                  See the job walk-through on runballast.com
+                </a>
+              </p>
+              <p className="mb-5 text-[15px] leading-relaxed">
+                Nothing is held back in a reserve, the receipt sends itself, and every payer is
+                checked against the US Treasury sanctions list before the payment counts.
+              </p>
+              <div className="bl-panel p-5">
+                <p className="text-[14px] leading-relaxed">
+                  <strong className="bl-ink">Where it stands:</strong> payments run on a test
+                  network today, so no live money has moved through them. Before any does, an
+                  accountant and an attorney who are not me sign off. Your customer pays in USDC, a
+                  dollar-denominated currency, from their own wallet, and a completed payment is
+                  final. That suits work that is delivered and invoiced far better than anonymous
+                  walk-in retail.
+                </p>
+                <p className="mt-3 text-[14px] leading-relaxed bl-faint">
+                  It is not only for service shops. A counter, a clinic desk or a donation page can
+                  take payment the same way, without the rest of Ballast.{' '}
+                  <a href={`${SITE}/payments`} className="bl-level hover:underline">
+                    How getting paid works
+                  </a>
+                </p>
+              </div>
+            </div>
+            <div className="hidden md:block">
+              <ProductShot screen="crewCloseout" sizes="220px" />
+              <p className="bl-mono mt-3 text-[11px] leading-snug bl-faint">
+                The close-out a tech fills in on the job.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -461,6 +553,7 @@ export default function BallastPage() {
             <div className="mb-7 flex flex-wrap gap-3.5">
               <a href={MAILTO} className="bl-btn">Ask about a founding spot</a>
               <Link href="/contact" className="bl-btn-ghost">Book a free Operations Audit</Link>
+              <a href={SITE} className="bl-btn-ghost">Visit runballast.com</a>
             </div>
             <div className="border-t pt-5" style={{ borderColor: 'var(--bl-line)' }}>
               <p className="text-[14px] leading-relaxed">

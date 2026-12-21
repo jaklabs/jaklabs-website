@@ -66,11 +66,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // recruiting founding shops, so being found matters more here than on a
     // page describing something already built.
     { url: `${BASE}/ballast`, changeFrequency: 'monthly', priority: 0.85 },
-    // Payments — taking money, sold to any business in any sector. Ranked
-    // with /ballast rather than the other product pages because it is the
-    // second active sales motion, and because it publishes its rates: the
-    // search this page answers is someone looking up what a payment costs.
-    { url: `${BASE}/payments`, changeFrequency: 'monthly', priority: 0.85 },
     // The AI-for-small-business pillar. Ranked with the active sales motions
     // rather than the product pages: it is the page the city pages all point
     // back to, so a crawler that reaches it early finds five more by following

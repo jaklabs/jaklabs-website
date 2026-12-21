@@ -1,0 +1,65 @@
+/**
+ * Screenshots of software I built and run, for use anywhere on the site.
+ *
+ * ⚠️ EVERY ONE OF THESE HAS HAD ITS CUSTOMER DATA REPLACED. The originals hold
+ * real customers, crew, partner companies, addresses, phones and money. They
+ * were edited outside this repo (names, addresses and figures swapped for
+ * believable fakes, a licence plate blurred) and re-read by a leak check that
+ * was first proven to fail on an unedited original. Only the edited copies are
+ * in public/images/work. NEVER add an unedited screenshot here: a new screen goes
+ * through the same edit and check first, and the originals never enter git.
+ *
+ * ⚠️ The figures visible in the CRM screens are changed too, so never quote a
+ * number off a screenshot. Figures on this site come from the facts register.
+ * That is why `PRIVACY_NOTE` is shown wherever these appear.
+ *
+ * Dimensions are the real pixel sizes, so next/image reserves the right space
+ * and nothing jumps as they load.
+ */
+export type Screen = {
+  src: string
+  width: number
+  height: number
+  alt: string
+  kind: 'desktop' | 'phone'
+}
+
+const d = (name: string, height: number, alt: string): Screen => ({
+  src: `/images/work/${name}.webp`, width: 1600, height, alt, kind: 'desktop',
+})
+const p = (name: string, height: number, alt: string): Screen => ({
+  src: `/images/work/${name}.webp`, width: 780, height, alt, kind: 'phone',
+})
+
+export const SCREENS = {
+  crmDashboard: d('crm-dashboard', 967, 'The owner dashboard of the Haslett Master CRM: clients still waiting on a price, and the snow route'),
+  crmScorecard: d('crm-scorecard', 556, 'This week against the plan: invoiced against the pace mark, leads, quotes won and money overdue'),
+  crmOperatingScore: d('crm-operating-score', 936, 'The Operating Score, recomputed nightly, with its history and this quarter’s pass mark'),
+  crmScorePillars: d('crm-score-pillars', 788, 'Where the points are: the five pillars of the Operating Score, ranked by what fixing each is worth'),
+  crmLeads: d('crm-leads', 938, 'The Lead Command Center: every lead sorted by whose move it is and how long it has waited'),
+  crmLeadDetail: d('crm-lead-detail', 892, 'One lead opened: the customer’s message and the eight-step pipeline'),
+  crmGoBacks: d('crm-go-backs', 575, 'Go-backs: work customers have paid for that is still owed to them'),
+  crmInvoices: d('crm-invoices', 598, 'Invoices read live from QuickBooks, with receivables aged by how late they are'),
+
+  crewHome: p('crew-home', 1380, 'The crew app home screen: today’s jobs, go-backs, leads and the snow route'),
+  crewTeamDay: p('crew-team-day', 1380, 'The crew app’s view of the whole team’s day'),
+  crewDailyBrief: p('crew-daily-brief', 1394, 'One technician’s daily brief, with the job, the address and what the office says about it'),
+  crewPartnerWorkOrders: p('crew-partner-work-orders', 1373, 'Work orders from a property manager, waiting to be scheduled'),
+  crewWorkOrder: p('crew-work-order', 1688, 'A single work order: permission to enter, the tenant’s number and what it asks for'),
+  crewCloseout: p('crew-closeout', 1274, 'The close-out form: what was done, materials, receipts and hours, which becomes the invoice'),
+  crewJobPhotos: p('crew-job-photos', 1380, 'Job photos before, during and after, and the crew on the job'),
+  crewExamPrep: p('crew-exam-prep', 857, 'Exam prep inside the crew app: a BPI practice exam, a study deck and builder licence prep'),
+
+  siteHome: p('site-home', 1365, 'The Haslett Handyman website on a phone'),
+  siteHowWeWork: p('site-how-we-work', 1531, 'How we work: a written quote before anyone picks up a tool'),
+  siteRebates: p('site-rebates', 1555, 'Rebates, grants and financing for insulation and heating work in Michigan'),
+  siteRecentWork: p('site-recent-work', 1376, 'Recent work: photographs of finished jobs, no stock images'),
+  siteBeforeAfter: p('site-before-after', 1555, 'A before and after: a whole-house exterior'),
+  siteBuildingScience: p('site-building-science', 1377, 'Building science: the crew’s BPI credentials explained'),
+  siteRoofRepair: p('site-roof-repair', 1378, 'A service page: how a roof leak actually gets found'),
+  siteWhereThisStops: p('site-where-this-stops', 1555, 'When it is not a handyman job: the licensing limits stated up front'),
+} as const satisfies Record<string, Screen>
+
+export type ScreenKey = keyof typeof SCREENS
+
+export const PRIVACY_NOTE = 'Customer names, addresses and figures are changed for privacy.'

@@ -5,8 +5,32 @@ import { INDUSTRIES, getIndustry, industrySlugs, OFFERS } from '@/lib/industries
 import { social, industryCard } from '@/lib/social'
 import { jsonLd } from '@/lib/jsonLd'
 import {
-  AccentBadge, BuildCard, FaqItem, IndustryHero, ProductCard, Reveal, type Accent,
+  AccentBadge, FaqItem, IndustryHero, ProductCard, Reveal, type Accent,
 } from '@/components/industries/IndustrySections'
+import { BuildStory } from '@/components/industries/IndustryStory'
+import ProductShot from '@/components/sections/ProductShot'
+import { PRIVACY_NOTE, type ScreenKey } from '@/lib/screens'
+
+/**
+ * Screens, by industry and by build, from the system I built for my own handyman
+ * company. ⚠️ ONLY WHERE THE SCREEN GENUINELY SHOWS THAT BUILD (see the header
+ * of IndustryStory.tsx). A clinic, an insurer, a recruiter or a software team
+ * gets none: a trades screenshot on their page would imply a client in their
+ * industry, and there is not one. Keyed by build title, so a renamed build in
+ * lib/industries.ts loses its screen rather than showing the wrong one.
+ */
+const HERO_SCREEN: Record<string, ScreenKey> = {
+  'home-and-trade-services': 'crmDashboard',
+  'real-estate-and-property': 'crewPartnerWorkOrders',
+  'logistics-and-field-operations': 'crewTeamDay',
+}
+const BUILD_SCREEN: Record<string, ScreenKey> = {
+  'Work comes in without you': 'crmLeads',
+  'The work your software has no name for': 'crewPartnerWorkOrders',
+  'Invoicing and getting paid': 'crmInvoices',
+  'Maintenance intake that becomes a work order': 'crewWorkOrder',
+  'Dispatch and status visibility': 'crewTeamDay',
+}
 
 /** One accent per industry, so seven pages built from one template are
  *  tellable apart at a glance — the same argument as one social card per page.
@@ -79,6 +103,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
   const offer = ind.offer ? OFFERS[ind.offer] : null
   const others = INDUSTRIES.filter((i) => i.slug !== ind.slug)
   const accent = ACCENT_BY_SLUG[ind.slug] ?? 'purple'
+  const heroScreen = HERO_SCREEN[ind.slug]
 
   const faqSchema = {
     '@context': 'https://schema.org',
@@ -99,7 +124,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
 
       <IndustryHero accent={accent}>
         <section className="pt-32 pb-16">
-          <div className="container-custom">
+          <div className={`container-custom ${heroScreen ? 'grid items-center gap-12 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]' : ''}`}>
             <div className="max-w-3xl">
               <Link href="/industries" className="subheading mb-4 inline-block hover:text-neon-pink">
                 &larr; Industries
@@ -127,6 +152,14 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
                 </div>
               </Reveal>
             </div>
+            {heroScreen && (
+              <Reveal delay={0.25} className="hidden lg:block">
+                <ProductShot screen={heroScreen} priority sizes="(min-width: 1024px) 520px, 90vw" className={heroScreen.startsWith('crew') ? 'mx-auto max-w-[300px]' : ''} />
+                <p className="mt-4 text-sm text-white/45">
+                  From the system I built for my own handyman company. {PRIVACY_NOTE}
+                </p>
+              </Reveal>
+            )}
           </div>
         </section>
       </IndustryHero>
@@ -135,7 +168,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
         <section className="py-12 bg-secondary/30">
           <div className="container-custom">
             <Reveal className="max-w-3xl border-l-2 border-neon-purple pl-6">
-              <p className="text-xs uppercase tracking-wide text-white/40 mb-2">
+              <p className="text-sm text-white/45 mb-2">
                 What I can actually show you
               </p>
               <p className="text-lg text-white/80">{ind.proof}</p>
@@ -152,11 +185,10 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
               <span className="text-gradient-neon">{ind.name.toLowerCase()}</span>
             </h2>
           </Reveal>
-          <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
-            {ind.builds.map((b, i) => (
-              <BuildCard key={b.title} index={i} title={b.title} detail={b.detail} accent={accent} />
-            ))}
-          </div>
+          <BuildStory
+            industry={ind.name}
+            builds={ind.builds.map((b) => ({ ...b, screen: BUILD_SCREEN[b.title] ?? null }))}
+          />
         </div>
       </section>
 

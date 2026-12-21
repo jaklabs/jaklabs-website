@@ -1,3 +1,5 @@
+import ProductShot from '@/components/sections/ProductShot'
+import { PRIVACY_NOTE } from '@/lib/screens'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import localFont from 'next/font/local'
@@ -301,6 +303,27 @@ export default function OpsPlatformPage() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* The platform, on its own screens. Customer data changed (lib/screens.ts). */}
+      <section className="pb-16">
+        <div className="container-custom max-w-5xl">
+          <div className="hz-in grid items-end gap-6 md:grid-cols-[minmax(0,1fr)_200px]">
+            <figure>
+              <ProductShot screen="crmOperatingScore" />
+              <figcaption className="mt-3 text-sm" style={{ color: 'var(--hz-muted)' }}>
+                Owner web: the Operating Score, recomputed every night.
+              </figcaption>
+            </figure>
+            <figure className="mx-auto w-1/2 md:w-full">
+              <ProductShot screen="crewCloseout" sizes="(min-width: 768px) 200px, 50vw" />
+              <figcaption className="mt-3 text-sm" style={{ color: 'var(--hz-muted)' }}>
+                Crew mobile: a close-out.
+              </figcaption>
+            </figure>
+          </div>
+          <p className="mt-4 text-sm" style={{ color: 'var(--hz-muted)' }}>{PRIVACY_NOTE}</p>
         </div>
       </section>
 
