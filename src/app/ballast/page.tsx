@@ -163,29 +163,6 @@ const COMPARE = [
   },
 ]
 
-const WRONG = [
-  {
-    h: 'You need it working next week',
-    p: 'Then buy the subscription. Ballast takes founding shops in early 2027 and a demo on Monday beats a better tool in March. If the bleeding is happening now, stop the bleeding.',
-  },
-  {
-    h: 'You want a support desk',
-    p: 'There is one engineer here. No overnight rota, no phone number that reaches a stranger who can help at eleven on a Saturday. A big vendor gives you that and I cannot. It is a real thing to buy and a legitimate reason to buy it.',
-  },
-  {
-    h: 'You run fifty techs across six locations',
-    p: 'You are the other page. At that size owning the codebase outright beats renting it, and the economics stop arguing for a subscription.',
-    href: '/ops-platform',
-    cta: 'See the acquisition option',
-  },
-  {
-    h: 'Your operation is the standard shape',
-    p: 'Calls in, jobs dispatched, work invoiced, no "except". If that describes you with no caveat, the off-the-shelf products were designed for exactly you and they are good software.',
-    href: '/blog/servicetitan-jobber-or-something-built-for-you',
-    cta: 'The honest comparison',
-  },
-]
-
 export const metadata: Metadata = {
   title: 'Ballast — field service software priced per shop, not per tech',
   // Kept under 160: Google truncates around there, and the founding-shop line
@@ -467,33 +444,8 @@ export default function BallastPage() {
           and must stay true elsewhere on the page: ONE shop runs on Ballast and
           it is mine; founding shops early 2027; the price is not set. Never
           imply other customers. */}
-      {/* When I am the wrong answer. */}
-      <section className="pb-16">
-        <div className="container-custom max-w-4xl">
-          <Head eyebrow="Be honest">When Ballast is the wrong answer</Head>
-          <p className="bl-in mb-7 max-w-2xl text-[15px] leading-relaxed">
-            Four situations where you should not wait for this. I would rather say so here than
-            after you have rearranged your business around a date.
-          </p>
-          <div className="grid gap-3.5 bl-stagger sm:grid-cols-2">
-            {WRONG.map((w, i) => (
-              <div key={w.h} className="bl-panel flex flex-col p-5" style={{ ['--i' as string]: i }}>
-                <p className="mb-2 font-semibold bl-ink">{w.h}</p>
-                <p className="flex-1 text-[14px] leading-relaxed">{w.p}</p>
-                {w.href && (
-                  <Link
-                    href={w.href}
-                    className="bl-mono mt-3.5 text-[12px] font-medium bl-level hover:underline"
-                  >
-                    {w.cta} →
-                  </Link>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
+      {/* "When Ballast is the wrong answer" was cut 20 Dec 2026 by JD, for the
+          phone height budget. Its WRONG list went with it. */}
       {/* CTA. Tailored line, then the free check, then the free audit — the
           standing order for every page and post on this site. */}
       <section className="pb-28">
