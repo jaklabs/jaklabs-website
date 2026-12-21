@@ -267,6 +267,16 @@ export default function BlogIndex({ posts, categories: apiCategories }: { posts:
         return matchesCategory && matchesSearch
     })
 
+    // ⚠️ Nine at a time. All 57 posts at once made this page about 30,000px on a
+    // phone (budget 9,300). Every post is still in the sitemap and each
+    // remaining one is linked from the "More posts" list below the grid, so a
+    // crawler loses nothing by the grid being shorter.
+    const PAGE = 9
+    const [shown, setShown] = useState(PAGE)
+    useEffect(() => setShown(PAGE), [selectedCategory, searchQuery])
+    const visiblePosts = filteredPosts.slice(0, shown)
+    const remaining = filteredPosts.length - visiblePosts.length
+
     return (
         <>
             {/* Hero Section */}
@@ -452,7 +462,7 @@ export default function BlogIndex({ posts, categories: apiCategories }: { posts:
                 <div className="container-custom relative">
                     {filteredPosts.length > 0 ? (
                         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                            {filteredPosts.map((post, index) => (
+                            {visiblePosts.map((post, index) => (
                                 <BlogPostCard
                                     key={post.id}
                                     post={post}
@@ -461,7 +471,36 @@ export default function BlogIndex({ posts, categories: apiCategories }: { posts:
                                 />
                             ))}
                         </div>
-                    ) : (
+                    ) : null}
+                    {remaining > 0 && (
+                        <div className="mt-12 text-center">
+                            <button
+                                type="button"
+                                onClick={() => setShown((n) => n + PAGE)}
+                                className="btn-secondary"
+                            >
+                                Show {Math.min(PAGE, remaining)} more
+                                <span className="ml-2 font-normal opacity-60">of {remaining}</span>
+                            </button>
+                            {/* Plain links to every post not yet shown. Visible to a
+                                crawler and a screen reader; on screen, folded away. */}
+                            <details className="mx-auto mt-8 max-w-2xl text-left">
+                                <summary className="cursor-pointer text-center text-sm text-white/50 hover:text-white">
+                                    List all {remaining} remaining titles
+                                </summary>
+                                <ul className="mt-4 space-y-2">
+                                    {filteredPosts.slice(shown).map((post) => (
+                                        <li key={post.id}>
+                                            <Link href={`/blog/${post.slug}`} className="text-white/70 hover:text-white">
+                                                {post.title}
+                                            </Link>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </details>
+                        </div>
+                    )}
+                    {filteredPosts.length === 0 && (
                         <motion.div
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
