@@ -267,7 +267,40 @@ export function IndustriesShowcase({
                 </div>
             </div>
 
-            {/* after the pin: every caption in the markup, the proof on phones, the rest */}
+            {/* ⚠️ ON PHONES, THE PIN AND THEN THIS LIST: BOTH (JD, 21 Dec 2026). The
+                list was first written to REPLACE the pin on phones, to get the home
+                page under check:mobile's 9,300px budget. JD wanted the pin kept,
+                with the list below it, and said the budget can break for it. Each
+                industry is one tappable row with its three moments and its proof. */}
+            <div className="container-custom pt-10 md:hidden">
+                <h2 className="text-[26px] font-bold leading-[1.1] tracking-tight">Built for the way your business already works</h2>
+                <ul className="mt-6 divide-y divide-white/10 border-y border-white/10">
+                    {STORIES.map((s) => {
+                        const pr = proofOf(s.slug)
+                        return (
+                            <li key={s.slug}>
+                                <Link
+                                    href={`/industries/${s.slug}`}
+                                    className="flex items-start justify-between gap-4 py-5 active:bg-white/[0.04] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neon-purple"
+                                >
+                                    <span className="min-w-0">
+                                        <span className={`block text-lg font-semibold ${s.accent.text}`}>{pr?.name ?? s.label}</span>
+                                        <span className="mt-1 block text-[15px] leading-relaxed text-white/70">
+                                            {s.steps.map((x, i) => (i ? x.title.charAt(0).toLowerCase() + x.title.slice(1) : x.title)).join(', then ')}.
+                                        </span>
+                                        <span className="mt-2 block text-sm leading-relaxed text-white/50">
+                                            {pr?.proof ?? 'No case study here yet, so no numbers.'}
+                                        </span>
+                                    </span>
+                                    <ArrowUpRight className="mt-1 h-5 w-5 shrink-0 text-white/40" aria-hidden />
+                                </Link>
+                            </li>
+                        )
+                    })}
+                </ul>
+            </div>
+
+            {/* after the pin: every caption in the markup, the rest */}
             <div className="container-custom pb-14 md:pb-24 pt-6 md:pt-10">
                 <ul className="sr-only">
                     {STORIES.map((s) => (
@@ -276,9 +309,6 @@ export function IndustriesShowcase({
                         </li>
                     ))}
                 </ul>
-                <div className="md:hidden mb-6">
-                    <ProofLine proof={proofOf('home-and-trade-services')} accentText="text-neon-purple" className="flex" />
-                </div>
                 <p className="text-center text-white/40 text-sm max-w-3xl mx-auto leading-relaxed">
                     The phone shows examples of the software at work.{' '}
                     <span className="hidden md:inline">
