@@ -36,7 +36,13 @@ export default function Home() {
             <Services />
             <Industries />
             {/* JD, 21 Dec 2026: the flow prospects ask about most, shown on real
-                screens, directly above the reasons to hire one engineer. */}
+                screens, directly above the reasons to hire one engineer.
+                ⚠️ JD WANTS BOTH THIS AND THE PINNED PHONE SHOWCASE ABOVE IT, ON
+                PHONES TOO. Together they put the home page about 1,400px over
+                check:mobile's 9,300px budget on a 393px phone. The pin was
+                swapped for a short list on phones to get under it, and JD had
+                it put back the same day: "I wanted both". Do not trade either
+                one away for the budget without asking him. */}
             <SignedToPaid />
             <WhyMe />
             <CTA />
