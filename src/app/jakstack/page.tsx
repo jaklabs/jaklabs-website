@@ -167,7 +167,7 @@ function ToolRow({ t }: { t: Tool }) {
             href={t.href}
             target="_blank"
             rel="noopener"
-            className="mt-3 inline-block text-sm font-medium text-neon-purple hover:text-neon-pink"
+            className="mt-3 inline-block rounded text-sm font-medium text-neon-purple hover:text-neon-pink active:text-neon-pink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-purple"
           >
             {t.name} on GitHub
           </a>
