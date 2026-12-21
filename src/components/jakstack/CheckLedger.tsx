@@ -5,10 +5,10 @@ import { useEffect, useRef, useState } from 'react'
 /**
  * The /jakstack signature: what a check said, then what was true.
  *
- * ⚠️ EVERY ROW IS A REAL INCIDENT FROM MY OWN FLEET, and every one is recorded in
- * ~/claude-server/CLAUDE.md with its date. Nothing here is illustrative. If a row
- * is added, it comes from that record (or the incident list in
- * Claude Files/JAK Labs/JAKstack), never written for the page. The billing row
+ * ⚠️ EVERY ROW IS A REAL INCIDENT FROM MY OWN FLEET, each traceable to a dated
+ * commit through the incident list (Claude Files/JAK Labs/JAKstack/03 - Incident
+ * list.md). Nothing here is illustrative. A new row comes from that list, never
+ * written for the page. The billing row
  * names no customer, address or amount, and must not: the rest of this site
  * holds the same line for screenshots.
  *

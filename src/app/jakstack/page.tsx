@@ -37,10 +37,14 @@ export const metadata: Metadata = {
   }),
 }
 
+// The launch ten, chosen by JD on 20 Dec 2026 from the incident list
+// (Claude Files/JAK Labs/JAKstack/03 - Incident list.md). Each row states only
+// what that entry's commit records. No revenue figure of any kind: JD dropped
+// the phantom-revenue total from #2, so it is told in counts.
 const INCIDENTS: Incident[] = [
   {
     check: 'Nightly backup',
-    when: 'Found 4 Sep 2026',
+    when: 'Sep 2026',
     said: 'healthy again',
     truth:
       'Six commits had never left the machine, for two days. A clean working tree was taken as '
@@ -48,8 +52,17 @@ const INCIDENTS: Incident[] = [
     lesson: 'Health was never "nothing to commit". It is "nothing unpushed".',
   },
   {
+    check: 'Hourly income sync',
+    when: 'Oct 2026',
+    said: 'Posted 33 job(s)',
+    truth:
+      '18,456 duplicate income records, one job posted 950 times. The duplicate check asked a table '
+      + 'that another step had silently stopped writing months earlier, so the brake broke with the wheel.',
+    lesson: 'A guard against duplicates must key on the record it writes itself.',
+  },
+  {
     check: 'Log watcher',
-    when: 'Found 26 Oct 2026',
+    when: 'Oct 2026',
     said: 'no records in 3.5 hours',
     truth:
       '35 records had arrived. The query was being rejected as invalid, and 2>/dev/null threw the '
@@ -57,49 +70,67 @@ const INCIDENTS: Incident[] = [
     lesson: 'A missing measurement and a zero must never produce the same value.',
   },
   {
-    check: 'Arrival watcher',
-    when: 'Found 26 Oct 2026',
-    said: 'success',
+    check: 'CI test run',
+    when: 'Oct 2026',
+    said: 'Ran 33 tests / OK',
     truth:
-      'It had exited 3 on purpose, meaning nothing arrived and nothing was proven. A "| head -5" '
-      + 'added for readable output reported head’s exit code instead.',
-    lesson: 'A pipe added for formatting can quietly switch a guard off.',
+      'The suite had 357. A test runner sitting a tenth of the way down the file stopped it there, '
+      + 'and the step that should have run everything had failed with its error thrown away.',
+    lesson: 'Count the tests you wrote, and fail if fewer than that ran.',
   },
   {
-    check: 'CI gate',
-    when: 'Found 29 Sep 2026',
-    said: 'build passing',
+    check: 'Agent heartbeat',
+    when: 'Nov 2026',
+    said: 'heartbeat fresh',
     truth:
-      'A real type error had been passing for hours. The typecheck sat in an "&&" list, which '
-      + 'set -e does not stop, and the build only typechecks the files it builds, never the tests.',
-    lesson: 'A gate that is right only because a later step checks the same thing is not a gate.',
+      'The agent bridge was down for nearly six hours, through 103 timeouts in a row. The heartbeat '
+      + 'was stamped before the work it vouched for. Nobody knew for three weeks.',
+    lesson: 'Stamp the heartbeat after the work succeeds, never before it starts.',
   },
   {
-    check: 'Reboot restore',
-    when: 'Found 16 Sep 2026',
-    said: 'Restored: …',
+    check: 'E-sign webhook',
+    when: 'Sep 2026',
+    said: 'acknowledged: true',
     truth:
-      'The line printed whether or not anything started. Until that morning nothing even ran the '
-      + 'script at boot, so a power cut left seven agent sessions down until someone noticed.',
-    lesson: 'Confirm the thing is running. Do not report that you asked it to.',
+      'The signed quote was never found, so a signed contract never became a job. The lookup used '
+      + 'Limit: 1, which in DynamoDB examines one row before filtering, not "find one".',
+    lesson: 'A miss acknowledged as a success is the most expensive kind of quiet.',
   },
   {
-    check: 'Agent health check',
-    when: 'Fixed 29 Aug 2026',
-    said: '(silence: all agents healthy)',
+    check: 'Bank-feed alert',
+    when: 'Oct 2026',
+    said: '6 alerts delivered',
     truth:
-      'It had been broken since the day it was installed, by three stacked bugs. A missing '
-      + 'registry, a corrupt one and a tmux error all produced the same silence as a healthy fleet.',
-    lesson: 'Give every guard a heartbeat, so "no alert" can be told apart from "no check".',
+      'The bank feed was dead for five days. Six identical emails sank in a busy inbox, and the owner '
+      + 'found out by asking.',
+    lesson: '"Did it alert?" and "did anybody find out?" are different questions.',
   },
   {
-    check: 'Billing match',
-    when: 'My own company, 2026',
-    said: 'PAID',
+    check: 'Scheduled jobs',
+    when: 'Nov 2026',
+    said: 'last exit status: 0',
     truth:
-      'Invoices were matched to jobs by street address, and one property gets many jobs. A '
-      + 'customer was billed twice, and four work orders were marked paid that were not.',
-    lesson: 'An address is an attribute, not an identity. Ask whether two real things can share it.',
+      'Six jobs had been hung for 11 days and 17 hours. The zero was from the last run that ever '
+      + 'finished, and each job only reported once it exited.',
+    lesson: 'A guard inside the thing it guards cannot report that the thing is stuck.',
+  },
+  {
+    check: 'Legal reminders',
+    when: 'Oct 2026',
+    said: 'already done: staying quiet',
+    truth:
+      'Nothing had been done. Each reminder switched off when its file contained a token, and the '
+      + 'file contained it in the sentence explaining the token. Both went quiet on their first run.',
+    lesson: 'A string match is not a fact.',
+  },
+  {
+    check: 'Weekly work orders',
+    when: 'Oct 2026',
+    said: 'no work orders this week',
+    truth:
+      'The generator never ran. A whole week of recurring work went unscheduled and unbilled, found ten '
+      + 'days later by hand, and the "|| echo FAILED" wrapper still exited 0.',
+    lesson: 'An empty result is a finding, not a quiet week.',
   },
 ]
 
@@ -207,7 +238,7 @@ export default function JakstackPage() {
         <div className="container-custom max-w-5xl">
           <h2 className="heading-lg mb-4 max-w-3xl">What the check said, and what was true</h2>
           <p className="mb-10 max-w-2xl text-white/65">
-            Seven of my own checks, each green or silent while the thing it guarded was broken. Every one
+            Ten of my own checks, each green or silent while the thing it guarded was broken. Every one
             is dated and on the record.
           </p>
           <CheckLedger incidents={INCIDENTS} />
