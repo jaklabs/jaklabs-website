@@ -462,50 +462,11 @@ export default function BallastPage() {
         </div>
       </section>
 
-      {/* Honest status. */}
-      <section className="pb-16">
-        <div className="container-custom max-w-4xl">
-          <Head eyebrow="Where it actually is">The unflattering version</Head>
-          <div className="bl-in bl-panel p-6 md:p-7">
-            <ul className="space-y-3.5 text-[15px] leading-relaxed">
-              <li className="flex gap-3">
-                <span className="bl-level mt-px">—</span>
-                <span>
-                  <strong className="bl-ink">One shop runs on it: mine.</strong> A year in
-                  production, real money, real crew. One shop is not a track record across the
-                  trades and I am not going to pretend otherwise.
-                </span>
-              </li>
-              <li className="flex gap-3">
-                <span className="bl-level mt-px">—</span>
-                <span>
-                  <strong className="bl-ink">The multi-shop work is underway now.</strong> The
-                  software was written for one company and is being rebuilt to carry several. That
-                  is most of the work between here and a second shop.
-                </span>
-              </li>
-              <li className="flex gap-3">
-                <span className="bl-level mt-px">—</span>
-                <span>
-                  <strong className="bl-ink">Founding shops come on in early 2027.</strong> That
-                  date moves with the build, and I would rather tell you that now than miss it
-                  later. You will get a date I believe, not a date that sounds good.
-                </span>
-              </li>
-              <li className="flex gap-3">
-                <span className="bl-level mt-px">—</span>
-                <span>
-                  <strong className="bl-ink">The price is not set.</strong> It is per shop, not per
-                  tech — that part is decided. The number gets worked out with the first few shops
-                  rather than announced at them, and anyone in that group knows what it is before
-                  they commit to anything.
-                </span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
+      {/* "The unflattering version" (honest status) was cut 20 Dec 2026 by JD to
+          bring the page inside the phone height budget. Its facts still stand
+          and must stay true elsewhere on the page: ONE shop runs on Ballast and
+          it is mine; founding shops early 2027; the price is not set. Never
+          imply other customers. */}
       {/* When I am the wrong answer. */}
       <section className="pb-16">
         <div className="container-custom max-w-4xl">
