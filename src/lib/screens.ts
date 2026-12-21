@@ -45,7 +45,7 @@ export const SCREENS = {
   crewTeamDay: p('crew-team-day', 1380, 'The crew app’s view of the whole team’s day'),
   crewDailyBrief: p('crew-daily-brief', 1394, 'One technician’s daily brief, with the job, the address and what the office says about it'),
   crewPartnerWorkOrders: p('crew-partner-work-orders', 1373, 'Work orders from a property manager, waiting to be scheduled'),
-  crewWorkOrder: p('crew-work-order', 1688, 'A single work order: permission to enter, the tenant’s number and what it asks for'),
+  crewWorkOrder: p('crew-work-order', 1343, 'A single work order: permission to enter, the tenant’s number and what it asks for'),
   crewCloseout: p('crew-closeout', 1274, 'The close-out form: what was done, materials, receipts and hours, which becomes the invoice'),
   crewJobPhotos: p('crew-job-photos', 1380, 'Job photos before, during and after, and the crew on the job'),
   crewExamPrep: p('crew-exam-prep', 857, 'Exam prep inside the crew app: a BPI practice exam, a study deck and builder licence prep'),

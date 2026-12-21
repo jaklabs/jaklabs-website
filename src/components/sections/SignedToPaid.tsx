@@ -280,7 +280,7 @@ function CrewApp() {
           <PhoneScreen screen="crewHome" sizes="240px" />
         </div>
         <div className="relative h-[350px] shrink-0 snap-start md:h-[440px]">
-          <div className="aspect-[9/17] h-full overflow-hidden rounded-[1.6rem] border border-neon-purple/40 bg-white shadow-shot">
+          <div className="aspect-[9/14] h-full overflow-hidden rounded-[1.6rem] border border-neon-purple/40 bg-white shadow-shot">
             <Image
               src={order.src}
               width={order.width}

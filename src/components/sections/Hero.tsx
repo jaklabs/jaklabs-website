@@ -116,7 +116,7 @@ export function Hero() {
                     <Lanyard onHintDone={() => setHintDone(true)} />
 
                     <h1 className="font-heading text-[2.6rem] font-bold leading-[1.04] tracking-tight text-white sm:text-5xl lg:text-[3.9rem]">
-                        I build the systems that let a business run{' '}
+                        I build systems that let a business run{' '}
                         <span className="text-primary">without its owner</span>
                     </h1>
 
@@ -144,9 +144,8 @@ export function Hero() {
 
                     {/* The registered facts, stated rather than advertised. They sit
                         below the buttons because that is where JD wanted them. */}
-                    <dl className="mx-auto mt-8 grid max-w-xl grid-cols-3 gap-x-3 border-t border-white/[0.08] pt-5 md:mt-12 md:flex md:flex-wrap md:items-center md:justify-center md:gap-x-8 md:gap-y-4 md:pt-6">
+                    <dl className="mx-auto mt-8 grid max-w-xl grid-cols-2 gap-x-3 border-t border-white/[0.08] pt-5 md:mt-12 md:flex md:flex-wrap md:items-center md:justify-center md:gap-x-8 md:gap-y-4 md:pt-6">
                         {[
-                            { v: '456', l: 'Michigan sites audited' },
                             { v: '1', l: 'Engineer on your project' },
                             { v: '$285K', l: 'Invoiced through my own CRM' },
                         ].map((s) => (

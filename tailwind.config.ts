@@ -59,7 +59,7 @@ const config: Config = {
       keyframes: {
         readOrder: {
           '0%, 18%': { transform: 'translateY(0)' },
-          '55%, 75%': { transform: 'translateY(-12.5%)' },
+          '55%, 75%': { transform: 'translateY(-9.5%)' },
           '100%': { transform: 'translateY(0)' },
         },
         fadeIn: {
