@@ -83,6 +83,9 @@ const navLinks: NavLink[] = [
         dropdown: [
             { name: 'Forward-Deployed', href: '/engineering' },
             { name: 'Fractional AI', href: '/fractional' },
+            // The developer tools (20 Dec 2026). Same reader as the two above:
+            // an engineer or a lead, never the service-business owner.
+            { name: 'JAKstack', href: '/jakstack' },
         ],
     },
     { name: 'Contact', href: '/contact' },

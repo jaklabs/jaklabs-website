@@ -46,9 +46,9 @@ type OpenGraph = OmitFrom<NonNullable<Metadata['openGraph']>, 'images'>
 // changed together, because a card that says one thing and alt text that says
 // another is the drift this block exists to prevent.
 //
-// /payments still carries figures and they stay: that page sells a product with
-// a rate card, not bespoke work. The old warning still holds for it — a number
-// baked into a PNG cannot be fixed by editing copy.
+// /payments is gone (folded into /ballast, 20 Dec 2026), and its card went with
+// it: the PNG and its alt text both carried the retired rate card. The old
+// warning still holds — a number baked into a PNG cannot be fixed by editing copy.
 // Exported so social.test.ts can check the register itself — that every
 // industry and city page has a card, that no two pages share one, and that each
 // carries alt text. Those are properties of this table, and a test that cannot
@@ -74,9 +74,9 @@ export const CARDS = {
     '/images/og-fractional.png',
     'part-time, in production — Embedded month-to-month, on your real data. Cheaper than a hire.',
   ],
-  payments: [
-    '/images/og-payments.png',
-    'invoiced, never deducted — Pay as you go 0.75% · Business $49 + 0.25% · Nonprofit 0.5%',
+  jakstack: [
+    '/images/og-jakstack.png',
+    'My checks lied to me — So I build tools that catch a check lying. Released one at a time.',
   ],
   ballast: [
     '/images/og-ballast.png',
