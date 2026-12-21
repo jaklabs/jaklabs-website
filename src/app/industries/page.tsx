@@ -79,6 +79,14 @@ export default function IndustriesPage() {
                 paperwork around it is different every time.
               </p>
             </div>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link href="/contact" className="btn-primary">
+                Book the free 30 minutes
+              </Link>
+              <Link href="/website-audit" className="btn-secondary">
+                Run the free audit
+              </Link>
+            </div>
           </div>
         </div>
       </section>

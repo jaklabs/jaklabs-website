@@ -1163,7 +1163,7 @@
   --bl-field: #5a8094; /* a field's edge: 4.3:1 on the ground (3:1 minimum); --bl-line is 1.49 */
   --bl-ink: #eaf2f3;
   --bl-muted: #93a7b3;
-  --bl-faint: #637884;
+  --bl-faint: #7a909c; /* 5.5:1 on the ground, 4.9:1 on a panel. Was #637884: 3.96 and 3.52, under the 4.5 minimum for the small type it is used on (20 Dec 2026) */
   --bl-level: #b6e34b;
   --bl-level-soft: #c8ee68;
   --bl-level-ghost: #17251a;

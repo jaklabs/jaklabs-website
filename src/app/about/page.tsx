@@ -4,6 +4,7 @@ import { useRef } from 'react'
 import { motion, useInView, useScroll, useTransform } from 'framer-motion'
 import { Target, Lightbulb, Users, Award, ArrowRight, Github, ShieldCheck, Database, Workflow, Download } from 'lucide-react'
 import Link from 'next/link'
+import { SCREENS, PRIVACY_NOTE } from '@/lib/screens'
 import Image from 'next/image'
 import { Card } from '@/components/ui'
 
@@ -277,13 +278,19 @@ export default function AboutPage() {
                             className="relative"
                         >
                             <div className="relative aspect-video rounded-2xl overflow-hidden shadow-[0_0_60px_rgba(0,255,255,0.2)]">
+                                {/* Was a stock laptop photo until 20 Dec 2026: the paragraph
+                                    beside it describes this exact software, so it shows it. */}
                                 <Image
-                                    src="/images/working-laptop.jpg"
-                                    alt="Working at JAKLabs"
+                                    src={SCREENS.crmDashboard.src}
+                                    alt={SCREENS.crmDashboard.alt}
                                     fill
-                                    className="object-cover"
+                                    sizes="(min-width: 1024px) 50vw, 100vw"
+                                    className="object-cover object-left-top"
                                 />
                             </div>
+                            <p className="mt-3 text-sm text-white/45">
+                                The dashboard I built for my own handyman company. {PRIVACY_NOTE}
+                            </p>
                         </motion.div>
                     </div>
                 </div>

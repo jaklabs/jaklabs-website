@@ -231,7 +231,24 @@ function BlogPostCard({
  * page.tsx and handed down, so the article text is in the HTML a crawler or an
  * answer engine receives — this component just animates it.
  */
-export default function BlogIndex({ posts, categories }: { posts: BlogPost[]; categories: Category[] }) {
+export default function BlogIndex({ posts, categories: apiCategories }: { posts: BlogPost[]; categories: Category[] }) {
+    // ⚠️ The pills come from the POSTS, not from /categories. That table has been
+    // empty, so the filter showed a lone "ALL" that filtered nothing while the
+    // posts carried three real categories. A category with no published post is
+    // a pill that empties the grid, so the posts are the truth; the API list
+    // only supplies a nicer name or order when it has one.
+    const categories: (Category & { count: number })[] = Object.values(
+        posts.reduce<Record<string, Category & { count: number }>>((acc, p) => {
+            const name = p.category.trim()
+            if (!name) return acc
+            const slug = name.toLowerCase()
+            const known = apiCategories.find((c) => c.slug.toLowerCase() === slug || c.name.toLowerCase() === slug)
+            acc[slug] = acc[slug]
+                ? { ...acc[slug], count: acc[slug].count + 1 }
+                : { id: known?.id ?? slug, name: known?.name ?? name, slug, count: 1 }
+            return acc
+        }, {}),
+    ).sort((a, b) => b.count - a.count)
     const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
     const [searchQuery, setSearchQuery] = useState('')
     const [searchFocused, setSearchFocused] = useState(false)
@@ -390,14 +407,15 @@ export default function BlogIndex({ posts, categories }: { posts: BlogPost[]; ca
                                 whileTap={{ scale: 0.95 }}
                                 onClick={() => setSelectedCategory(null)}
                                 className={`
-                  px-4 md:px-5 py-2 md:py-2.5 rounded-xl text-xs md:text-sm font-semibold tracking-wider transition-all duration-300 whitespace-nowrap flex-shrink-0
+                  px-4 md:px-5 py-2 md:py-2.5 rounded-xl text-sm font-semibold transition-colors duration-300 whitespace-nowrap flex-shrink-0
                   ${!selectedCategory
                                     ? 'bg-primary-dark text-white'
                                     : 'bg-white/5 text-white/60 border border-white/10 hover:border-white/30 hover:text-white'
                                 }
                 `}
                             >
-                                ALL
+                                All
+                                <span className="ml-2 font-normal opacity-60">{posts.length}</span>
                             </motion.button>
                             {categories.map((category) => {
                                 const colors = categoryColors[category.slug] || categoryColors.marketing
@@ -409,14 +427,15 @@ export default function BlogIndex({ posts, categories }: { posts: BlogPost[]; ca
                                         whileTap={{ scale: 0.95 }}
                                         onClick={() => setSelectedCategory(category.slug)}
                                         className={`
-                      px-4 md:px-5 py-2 md:py-2.5 rounded-xl text-xs md:text-sm font-semibold tracking-wider transition-all duration-300 whitespace-nowrap flex-shrink-0
+                      px-4 md:px-5 py-2 md:py-2.5 rounded-xl text-sm font-semibold transition-colors duration-300 whitespace-nowrap flex-shrink-0
                       ${isSelected
                                             ? `bg-gradient-to-r ${colors.bg} text-white shadow-lg ${colors.glow}`
                                             : 'bg-white/5 text-white/60 border border-white/10 hover:border-white/30 hover:text-white'
                                         }
                     `}
                                     >
-                                        {category.name.toUpperCase()}
+                                        {category.name}
+                                        <span className="ml-2 font-normal opacity-60">{category.count}</span>
                                     </motion.button>
                                 )
                             })}
@@ -457,51 +476,30 @@ export default function BlogIndex({ posts, categories }: { posts: BlogPost[]; ca
                 </div>
             </section>
 
-            {/* Newsletter CTA */}
-            <section className="bg-[#0a0a0a] py-24 relative overflow-hidden">
-                {/* Background effects */}
-                <div className="absolute inset-0">
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-r from-purple-500/10 via-pink-500/10 to-cyan-500/10 rounded-full blur-[120px]" />
-                </div>
-
-                <div className="container-custom relative">
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        className="max-w-2xl mx-auto text-center"
-                    >
-                        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-6">
-                            <Sparkles className="w-4 h-4 text-cyan-400 animate-pulse" />
-                            <span className="text-sm text-white/60">NEWSLETTER</span>
-                        </div>
-
-                        <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-                            Stay{' '}
-                            <span className="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
-                Updated
-              </span>
-                        </h2>
-                        <p className="text-white/50 mb-10 text-lg">
-                            Get the latest tips and insights delivered to your inbox.
+            {/* Was a "Stay updated" newsletter form until 20 Dec 2026. It posted
+                nowhere: there is no mailing list, so every address typed into it
+                was dropped while the page promised "delivered to your inbox". The
+                blog's CTA is the free audit tool first, then the Operations Audit
+                (standing rule). Do not bring a signup form back without a list
+                that actually receives and sends. */}
+            <section className="border-t border-white/10 py-20">
+                <div className="container-custom">
+                    <div className="max-w-2xl">
+                        <h2 className="heading-md mb-4 text-white">See where your own business stands</h2>
+                        <p className="mb-8 text-lg text-white/60">
+                            The free website audit takes about a minute and shows what a customer on a
+                            phone actually gets. If you want the whole operation looked at, book the
+                            free 30-minute Operations Audit.
                         </p>
-
-                        <form className="flex flex-col sm:flex-row gap-4">
-                            <input
-                                type="email"
-                                placeholder="Enter your email"
-                                className="flex-1 px-6 py-4 bg-white/5 border border-white/40 rounded-xl text-white focus:outline-none focus:border-purple-400 transition-colors placeholder:text-white/30"
-                            />
-                            <motion.button
-                                whileHover={{ scale: 1.02 }}
-                                whileTap={{ scale: 0.98 }}
-                                type="submit"
-                                className="px-8 py-4 bg-primary-dark hover:bg-primary-deep text-white font-semibold tracking-wider rounded-xl transition-colors"
-                            >
-                                SUBSCRIBE
-                            </motion.button>
-                        </form>
-                    </motion.div>
+                        <div className="flex flex-wrap gap-4">
+                            <Link href="/website-audit" className="btn-primary">
+                                Run the free audit
+                            </Link>
+                            <Link href="/contact" className="btn-secondary">
+                                Book the free Operations Audit
+                            </Link>
+                        </div>
+                    </div>
                 </div>
             </section>
         </>

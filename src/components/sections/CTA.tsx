@@ -24,23 +24,14 @@ export function CTA() {
                     <div className="absolute -bottom-24 -left-24 w-48 h-48 bg-accent-purple/20 rounded-full blur-3xl" />
 
                     <div className="relative z-10 max-w-3xl mx-auto text-center">
-                        <motion.p
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={isInView ? { opacity: 1, y: 0 } : {}}
-                            transition={{ duration: 0.5, delay: 0.1 }}
-                            className="subheading mb-4"
-                        >
-                            Ready to Grow?
-                        </motion.p>
-
                         <motion.h2
                             initial={{ opacity: 0, y: 20 }}
                             animate={isInView ? { opacity: 1, y: 0 } : {}}
                             transition={{ duration: 0.5, delay: 0.2 }}
                             className="heading-lg mb-6"
                         >
-                            Let&apos;s Build Something{' '}
-                            <span className="text-gradient">Amazing</span> Together
+                            Tell me the thing you keep meaning to{' '}
+                            <span className="text-gradient">fix</span>
                         </motion.h2>
 
                         <motion.p
@@ -49,9 +40,8 @@ export function CTA() {
                             transition={{ duration: 0.5, delay: 0.3 }}
                             className="text-white/60 text-lg mb-8"
                         >
-                            Whether you need a complete marketing overhaul or a custom application,
-                            I&apos;ll tell you what I&apos;d fix and what I&apos;d leave alone. Let&apos;s start with
-                            a conversation.
+                            Thirty minutes, no charge. I&apos;ll tell you what I would build, what I
+                            would leave alone, and whether it needs software at all.
                         </motion.p>
 
                         <motion.div
@@ -61,7 +51,7 @@ export function CTA() {
                             className="flex flex-col sm:flex-row gap-4 justify-center"
                         >
                             <Link href="/contact" className="btn-primary group">
-                                Schedule a Call
+                                Book the free 30 minutes
                                 <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                             </Link>
                             <a href={MAILTO} className="btn-secondary">
