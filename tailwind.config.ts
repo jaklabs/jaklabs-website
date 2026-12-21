@@ -53,8 +53,15 @@ const config: Config = {
         'fade-up': 'fadeUp 0.6s ease-out forwards',
         'slide-in-left': 'slideInLeft 0.6s ease-out forwards',
         'slide-in-right': 'slideInRight 0.6s ease-out forwards',
+        // Signed to Paid: a work order read top to bottom, held, then back up.
+        readorder: 'readOrder 14s ease-in-out infinite',
       },
       keyframes: {
+        readOrder: {
+          '0%, 18%': { transform: 'translateY(0)' },
+          '55%, 75%': { transform: 'translateY(-12.5%)' },
+          '100%': { transform: 'translateY(0)' },
+        },
         fadeIn: {
           '0%': { opacity: '0' },
           '100%': { opacity: '1' },

@@ -1,4 +1,4 @@
-import { Hero, Services, Industries, WhyMe, CTA, ProductStrip } from '@/components/sections'
+import { Hero, Services, Industries, SignedToPaid, WhyMe, CTA, ProductStrip } from '@/components/sections'
 
 /**
  * ⚠️ SERVICES SITS ABOVE INDUSTRIES, AND THE ORDER IS THE POINT.
@@ -35,6 +35,9 @@ export default function Home() {
             <Hero />
             <Services />
             <Industries />
+            {/* JD, 21 Dec 2026: the flow prospects ask about most, shown on real
+                screens, directly above the reasons to hire one engineer. */}
+            <SignedToPaid />
             <WhyMe />
             <CTA />
             <ProductStrip />
