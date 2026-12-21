@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { motion, useInView, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { Check } from 'lucide-react'
 import { SCREENS, PRIVACY_NOTE, type ScreenKey } from '@/lib/screens'
 
 /**
@@ -29,9 +30,9 @@ import { SCREENS, PRIVACY_NOTE, type ScreenKey } from '@/lib/screens'
  * so the only figures here come from the facts register (haslett-jobs).
  *
  * Every word is in the HTML on first render, and with scripting off the
- * desktop list and the phone carousel both read whole. Motion only changes
- * which already-rendered step is emphasised. Reduced motion: no auto-advance,
- * no scrolling screen, crossfades only.
+ * sr-only list after the pin reads whole. Motion only changes which
+ * already-rendered step is emphasised. Reduced motion: no pops, no sparks, no
+ * scrolling screen, crossfades only.
  */
 
 type Step = { title: string; line: string; screens: ScreenKey[] }
@@ -64,29 +65,33 @@ const STEPS: Step[] = [
   },
 ]
 
-const ADVANCE_MS = 5600
+const NAV = 80 // the fixed navbar, h-20 (same as IndustriesShowcase)
+const N = STEPS.length
 
-/** The stage for one step: a desktop screen fitted to the frame, or two phone
- *  screens fanned, the second one lower and in front. */
-function StepStage({ step, on, reduce, first }: { step: Step; on: boolean; reduce: boolean; first: boolean }) {
+/** What each step does, said as a label that pops onto the stage. A caption
+ *  of the step, never a record: no name, no amount, no date. */
+const CHIP: string[] = ['Invoice raised', 'Job created', 'On the crew’s phone', 'Close-out becomes the bill', 'Paid']
+
+// Opacity is tweened, never sprung: a bouncy spring overshoots past 0 and leaves
+// a ghost of the last step's screen hanging over the stage.
+const SPRING = { type: 'spring', stiffness: 260, damping: 20, mass: 0.9, opacity: { duration: 0.3, ease: 'easeOut' } } as const
+
+/** One step's stage. Every stage is always mounted (so every image and alt is in
+ *  the HTML); the active one springs in, the rest sit small, low and invisible,
+ *  so coming back to a step replays its pop. */
+function StepStage({ step, i, on, reduce, first }: { step: Step; i: number; on: boolean; reduce: boolean; first: boolean }) {
   const phones = step.screens.filter((k) => SCREENS[k].kind === 'phone')
   const desktop = step.screens.find((k) => SCREENS[k].kind === 'desktop')
-  const ease = [0.22, 1, 0.36, 1] as const
+  const t = reduce ? { duration: 0.25 } : SPRING
 
   return (
-    <motion.div
-      className="absolute inset-0 flex items-center justify-center"
-      aria-hidden={!on}
-      initial={false}
-      animate={{ opacity: on ? 1 : 0 }}
-      transition={{ duration: reduce ? 0.2 : 0.5, ease }}
-    >
+    <div className="absolute inset-0 flex items-center justify-center" aria-hidden={!on}>
       {desktop && (
         <motion.div
           className="max-h-full"
           initial={false}
-          animate={{ y: on || reduce ? 0 : 18, scale: on || reduce ? 1 : 0.97 }}
-          transition={{ duration: 0.6, ease }}
+          animate={on ? { opacity: 1, scale: 1, y: 0, rotate: 0 } : reduce ? { opacity: 0 } : { opacity: 0, scale: 0.82, y: 60, rotate: -2 }}
+          transition={t}
         >
           <Image
             src={SCREENS[desktop].src}
@@ -94,31 +99,89 @@ function StepStage({ step, on, reduce, first }: { step: Step; on: boolean; reduc
             height={SCREENS[desktop].height}
             alt={SCREENS[desktop].alt}
             priority={first}
-            sizes="(min-width: 1024px) 640px, 92vw"
+            sizes="(min-width: 1024px) 680px, 92vw"
             className="block h-auto max-h-full w-auto max-w-full rounded-xl border border-white/15 bg-white shadow-shot"
           />
         </motion.div>
       )}
       {phones.length > 0 && (
-        <div className="relative flex h-full items-center justify-center gap-0">
-          {phones.map((k, i) => (
-            <motion.div
-              key={k}
-              className={`relative h-[92%] ${i === 1 ? '-ml-10 mt-16' : ''}`}
-              style={{ zIndex: i + 1 }}
-              initial={false}
-              animate={{
-                y: on || reduce ? 0 : 30 + i * 20,
-                rotate: reduce ? 0 : on ? (phones.length > 1 ? (i === 0 ? -3 : 3) : 0) : 0,
-              }}
-              transition={{ duration: 0.7, delay: on && !reduce ? 0.08 + i * 0.12 : 0, ease }}
-            >
-              <PhoneScreen screen={k} />
-            </motion.div>
-          ))}
+        <div className="relative flex h-full items-center justify-center">
+          {phones.map((k, j) => {
+            const tilt = phones.length > 1 ? (j === 0 ? -5 : 4) : 0
+            return (
+              <motion.div
+                key={k}
+                className={`relative ${phones.length > 1 ? 'h-[62%] md:h-[86%]' : 'h-[86%]'} ${j === 1 ? '-ml-10 mt-14 md:-ml-14 md:mt-20' : ''}`}
+                style={{ zIndex: j + 1 }}
+                initial={false}
+                animate={
+                  on
+                    ? { opacity: 1, scale: 1, y: 0, rotate: reduce ? 0 : tilt }
+                    : reduce
+                      ? { opacity: 0 }
+                      : { opacity: 0, scale: 0.75, y: 120, rotate: tilt * 3 }
+                }
+                transition={reduce ? t : { ...SPRING, delay: on ? 0.06 + j * 0.14 : 0 }}
+              >
+                <PhoneScreen screen={k} sizes="(min-width: 1024px) 280px, 200px" />
+              </motion.div>
+            )
+          })}
         </div>
       )}
-    </motion.div>
+    </div>
+  )
+}
+
+/** The label that slams onto the stage for the active step. On the last step it
+ *  throws off a ring of sparks: the moment the money lands. Transform only. */
+function StepChip({ active, reduce }: { active: number; reduce: boolean }) {
+  const paid = active === N - 1
+  return (
+    <div className="pointer-events-none absolute left-1/2 top-2 z-20 -translate-x-1/2 md:left-auto md:right-4 md:top-4 md:translate-x-0">
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={active}
+          className="relative"
+          initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.3, rotate: -14, y: -20 }}
+          animate={{ opacity: 1, scale: 1, rotate: paid && !reduce ? -6 : 0, y: 0 }}
+          exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.6, y: 10 }}
+          transition={reduce ? { duration: 0.2 } : { type: 'spring', stiffness: 420, damping: 16, delay: 0.25 }}
+        >
+          <span
+            className={`relative z-10 inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-4 py-2 text-sm font-semibold shadow-shot md:text-base ${
+              paid ? 'border-emerald-300 bg-emerald-500 text-white' : 'border-neon-purple/60 bg-background/90 text-white'
+            }`}
+          >
+            <Check className="h-4 w-4" aria-hidden />
+            {CHIP[active]}
+          </span>
+          {!reduce && (
+            <motion.span
+              aria-hidden
+              className={`absolute inset-0 rounded-full border-2 ${paid ? 'border-emerald-300' : 'border-neon-purple'}`}
+              initial={{ opacity: 0.9, scale: 1 }}
+              animate={{ opacity: 0, scale: 1.7 }}
+              transition={{ duration: 0.8, ease: 'easeOut', delay: 0.3 }}
+            />
+          )}
+          {paid && !reduce &&
+            Array.from({ length: 12 }, (_, k) => {
+              const a = (k / 12) * Math.PI * 2
+              return (
+                <motion.span
+                  key={k}
+                  aria-hidden
+                  className={`absolute left-1/2 top-1/2 h-2 w-2 rounded-full ${k % 2 ? 'bg-emerald-300' : 'bg-neon-purple'}`}
+                  initial={{ x: 0, y: 0, opacity: 1, scale: 1 }}
+                  animate={{ x: Math.cos(a) * 110, y: Math.sin(a) * 70, opacity: 0, scale: 0.4 }}
+                  transition={{ duration: 0.9, ease: 'easeOut', delay: 0.32 }}
+                />
+              )
+            })}
+        </motion.div>
+      </AnimatePresence>
+    </div>
   )
 }
 
@@ -133,131 +196,142 @@ function PhoneScreen({ screen, sizes = '260px' }: { screen: ScreenKey; sizes?: s
   )
 }
 
-function FlowDesktop() {
-  const [active, setActive] = useState(0)
-  const [paused, setPaused] = useState(false)
-  const reduce = useReducedMotion() ?? false
-  const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { margin: '-20% 0px -20% 0px' })
-  const running = !reduce && !paused && inView
+/**
+ * THE PIN (JD, 21 Dec 2026: "stop and be fixed like the phone screen section and
+ * pop"). Same mechanics as IndustriesShowcase: a tall track, a sticky screen
+ * inside it, and the scroll position only CHOOSES which of the five steps is lit.
+ * Nothing slides with the scroll. Each step button jumps to its own slice.
+ *
+ * ⚠️ NO overflow other than `clip` on any ancestor of the sticky element:
+ * `overflow: hidden` turns position: sticky into position: relative, silently.
+ */
+function FlowPinned() {
+  const track = useRef<HTMLDivElement>(null)
+  // Hydration: read reduced motion only once mounted (React #425, 19 Dec).
+  const prefersReduced = useReducedMotion()
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
+  const reduce = mounted && !!prefersReduced
 
-  useEffect(() => {
-    if (!running) return
-    const t = setInterval(() => setActive((a) => (a + 1) % STEPS.length), ADVANCE_MS)
-    return () => clearInterval(t)
-  }, [running])
+  const [active, setActive] = useState(0)
+  const { scrollYProgress } = useScroll({ target: track, offset: [`start ${NAV}px`, 'end end'] })
+  useMotionValueEvent(scrollYProgress, 'change', (p) => {
+    const next = Math.min(N - 1, Math.max(0, Math.floor(p * N)))
+    setActive((cur) => (cur === next ? cur : next))
+  })
+  const fill = useTransform(scrollYProgress, [0, 1], [0, 1])
+
+  const jump = (i: number) => {
+    const el = track.current
+    if (!el) return
+    const travel = el.offsetHeight - (window.innerHeight - NAV)
+    const top = window.scrollY + el.getBoundingClientRect().top - NAV + ((i + 0.5) / N) * travel
+    window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' })
+  }
+
+  const step = STEPS[active]
 
   return (
-    <div
-      ref={ref}
-      className="hidden items-center gap-12 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
-      onBlurCapture={() => setPaused(false)}
-    >
-      <ol className="relative">
-        {/* The rail: how far along the flow this step is. Scale, never height. */}
-        <span aria-hidden className="absolute bottom-6 left-[1.35rem] top-6 w-px bg-white/10" />
-        <motion.span
+    <div ref={track} data-stp-track className="relative h-[calc(5*46svh+100svh-80px)] md:h-[calc(5*60vh+100vh-80px)]">
+      <div className="sticky overflow-clip" style={{ top: NAV, height: `calc(100svh - ${NAV}px)` }}>
+        {/* the glow follows the step: purple until the money lands, then green */}
+        <div
           aria-hidden
-          className="absolute left-[1.35rem] top-6 w-px origin-top bg-neon-purple/70"
-          style={{ height: 'calc(100% - 3rem)' }}
-          initial={false}
-          animate={{ scaleY: active / (STEPS.length - 1) }}
-          transition={{ duration: reduce ? 0 : 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className={`absolute right-[10%] top-1/2 h-[480px] w-[480px] -translate-y-1/2 rounded-full opacity-20 blur-[120px] transition-colors duration-700 ${
+            active === N - 1 ? 'bg-emerald-500' : 'bg-neon-purple'
+          }`}
         />
-        {STEPS.map((s, i) => {
-          const on = i === active
-          const done = i < active
-          return (
-            <li key={s.title} className="relative">
-              <button
-                type="button"
-                onClick={() => setActive(i)}
-                aria-pressed={on}
-                className={`group relative flex w-full gap-5 rounded-xl px-2 py-3 text-left transition-colors duration-300 active:bg-white/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-purple ${
-                  on ? 'bg-white/[0.04]' : 'hover:bg-white/[0.03]'
-                }`}
-              >
-                <span
-                  className={`relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-sm font-semibold transition-colors duration-300 ${
-                    on
-                      ? 'border-neon-purple bg-neon-purple text-white'
-                      : done
-                        ? 'border-neon-purple/60 bg-background text-neon-purple'
-                        : 'border-white/20 bg-background text-white/50'
-                  }`}
-                >
-                  {i + 1}
-                </span>
-                <span className="min-w-0 pt-0.5">
-                  <span className={`block text-lg font-semibold ${on ? 'text-white' : 'text-white/70'}`}>{s.title}</span>
-                  <span
-                    className={`block overflow-hidden text-[15px] leading-relaxed text-white/60 transition-opacity duration-300 ${
-                      on ? 'mt-1 opacity-100' : 'sr-only opacity-0'
-                    }`}
-                  >
-                    {s.line}
-                  </span>
-                </span>
-                {on && running && (
-                  <motion.span
-                    key={`bar-${active}`}
-                    aria-hidden
-                    className="absolute bottom-0 left-14 right-2 h-[2px] origin-left bg-neon-purple/60"
-                    initial={{ scaleX: 0 }}
-                    animate={{ scaleX: 1 }}
-                    transition={{ duration: ADVANCE_MS / 1000, ease: 'linear' }}
-                  />
-                )}
-              </button>
-            </li>
-          )
-        })}
-      </ol>
 
-      <div className="relative aspect-[16/10]">
-        {STEPS.map((s, i) => (
-          <StepStage key={s.title} step={s} on={i === active} reduce={reduce} first={i === 0} />
-        ))}
+        <div className="container-custom relative z-10 flex h-full flex-col gap-3 py-4 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-12 lg:py-8">
+          {/* words */}
+          <div className="flex min-w-0 flex-col gap-3 lg:gap-6">
+            <h2 className="text-[28px] font-bold leading-[1.1] tracking-tight md:text-5xl lg:text-6xl">Signed to Paid</h2>
+            <p className="hidden max-w-md text-lg leading-relaxed text-white/65 lg:block">
+              One signature starts the invoice, the job and the crew’s day, and nobody types anything twice. It is
+              how my own handyman company runs: 439 jobs through software I wrote.
+            </p>
+
+            {/* phones: five segments, the lit one is where you are */}
+            <div className="flex gap-1 lg:hidden" aria-hidden>
+              {STEPS.map((s, i) => (
+                <span key={s.title} className={`h-[3px] flex-1 rounded-full transition-colors duration-300 ${i <= active ? 'bg-neon-purple' : 'bg-white/10'}`} />
+              ))}
+            </div>
+
+            {/* desktop: the rail, filled continuously by the scroll */}
+            <ol className="relative mt-2 hidden lg:block">
+              <span aria-hidden className="absolute bottom-5 left-[1.1rem] top-5 w-px bg-white/10" />
+              <motion.span
+                aria-hidden
+                className="absolute left-[1.1rem] top-5 w-px origin-top bg-neon-purple"
+                style={{ height: 'calc(100% - 2.5rem)', scaleY: reduce ? active / (N - 1) : fill }}
+              />
+              {STEPS.map((s, i) => {
+                const on = i === active
+                const done = i < active
+                return (
+                  <li key={s.title}>
+                    <button
+                      type="button"
+                      onClick={() => jump(i)}
+                      aria-current={on ? 'step' : undefined}
+                      className="group flex w-full items-start gap-4 rounded-lg py-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-purple active:opacity-80"
+                    >
+                      <motion.span
+                        className={`relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border text-sm font-bold transition-colors duration-300 ${
+                          on
+                            ? 'border-neon-purple bg-neon-purple text-white shadow-glow-step'
+                            : done
+                              ? 'border-neon-purple/70 bg-background text-neon-purple'
+                              : 'border-white/20 bg-background text-white/45 group-hover:border-white/40'
+                        }`}
+                        animate={on && !reduce ? { scale: [1, 1.35, 0.95, 1] } : { scale: 1 }}
+                        transition={{ duration: 0.5, ease: 'easeOut' }}
+                      >
+                        {done ? <Check className="h-4 w-4" aria-hidden /> : i + 1}
+                      </motion.span>
+                      <span className="min-w-0 pt-1.5">
+                        <span className={`block text-lg font-semibold transition-colors duration-300 ${on ? 'text-white' : 'text-white/55'}`}>
+                          {s.title}
+                        </span>
+                        <span className={`block text-[15px] leading-relaxed text-white/60 ${on ? 'mt-1' : 'sr-only'}`}>{s.line}</span>
+                      </span>
+                    </button>
+                  </li>
+                )
+              })}
+            </ol>
+          </div>
+
+          {/* the stage */}
+          <div className="relative min-h-0 flex-1 lg:aspect-[16/11] lg:flex-none">
+            {STEPS.map((s, i) => (
+              <StepStage key={s.title} step={s} i={i} on={i === active} reduce={reduce} first={i === 0} />
+            ))}
+            <StepChip active={active} reduce={reduce} />
+          </div>
+
+          {/* phones: the active step, said under the stage */}
+          <div className="min-h-[104px] text-center lg:hidden">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={active}
+                initial={reduce ? { opacity: 0 } : { opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduce ? { opacity: 0 } : { opacity: 0, y: -10 }}
+                transition={{ duration: 0.25 }}
+              >
+                <p className="text-lg font-semibold">
+                  <span className="mr-2 text-sm text-neon-purple">{active + 1}</span>
+                  {step.title}
+                </p>
+                <p className="mt-1 text-[15px] leading-relaxed text-white/60">{step.line}</p>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </div>
       </div>
     </div>
-  )
-}
-
-/** On a phone: swipe through the flow, one card per step, the next card
- *  peeking so it reads as a row. Native scroll-snap, so it works with no JS. */
-function FlowPhone() {
-  return (
-    <ol className="-mx-4 flex snap-x snap-mandatory scroll-pl-4 gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] lg:hidden">
-      {STEPS.map((s, i) => {
-        const k = s.screens[0]
-        const phone = SCREENS[k].kind === 'phone'
-        return (
-          <li key={s.title} className="w-[78%] shrink-0 snap-start">
-            <div className="flex h-[280px] items-end justify-center overflow-hidden rounded-2xl bg-white/[0.04] px-4 pt-5">
-              {phone ? (
-                <div className="h-[262px] w-[60%] overflow-hidden rounded-t-[1.4rem] border border-b-0 border-white/15 bg-white shadow-shot">
-                  <Image src={SCREENS[k].src} width={SCREENS[k].width} height={SCREENS[k].height} alt={SCREENS[k].alt} sizes="220px" className="block h-auto w-full" />
-                </div>
-              ) : (
-                // A desktop screen at phone size is unreadable whole, so it is shown
-                // at a legible scale from its top-left corner, where the point is.
-                <div className="-mr-4 h-[262px] w-full overflow-hidden rounded-tl-xl border border-b-0 border-r-0 border-white/15 bg-white shadow-shot">
-                  <Image src={SCREENS[k].src} width={SCREENS[k].width} height={SCREENS[k].height} alt={SCREENS[k].alt} sizes="600px" className="block h-full w-auto max-w-none" />
-                </div>
-              )}
-            </div>
-            <p className="mt-4 flex items-baseline gap-3">
-              <span className="text-sm font-semibold text-neon-purple">{i + 1}</span>
-              <span className="text-lg font-semibold text-white">{s.title}</span>
-            </p>
-            <p className="mt-1 text-[15px] leading-relaxed text-white/60">{s.line}</p>
-          </li>
-        )
-      })}
-    </ol>
   )
 }
 
@@ -301,18 +375,24 @@ function CrewApp() {
 
 export function SignedToPaid() {
   return (
-    <section id="signed-to-paid" className="overflow-x-clip py-10 md:py-24">
-      <div className="container-custom">
-        <div className="mb-6 max-w-2xl md:mb-14">
-          <h2 className="text-3xl font-bold md:text-5xl">Signed to Paid</h2>
-          <p className="mt-3 text-base leading-relaxed text-white/70 md:mt-4 md:text-xl">
-            One signature starts the invoice, the job and the crew’s day, and nobody types anything twice. It is
-            how my own handyman company runs: 439 jobs through software I wrote.
-          </p>
-        </div>
+    <section id="signed-to-paid" aria-label="Signed to Paid" className="relative">
+      <FlowPinned />
 
-        <FlowDesktop />
-        <FlowPhone />
+      {/* After the pin: every step's words in the markup (the pin shows one at
+          a time on a phone), the sentence the phone layout has no room for,
+          then the crew app. */}
+      <div className="container-custom overflow-x-clip pb-10 pt-8 md:pb-24 md:pt-12">
+        <ol className="sr-only">
+          {STEPS.map((s, i) => (
+            <li key={s.title}>
+              {i + 1}. {s.title}: {s.line}
+            </li>
+          ))}
+        </ol>
+        <p className="max-w-2xl text-base leading-relaxed text-white/70 lg:hidden">
+          One signature starts the invoice, the job and the crew’s day, and nobody types anything twice. It is how my
+          own handyman company runs: 439 jobs through software I wrote.
+        </p>
 
         <CrewApp />
 

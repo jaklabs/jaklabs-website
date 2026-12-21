@@ -11,6 +11,8 @@ const config: Config = {
       // The lift under a product screenshot (ProductShot, IndustryStory).
       boxShadow: {
         shot: '0 30px 70px -25px rgba(0, 0, 0, 0.7)',
+        // the lit step dot in Signed to Paid
+        'glow-step': '0 0 24px rgba(191,90,242,0.55)',
       },
       colors: {
         background: '#0a0a0f',
