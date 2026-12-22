@@ -1,5 +1,5 @@
 import { Hero, Services, Industries, SignedToPaid, WhyMe, CTA } from '@/components/sections'
-import { UnredactStory } from '@/components/showcase/UnredactStory'
+import { TwoApps } from '@/components/showcase/TwoApps'
 import { ShowcaseTeaser } from '@/components/showcase/ShowcaseTeaser'
 
 /**
@@ -50,12 +50,12 @@ export default function Home() {
             <SignedToPaid />
             <WhyMe />
             <CTA />
-            {/* JD, 21 Dec 2026: the pinned JAK Showcase story ("From can't-show
-                to ready-to-post") and a JAK Showcase summary end the page, in
-                place of the "Also from JAK Labs" strip (Hood Dev and Verdikt are
-                still being built; they stay in the Products menu). JD swapped the
-                story in for "Two apps, one job", which stays on /showcase. */}
-            <UnredactStory />
+            {/* JD, 21 Dec 2026: "Two apps, one job" and a JAK Showcase summary
+                end the page, in place of the "Also from JAK Labs" strip (Hood
+                Dev and Verdikt are still being built; they stay in the Products
+                menu). JD tried the pinned story here instead and switched back:
+                "it was better". The story stays on /showcase. */}
+            <TwoApps />
             <ShowcaseTeaser />
         </>
     )

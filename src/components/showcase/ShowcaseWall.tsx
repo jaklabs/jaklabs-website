@@ -15,11 +15,15 @@ import { WALL_A, WALL_B, type Shot } from '@/lib/showcase'
 export function Row({ shots, back, offset }: { shots: Shot[]; back?: boolean; offset: number }) {
   const loop = [...shots, ...shots]
   return (
-    <div className={`flex w-max gap-5 md:gap-7 ${back ? 'motion-safe:animate-drift-back' : 'motion-safe:animate-drift'}`}>
+    // No flex `gap`: the loop moves exactly half the row, and a gap makes the
+    // two halves unequal by half a gap, so the row jumped a few pixels every
+    // cycle (JD saw it as a glitch, 21 Dec 2026). A right margin on every card
+    // keeps the halves identical, so the seam is invisible.
+    <div className={`flex w-max will-change-transform ${back ? 'motion-safe:animate-drift-back' : 'motion-safe:animate-drift'}`}>
       {loop.map((s, i) => (
         <div
           key={`${s.src}-${i}`}
-          className="relative h-[300px] w-[150px] shrink-0 rounded-[1.4rem] border border-white/15 bg-device p-1.5 md:h-[420px] md:w-[200px]"
+          className="relative mr-5 h-[300px] w-[150px] shrink-0 rounded-[1.4rem] border border-white/15 bg-device p-1.5 md:mr-7 md:h-[420px] md:w-[200px]"
         >
           <Image
             src={s.src}
@@ -32,7 +36,7 @@ export function Row({ shots, back, offset }: { shots: Shot[]; back?: boolean; of
           />
           <span
             className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-emerald-400 text-background shadow-pass-ring motion-safe:animate-passmark motion-reduce:hidden"
-            style={{ animationDelay: `${((i * 1.1 + offset) % 6).toFixed(1)}s` }}
+            style={{ animationDelay: `${(((i % shots.length) * 1.1 + offset) % 6).toFixed(1)}s` }}
           >
             <Check className="h-5 w-5" strokeWidth={3} aria-hidden />
           </span>

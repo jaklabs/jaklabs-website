@@ -77,7 +77,7 @@ const config: Config = {
         driftBack: { from: { transform: 'translateX(-50%)' }, to: { transform: 'translateX(0)' } },
         pingSlow: {
           '0%': { transform: 'scale(1)', opacity: '0.7' },
-          '80%, 100%': { transform: 'scale(1.18, 1.35)', opacity: '0' },
+          '80%, 100%': { transform: 'scale(1.12)', opacity: '0' },
         },
         passMark: {
           '0%, 30%': { transform: 'scale(0)', opacity: '0' },
