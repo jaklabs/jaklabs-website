@@ -86,6 +86,8 @@ const navLinks: NavLink[] = [
             // The developer tools (20 Dec 2026). Same reader as the two above:
             // an engineer or a lead, never the service-business owner.
             { name: 'JAKstack', href: '/jakstack' },
+            // The product page for JAK Showcase (21 Dec 2026), for sale.
+            { name: 'JAK Showcase', href: '/showcase' },
         ],
     },
     { name: 'Contact', href: '/contact' },

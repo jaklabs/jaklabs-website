@@ -11,7 +11,7 @@ import { CheckLedger, type Incident } from '@/components/jakstack/CheckLedger'
  * hire me, so it lives under the Engineering menu and is never promoted from the
  * home page. Two audiences on one front door would weaken both.
  *
- * ⚠️ STATUS IS STATED, NEVER IMPLIED. A tool in development says "in development"
+ * ⚠️ STATUS IS STATED, NEVER IMPLIED (and JAK Showcase is sold, not open source). A tool in development says "in development"
  * and has no repo link until its repo is public. A link here to a private repo
  * would 404 for the exact reader this page is for. The three "already out" links
  * were checked as PUBLIC on 20 Dec 2026 (`gh repo view jaklabs/<name>`).
@@ -134,32 +134,36 @@ const INCIDENTS: Incident[] = [
   },
 ]
 
-type Tool = { name: string; what: string; who: string; status: string; href?: string }
+type Tool = { name: string; what: string; who: string; status: string; href?: string; linkLabel?: string }
 
-const BUILDING: Tool[] = [
+// JAK Showcase is proprietary and sold (JD, 21 Dec 2026): it links to its own
+// product page, never to a repo. guardproof went public on its own, Apache-2.0,
+// at github.com/jaklabs/guardproof (checked PUBLIC 21 Dec 2026).
+const PRODUCTS: Tool[] = [
   {
-    name: 'guardproof (working name)',
+    name: 'JAK Showcase',
+    what:
+      'Turns screenshots of real software into ones you can publish. Every customer becomes a '
+      + 'believable fake in the app’s own type, and every screen is checked twice before it leaves.',
+    who: 'Agencies, freelancers and engineers whose best work is under someone else’s data.',
+    status: 'Available: book a demo',
+    href: '/showcase',
+    linkLabel: 'See JAK Showcase',
+  },
+]
+
+const RELEASED: Tool[] = [
+  {
+    name: 'guardproof',
     what:
       'Breaks your checks on purpose, not your code: backup checks, cron and launchd watchers, '
       + 'health checks, CI gates, log watchers and leak guards. Then it tells you which stayed green '
       + 'while the thing they guard was broken. Its first planted failures are the incidents on '
       + 'this page.',
     who: 'Anyone whose monitoring is mostly scripts and cron jobs, and every team whose AI agents now write the checks.',
-    status: 'In development',
+    status: 'Public',
+    href: 'https://github.com/jaklabs/guardproof',
   },
-  {
-    name: 'Showcase',
-    what:
-      'Turns screenshots of real software into ones you can publish. Customer names, addresses, '
-      + 'phones and figures are replaced with a consistent fake world in the original typography, '
-      + 'then a leak check re-reads every image. That check is first proven to fail on an unedited '
-      + 'original.',
-    who: 'Agencies, freelancers and engineers whose best work is under someone else’s data.',
-    status: 'In development',
-  },
-]
-
-const RELEASED: Tool[] = [
   {
     name: 'aura-rank',
     what: 'A developer rank that scores your repositories offline. Your source never leaves your machine, verifiably.',
@@ -193,7 +197,15 @@ function ToolRow({ t }: { t: Tool }) {
       <div>
         <p className="text-white/75 leading-relaxed">{t.what}</p>
         <p className="mt-2 text-sm text-white/50">For: {t.who}</p>
-        {t.href && (
+        {t.href?.startsWith('/') && (
+          <Link
+            href={t.href}
+            className="mt-3 inline-block rounded text-sm font-medium text-neon-purple hover:text-neon-pink active:text-neon-pink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-purple"
+          >
+            {t.linkLabel}
+          </Link>
+        )}
+        {t.href && !t.href.startsWith('/') && (
           <a
             href={t.href}
             target="_blank"
@@ -248,11 +260,8 @@ export default function JakstackPage() {
       <section className="py-20">
         <div className="container-custom max-w-5xl">
           <h2 className="heading-lg mb-4">The tools</h2>
-          <p className="mb-4 max-w-2xl text-white/65">
-            Two in development.
-          </p>
           <ul className="divide-y divide-white/10 border-y border-white/10">
-            {BUILDING.map((t) => <ToolRow key={t.name} t={t} />)}
+            {PRODUCTS.map((t) => <ToolRow key={t.name} t={t} />)}
           </ul>
 
           <h3 className="mt-16 mb-4 text-xl font-semibold text-white">Already out</h3>

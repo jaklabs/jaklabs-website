@@ -78,6 +78,12 @@ export const CARDS = {
     '/images/og-jakstack.png',
     'My checks lied to me — So I build tools that catch a check lying. Released one at a time.',
   ],
+  // Generated with marketing/scripts/make-page-cards.py's own build() (21 Dec
+  // 2026); add the same entry to that script's CARDS when it is next run.
+  showcase: [
+    '/images/og-showcase.png',
+    'Show the real software — Every customer becomes a believable fake. Checked twice before it leaves.',
+  ],
   ballast: [
     '/images/og-ballast.png',
     'priced per shop — Field service software priced per shop, not per tech.',

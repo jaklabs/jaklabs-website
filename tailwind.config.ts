@@ -13,9 +13,16 @@ const config: Config = {
         shot: '0 30px 70px -25px rgba(0, 0, 0, 0.7)',
         // the lit step dot in Signed to Paid
         'glow-step': '0 0 24px rgba(191,90,242,0.55)',
+        // JAK Showcase: the pass mark's ring, the flying chips, the scan line
+        'pass-ring': '0 0 0 4px rgba(52,211,153,0.35)',
+        'chip-purple': '0 10px 30px rgba(191,90,242,0.45)',
+        'chip-green': '0 10px 30px rgba(52,211,153,0.45)',
+        scan: '0 0 24px 6px rgba(191,90,242,0.6)',
       },
       colors: {
         background: '#0a0a0f',
+        // the bezel around a device screenshot on /showcase
+        device: '#1a1a24',
         foreground: '#ffffff',
         primary: {
           DEFAULT: '#a855f7', // Neon purple
@@ -57,8 +64,21 @@ const config: Config = {
         'slide-in-right': 'slideInRight 0.6s ease-out forwards',
         // Signed to Paid: a work order read top to bottom, held, then back up.
         readorder: 'readOrder 14s ease-in-out infinite',
+        // JAK Showcase hero: two rows of screens drifting past, and a pass mark
+        // that lands on each in turn. Transform and opacity only.
+        drift: 'drift 70s linear infinite',
+        'drift-back': 'driftBack 80s linear infinite',
+        passmark: 'passMark 6s ease-out infinite both',
       },
       keyframes: {
+        drift: { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(-50%)' } },
+        driftBack: { from: { transform: 'translateX(-50%)' }, to: { transform: 'translateX(0)' } },
+        passMark: {
+          '0%, 30%': { transform: 'scale(0)', opacity: '0' },
+          '36%': { transform: 'scale(1.25)', opacity: '1' },
+          '42%, 88%': { transform: 'scale(1)', opacity: '1' },
+          '100%': { transform: 'scale(1)', opacity: '0' },
+        },
         readOrder: {
           '0%, 18%': { transform: 'translateY(0)' },
           '55%, 75%': { transform: 'translateY(-9.5%)' },
