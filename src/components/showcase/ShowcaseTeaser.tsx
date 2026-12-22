@@ -21,8 +21,16 @@ const POINTS = [
 export function ShowcaseTeaser() {
   return (
     <section aria-labelledby="teaser-title" className="relative isolate overflow-x-clip border-t border-white/10 py-24 md:py-32">
-      <div aria-hidden className="absolute inset-x-0 top-1/2 -z-10 opacity-30 [transform:translateY(-50%)_perspective(1400px)_rotateX(18deg)_rotateZ(-6deg)]">
-        <Row shots={WALL_A} offset={1.2} />
+      {/* ⚠️ The tilted, moving row lives inside a box that clips BOTH ways.
+          Safari counts a transformed element's edges in the page's height, and
+          a sliding row under a rotation moves its edge up and down every frame,
+          so the page bottom kept changing size and iOS bounced the reader back
+          up (JD's screen recording, 21 Dec 2026). Chrome ignores it, which is
+          why desktop looked fine. Do not loosen this to overflow-x only. */}
+      <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
+        <div className="absolute inset-x-0 top-1/2 opacity-30 [transform:translateY(-50%)_perspective(1400px)_rotateX(18deg)_rotateZ(-6deg)]">
+          <Row shots={WALL_A} offset={1.2} />
+        </div>
       </div>
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-background via-background/80 to-background" />
 

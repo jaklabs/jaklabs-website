@@ -49,12 +49,15 @@ export function Row({ shots, back, offset }: { shots: Shot[]; back?: boolean; of
 export function ShowcaseWall() {
   return (
     <section className="relative isolate overflow-x-clip bg-background pt-20" aria-labelledby="showcase-title">
-      <div
-        aria-hidden
-        className="absolute inset-x-[-30%] top-10 -z-10 flex flex-col gap-5 [transform:perspective(1400px)_rotateX(20deg)_rotateZ(-8deg)] md:inset-x-[-15%] md:gap-7"
-      >
-        <Row shots={WALL_A} offset={0} />
-        <Row shots={WALL_B} back offset={2.7} />
+      {/* ⚠️ Clipped both ways for the same reason as ShowcaseTeaser: Safari
+          counts the tilted, sliding rows' edges in the page height. */}
+      <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
+        <div
+          className="absolute inset-x-[-30%] top-10 flex flex-col gap-5 [transform:perspective(1400px)_rotateX(20deg)_rotateZ(-8deg)] md:inset-x-[-15%] md:gap-7"
+        >
+          <Row shots={WALL_A} offset={0} />
+          <Row shots={WALL_B} back offset={2.7} />
+        </div>
       </div>
       <div
         aria-hidden
