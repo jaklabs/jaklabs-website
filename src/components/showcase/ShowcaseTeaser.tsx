@@ -6,8 +6,8 @@ import { Row } from './ShowcaseWall'
 /**
  * The last thing on the home page (JD, 21 Dec 2026: "end the home page in a
  * bang"): a short summary of JAK Showcase over a drifting row of the real
- * screens, and one button to /showcase. It sits under "Two apps, one job",
- * which replaced the "Also from JAK Labs" strip.
+ * screens, and one button to /showcase. It sits under the pinned JAK Showcase
+ * story; the two replaced the "Also from JAK Labs" strip.
  *
  * ⚠️ SAYS WHAT, NEVER HOW: JAK Showcase is for sale. Same claims as /showcase.
  */
@@ -33,8 +33,8 @@ export function ShowcaseTeaser() {
             Your best work, finally showable.
           </h2>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/70">
-            The screens above are real production software with every customer swapped for a fake. JAK Showcase does
-            that to any app, so you can put the real thing in front of people.
+            The Haslett screens in the story above are real production software with every customer swapped for a
+            fake. JAK Showcase does that to any app, so you can put the real thing in front of people.
           </p>
           <ul className="mt-8 space-y-3">
             {POINTS.map((p) => (
