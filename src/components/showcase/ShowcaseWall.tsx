@@ -12,7 +12,7 @@ import { WALL_A, WALL_B, type Shot } from '@/lib/showcase'
  * it stops under prefers-reduced-motion. The words sit on a solid fade so they
  * read whatever screen is behind them.
  */
-function Row({ shots, back, offset }: { shots: Shot[]; back?: boolean; offset: number }) {
+export function Row({ shots, back, offset }: { shots: Shot[]; back?: boolean; offset: number }) {
   const loop = [...shots, ...shots]
   return (
     <div className={`flex w-max gap-5 md:gap-7 ${back ? 'motion-safe:animate-drift-back' : 'motion-safe:animate-drift'}`}>

@@ -1,4 +1,6 @@
-import { Hero, Services, Industries, SignedToPaid, WhyMe, CTA, ProductStrip } from '@/components/sections'
+import { Hero, Services, Industries, SignedToPaid, WhyMe, CTA } from '@/components/sections'
+import { TwoApps } from '@/components/showcase/TwoApps'
+import { ShowcaseTeaser } from '@/components/showcase/ShowcaseTeaser'
 
 /**
  * ⚠️ SERVICES SITS ABOVE INDUSTRIES, AND THE ORDER IS THE POINT.
@@ -10,8 +12,11 @@ import { Hero, Services, Industries, SignedToPaid, WhyMe, CTA, ProductStrip } fr
  * group put it plainly: "if I have to scroll more than 3-4 times to get what
  * I'm looking for you've already lost me."
  *
- * The CTA stays last of the selling sections, and ProductStrip stays below it —
- * see ProductStrip for why that placement is deliberate rather than leftover.
+ * The CTA stays last of the selling sections. Below it, since 21 Dec 2026, the
+ * page ends on the Haslett apps ("Two apps, one job") and a JAK Showcase summary
+ * linking to /showcase. They replaced ProductStrip ("Also from JAK Labs": Hood
+ * Dev and Verdikt), which JD took off the home page while both are still being
+ * built; its reasoning is in git at the commit that removed it.
  *
  * ⚠️ `WhyChooseUs` was REMOVED 2026-10-15, JD's call, to cut mobile height — it
  * was 1,312px, 1.54 phone screens. Two things went with it and only one of them
@@ -45,7 +50,12 @@ export default function Home() {
             <SignedToPaid />
             <WhyMe />
             <CTA />
-            <ProductStrip />
+            {/* JD, 21 Dec 2026: "Two apps, one job" and a JAK Showcase summary
+                end the page, in place of the "Also from JAK Labs" strip (Hood
+                Dev and Verdikt are still being built; they stay in the
+                Products menu). */}
+            <TwoApps />
+            <ShowcaseTeaser />
         </>
     )
 }

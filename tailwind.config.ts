@@ -69,10 +69,16 @@ const config: Config = {
         drift: 'drift 70s linear infinite',
         'drift-back': 'driftBack 80s linear infinite',
         passmark: 'passMark 6s ease-out infinite both',
+        // the home page's last button: a ring that keeps calling
+        'ping-slow': 'pingSlow 2.4s ease-out infinite',
       },
       keyframes: {
         drift: { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(-50%)' } },
         driftBack: { from: { transform: 'translateX(-50%)' }, to: { transform: 'translateX(0)' } },
+        pingSlow: {
+          '0%': { transform: 'scale(1)', opacity: '0.7' },
+          '80%, 100%': { transform: 'scale(1.18, 1.35)', opacity: '0' },
+        },
         passMark: {
           '0%, 30%': { transform: 'scale(0)', opacity: '0' },
           '36%': { transform: 'scale(1.25)', opacity: '1' },
