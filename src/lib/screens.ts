@@ -65,11 +65,13 @@ export const SCREENS = {
   // here are real ($0 given, because donations are not live), so the copy never
   // dresses them up. Left out on purpose: CRM Home (internal notes, a grant
   // error), Resources (a placeholder contact that may be a real person) and the
-  // Sadie's Place page (a face the blur missed).
+  // Sadie's Place page (a face the blur missed). The counts and ages on the CRM
+  // screens are blurred (22 Dec): they described the ministry's workload, not the
+  // software, and the badges (overdue, blocked, signed) already show the feature.
   morrellEnquiries: d('morrell-crm-enquiries', 995, 'The Morrell Ministries CRM: website enquiries, oldest unanswered first'),
   morrellVolunteers: d('morrell-crm-volunteers', 724, 'Volunteers: a role working with children or women in re-entry is blocked until a background check clears'),
   morrellSignatures: d('morrell-crm-esign', 449, 'Signatures: a board resolution out for e-signature, with how many directors have signed'),
-  morrellGiving: d('morrell-crm-donations', 789, 'Giving: donors and gifts, showing nothing received because donations are not live yet'),
+  morrellGiving: d('morrell-crm-donations', 519, 'Giving: donors and gifts, showing nothing received because donations are not live yet'),
   morrellSiteHome: p('morrell-site-home', 1365, 'The Morrell Ministries website on a phone'),
   morrellSiteVolunteer: p('morrell-site-volunteer', 1365, 'The volunteer form, which feeds the CRM'),
   morrellSiteContact: p('morrell-site-contact', 1365, 'The contact form, which feeds the CRM'),
