@@ -58,8 +58,26 @@ export const SCREENS = {
   siteBuildingScience: p('site-building-science', 1377, 'Building science: the crew’s BPI credentials explained'),
   siteRoofRepair: p('site-roof-repair', 1378, 'A service page: how a roof leak actually gets found'),
   siteWhereThisStops: p('site-where-this-stops', 1555, 'When it is not a handyman job: the licensing limits stated up front'),
+
+  // Morrell Ministries, through JAK Showcase on 22 Dec 2026 with the ministry's OK:
+  // people's names, emails and phones faked, people in photos blurred, the
+  // ministry's own name and brand kept. Unlike the Haslett screens, the FIGURES
+  // here are real ($0 given, because donations are not live), so the copy never
+  // dresses them up. Left out on purpose: CRM Home (internal notes, a grant
+  // error), Resources (a placeholder contact that may be a real person) and the
+  // Sadie's Place page (a face the blur missed).
+  morrellEnquiries: d('morrell-crm-enquiries', 995, 'The Morrell Ministries CRM: website enquiries, oldest unanswered first'),
+  morrellVolunteers: d('morrell-crm-volunteers', 724, 'Volunteers: a role working with children or women in re-entry is blocked until a background check clears'),
+  morrellSignatures: d('morrell-crm-esign', 449, 'Signatures: a board resolution out for e-signature, with how many directors have signed'),
+  morrellGiving: d('morrell-crm-donations', 789, 'Giving: donors and gifts, showing nothing received because donations are not live yet'),
+  morrellSiteHome: p('morrell-site-home', 1365, 'The Morrell Ministries website on a phone'),
+  morrellSiteVolunteer: p('morrell-site-volunteer', 1365, 'The volunteer form, which feeds the CRM'),
+  morrellSiteContact: p('morrell-site-contact', 1365, 'The contact form, which feeds the CRM'),
 } as const satisfies Record<string, Screen>
 
 export type ScreenKey = keyof typeof SCREENS
 
 export const PRIVACY_NOTE = 'Customer names, addresses and figures are changed for privacy.'
+export const MORRELL_NOTE =
+  'Every person’s name, email and phone number on these screens is a fake, and people in photos are blurred. '
+  + 'The ministry’s name and branding are real, shown with its permission.'

@@ -247,7 +247,10 @@ export function IndustryPicker({ items }: { items: PickerItem[] }) {
 
 export type StoryBuild = { title: string; detail: string; screen: ScreenKey | null }
 
-export function BuildStory({ builds, industry }: { builds: StoryBuild[]; industry: string }) {
+/** `note` replaces the default caption, which is about the Haslett screens and
+ *  would be false under anyone else's (the Morrell screens are not the handyman
+ *  company's, and their figures are real, not changed). */
+export function BuildStory({ builds, industry, note }: { builds: StoryBuild[]; industry: string; note?: string }) {
   const [active, setActive] = useState(0)
   const refs = useRef<(HTMLLIElement | null)[]>([])
   const reduce = useReducedMotion()
@@ -320,7 +323,7 @@ export function BuildStory({ builds, industry }: { builds: StoryBuild[]; industr
           </div>
           {anyScreen && (
             <p className="mt-5 text-sm text-white/45">
-              Screens are from the system I built for my own handyman company. {PRIVACY_NOTE}
+              {note ?? <>Screens are from the system I built for my own handyman company. {PRIVACY_NOTE}</>}
             </p>
           )}
         </div>

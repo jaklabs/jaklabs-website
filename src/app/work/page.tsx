@@ -4,7 +4,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { social } from '@/lib/social'
 import { BuildStory, type StoryBuild } from '@/components/industries/IndustryStory'
 import ProductShot from '@/components/sections/ProductShot'
-import { PRIVACY_NOTE } from '@/lib/screens'
+import { MORRELL_NOTE, PRIVACY_NOTE } from '@/lib/screens'
 
 /**
  * One Haslett job, start to finish, on the real screens (added 20 Dec 2026).
@@ -37,6 +37,31 @@ const JOURNEY: StoryBuild[] = [
     title: 'The owner sees how the machine is running',
     detail: 'A score recomputed every night from the things that have already gone wrong here: work never invoiced, jobs with no date, reviews never asked for.',
     screen: 'crmOperatingScore',
+  },
+]
+
+// Morrell, after JAK Showcase (22 Dec 2026). What it does, never how it was
+// captured. ⚠️ Donations are NOT live: say so wherever giving appears.
+const MORRELL_JOURNEY: StoryBuild[] = [
+  {
+    title: 'A message from the website cannot get lost',
+    detail: 'The contact and volunteer forms feed straight into the CRM, sorted oldest unanswered first, so the message at the top is the one being forgotten, not the newest.',
+    screen: 'morrellEnquiries',
+  },
+  {
+    title: 'Nobody is placed before a background check clears',
+    detail: 'A volunteer who asks to work with children or with women in re-entry is blocked until their check comes back. The rule lives in the software, not in somebody’s memory.',
+    screen: 'morrellVolunteers',
+  },
+  {
+    title: 'Board decisions are signed, and every signature is tracked',
+    detail: 'Resolutions go out for e-signature and the CRM shows who has signed. A written consent needs every director, so one missing name is visible.',
+    screen: 'morrellSignatures',
+  },
+  {
+    title: 'Giving, honest about where it stands',
+    detail: 'Donors and gifts, with anonymous gifts never merged. Donations are not live yet: the donate page still runs on Stripe test keys, and the CRM says so on its own screen.',
+    screen: 'morrellGiving',
   },
 ]
 
@@ -153,6 +178,7 @@ const PROJECTS: Project[] = [
       'Eleven public pages, from pastoral services to the transitional housing programme.',
       'Rebuilt on the organisation’s own brand rather than a template.',
       'Contact routed to real delivery — the form it replaced showed "sent" and discarded every message.',
+      'Behind it, a CRM the ministry runs on: enquiries, volunteers and background checks, board e-signatures and giving.',
     ],
     stack: 'Next.js · TypeScript · Tailwind · AWS Amplify',
   },
@@ -218,6 +244,7 @@ export default function WorkPage() {
                 </div>
               </article>
               {idx === 0 && <HaslettStory />}
+              {idx === 1 && <MorrellStory />}
               </div>
             ))}
           </div>
@@ -266,6 +293,33 @@ function HaslettStory() {
         <ProductShot screen="siteWhereThisStops" className="w-[62vw] shrink-0 snap-center md:w-auto" sizes="(min-width: 768px) 360px, 62vw" />
       </div>
       <p className="mt-6 text-sm text-white/45">{PRIVACY_NOTE}</p>
+    </section>
+  )
+}
+
+/** The Morrell build shown working: the website's forms feeding the CRM the
+ *  ministry runs on. Same shape as HaslettStory. */
+function MorrellStory() {
+  return (
+    <section className="py-10">
+      <h2 className="heading-md mb-3 max-w-2xl">The front door, and the system behind it</h2>
+      <p className="mb-12 max-w-2xl text-white/65">
+        The ministry’s website and the CRM it runs on are one system: what comes in through the
+        site lands where someone has to act on it.
+      </p>
+      <BuildStory industry="Morrell Ministries" builds={MORRELL_JOURNEY} note={MORRELL_NOTE} />
+
+      <h3 className="mt-20 mb-3 text-2xl font-semibold text-white">The website</h3>
+      <p className="mb-8 max-w-2xl text-white/65">
+        Built on the ministry’s own brand. The volunteer and contact forms are where the CRM’s
+        queues begin.
+      </p>
+      <div className="-mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0">
+        <ProductShot screen="morrellSiteHome" className="w-[62vw] shrink-0 snap-center md:w-auto" sizes="(min-width: 768px) 360px, 62vw" />
+        <ProductShot screen="morrellSiteVolunteer" className="w-[62vw] shrink-0 snap-center md:w-auto" sizes="(min-width: 768px) 360px, 62vw" />
+        <ProductShot screen="morrellSiteContact" className="w-[62vw] shrink-0 snap-center md:w-auto" sizes="(min-width: 768px) 360px, 62vw" />
+      </div>
+      <p className="mt-6 text-sm text-white/45">{MORRELL_NOTE}</p>
     </section>
   )
 }
