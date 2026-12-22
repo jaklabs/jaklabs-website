@@ -232,8 +232,8 @@ function FlowPinned() {
   const step = STEPS[active]
 
   return (
-    <div ref={track} data-stp-track className="relative h-[calc(5*46svh+100svh-80px)] md:h-[calc(5*60vh+100vh-80px)]">
-      <div className="sticky overflow-clip" style={{ top: NAV, height: `calc(100svh - ${NAV}px)` }}>
+    <div ref={track} data-stp-track className="relative h-[calc(5*46*var(--svh)+100*var(--svh)-80px)] md:h-[calc(5*60vh+100vh-80px)]">
+      <div className="sticky overflow-clip" style={{ top: NAV, height: `calc(100 * var(--svh) - ${NAV}px)` }}>
         {/* the glow follows the step: purple until the money lands, then green */}
         <div
           aria-hidden

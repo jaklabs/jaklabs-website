@@ -64,7 +64,7 @@ export function ShowcaseWall() {
         className="absolute inset-0 -z-10 bg-gradient-to-b from-background/80 via-background/85 to-background md:bg-gradient-to-r md:from-background md:via-background/90 md:to-background/10"
       />
 
-      <div className="container-custom flex min-h-[calc(100svh-80px)] flex-col justify-center py-16 md:py-24">
+      <div className="container-custom flex min-h-[calc(100*var(--svh)-80px)] flex-col justify-center py-16 md:py-24">
         <div className="max-w-xl">
           <p className="text-base font-medium text-neon-purple">JAK Showcase</p>
           <h1 id="showcase-title" className="mt-4 text-4xl font-bold leading-[1.05] tracking-tight md:text-6xl">

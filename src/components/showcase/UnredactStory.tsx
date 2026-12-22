@@ -222,8 +222,8 @@ export function UnredactStory() {
 
   return (
     <section id="how-it-works" aria-label="How JAK Showcase works" className="relative scroll-mt-20">
-      <div ref={track} data-showcase-track className="relative h-[calc(4*50svh+100svh-80px)] md:h-[calc(4*65vh+100vh-80px)]">
-        <div className="sticky overflow-clip" style={{ top: NAV, height: `calc(100svh - ${NAV}px)` }}>
+      <div ref={track} data-showcase-track className="relative h-[calc(4*50*var(--svh)+100*var(--svh)-80px)] md:h-[calc(4*65vh+100vh-80px)]">
+        <div className="sticky overflow-clip" style={{ top: NAV, height: `calc(100 * var(--svh) - ${NAV}px)` }}>
           <div
             aria-hidden
             className={`absolute right-[8%] top-1/2 h-[480px] w-[480px] -translate-y-1/2 rounded-full opacity-20 blur-[120px] transition-colors duration-700 ${

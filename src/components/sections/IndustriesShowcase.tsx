@@ -138,9 +138,9 @@ export function IndustriesShowcase({
             <div
                 ref={track}
                 data-industries-track
-                className="relative h-[calc(9*24svh+100svh-80px)] md:h-[calc(9*34vh+100vh-80px)]"
+                className="relative h-[calc(9*24*var(--svh)+100*var(--svh)-80px)] md:h-[calc(9*34vh+100vh-80px)]"
             >
-                <div className="sticky overflow-hidden" style={{ top: NAV, height: `calc(100svh - ${NAV}px)` }}>
+                <div className="sticky overflow-hidden" style={{ top: NAV, height: `calc(100 * var(--svh) - ${NAV}px)` }}>
                     <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-secondary/30 via-background to-secondary/30" />
                     <div
                         aria-hidden

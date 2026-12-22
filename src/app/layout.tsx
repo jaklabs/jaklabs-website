@@ -113,6 +113,13 @@ export default function RootLayout({
   return (
       <html lang="en" className={`${inter.variable} ${poppins.variable}`}>
       <head>
+        {/* Sets --svh before paint; see the note on --svh in globals.css. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){var w=-1;function s(){var W=innerWidth;if(W===w&&W<768)return;w=W;document.documentElement.style.setProperty('--svh',innerHeight/100+'px')}s();addEventListener('resize',s)})()",
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

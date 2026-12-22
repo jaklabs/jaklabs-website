@@ -4,6 +4,14 @@
 
 @layer base {
   :root {
+    /* One "screen height" unit for the pinned scroll sections. It starts as
+       1svh and layout.tsx's head script replaces it with a measured pixel
+       value that only changes when the WIDTH changes (a phone rotating), or
+       on a desktop-sized window. Why: Facebook's and Instagram's in-app
+       browsers shrink and grow the page area as their toolbars hide, so
+       svh/vh change mid-scroll; the pinned tracks are several screens tall,
+       so the page below them jumped 569px back up (JD's iPhone, 21 Dec 2026). */
+    --svh: 1svh;
     --background: 10 10 15;
     --foreground: 255 255 255;
     --primary: 229 123 93;
