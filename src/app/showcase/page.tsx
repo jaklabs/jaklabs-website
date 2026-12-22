@@ -110,6 +110,13 @@ export default function ShowcasePage() {
             <Link href="/contact" className="btn-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-purple">
               Get access
             </Link>
+            <a
+              href="/JD-Kemp-Case-Study-Haslett.pdf"
+              download="JD-Kemp-Case-Study-Haslett.pdf"
+              className="btn-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-purple"
+            >
+              Read the case study (PDF)
+            </a>
           </div>
           <p className="mt-14 text-sm text-white/50">
             Also from JAK Labs:{' '}

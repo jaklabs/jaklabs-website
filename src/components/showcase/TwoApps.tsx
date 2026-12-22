@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { motion, useInView, useReducedMotion } from 'framer-motion'
+import { FileDown } from 'lucide-react'
 import { CRM_CALENDAR, FIELD_JOB, AFTER_ONLY_NOTE } from '@/lib/showcase'
 
 /**
@@ -132,7 +133,19 @@ export function TwoApps() {
             back on the office side, ready to invoice.
           </li>
         </ul>
-        <p className="mt-10 text-sm text-white/50">{AFTER_ONLY_NOTE}</p>
+        <div className="mt-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <p className="max-w-2xl text-sm text-white/50">{AFTER_ONLY_NOTE}</p>
+          {/* The three-page case study built from these screens (JD, 21 Dec
+              2026). Guarded screens only; figures from the facts register. */}
+          <a
+            href="/JD-Kemp-Case-Study-Haslett.pdf"
+            download="JD-Kemp-Case-Study-Haslett.pdf"
+            className="btn-secondary shrink-0 gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-purple"
+          >
+            <FileDown className="h-4 w-4" aria-hidden />
+            Read the case study (PDF)
+          </a>
+        </div>
       </div>
     </section>
   )
