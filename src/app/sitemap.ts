@@ -48,6 +48,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/fractional`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/jakstack`, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE}/connect-ai`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE}/connect-ai/jobber`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE}/connect-ai/housecall-pro`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE}/connect-ai/servicetitan`, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE}/showcase`, changeFrequency: 'monthly', priority: 0.7 },
     // The school. A different audience again — developers, not buyers — and the
     // only route from this site to hood.jaklabs.io.

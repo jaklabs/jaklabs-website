@@ -17,9 +17,10 @@ const LINE_GAP_MS = 520
 const HOLD_MS = 4200
 const ALL = 99 // every line shown: the server-rendered state
 
-export function PlatformDemo() {
+/** `only` pins the demo to one platform: no tabs, no cycling (the per-platform pages). */
+export function PlatformDemo({ only }: { only?: number } = {}) {
   const reduce = useReducedMotion()
-  const [idx, setIdx] = useState(0)
+  const [idx, setIdx] = useState(only ?? 0)
   const [line, setLine] = useState(ALL)
   const [chars, setChars] = useState(0)
   const [pinned, setPinned] = useState(false)
@@ -46,14 +47,14 @@ export function PlatformDemo() {
   }, [line, chars, p, reduce])
 
   useEffect(() => {
-    if (reduce || pinned || line === ALL || line < p.chat.length) return
+    if (reduce || pinned || only !== undefined || line === ALL || line < p.chat.length) return
     const t = setTimeout(() => {
       setIdx((i) => (i + 1) % PLATFORMS.length)
       setLine(0)
       setChars(0)
     }, HOLD_MS)
     return () => clearTimeout(t)
-  }, [line, pinned, p, reduce])
+  }, [line, pinned, p, reduce, only])
 
   function select(i: number) {
     setPinned(true)
@@ -69,6 +70,7 @@ export function PlatformDemo() {
       onMouseEnter={() => setPinned(true)}
       onFocusCapture={() => setPinned(true)}
     >
+      {only === undefined && (
       <div role="tablist" aria-label="Platform" className="flex flex-wrap gap-2">
         {PLATFORMS.map((pl, i) => (
           <button
@@ -90,9 +92,10 @@ export function PlatformDemo() {
           </button>
         ))}
       </div>
-      <p className="mt-4 text-sm text-white/50">{p.route}</p>
+      )}
+      <p className={only === undefined ? 'mt-4 text-sm text-white/50' : 'text-sm text-white/50'}>{p.route}</p>
 
-      <ol id="platform-demo" role="tabpanel" className="mt-5 min-h-[20rem] space-y-3">
+      <ol id="platform-demo" role={only === undefined ? 'tabpanel' : undefined} className="mt-5 min-h-[20rem] space-y-3">
         {p.chat.map((m, i) => {
           if (i > line) return null
           const typing = i === line

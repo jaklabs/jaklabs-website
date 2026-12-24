@@ -149,3 +149,121 @@ export const FAQ = [
     a: 'JD Kemp, the one engineer behind JAK Labs in Lansing, Michigan. I run a handyman company on software I wrote, with $285K invoiced through it.',
   },
 ]
+
+/**
+ * One page per platform: /connect-ai/jobber, /housecall-pro, /servicetitan.
+ *
+ * Each answers the questions people ask about THAT platform by name, which is
+ * how they search ("Jobber ChatGPT", "Housecall Pro API"). Same dating and same
+ * sources as above. The example asks stay inside what the route allows:
+ * Jobber's connector reads records and creates quotes; the Housecall Pro and
+ * ServiceTitan routes read through their APIs.
+ */
+export type PlatformPage = {
+  title: string
+  description: string
+  lead: string
+  asks: string[]
+  faq: { q: string; a: string }[]
+}
+
+const NOT_PARTNER = (name: string) => ({
+  q: `Is JAK Labs a ${name} partner?`,
+  a: `No. I am independent and not affiliated with ${name}. I work through the connectors and APIs ${name} offers its own customers.`,
+})
+
+export const PLATFORM_PAGES: Record<Platform['id'], PlatformPage> = {
+  jobber: {
+    title: 'AI for Jobber: connect ChatGPT and Claude',
+    description:
+      'Connect ChatGPT or Claude to Jobber. What Jobber’s official AI connector can and cannot do, and how I set it up around your business and build past its limits.',
+    lead: 'Jobber already has an official connector for Claude and ChatGPT. I set it up around how you work, and build what it cannot do.',
+    asks: [
+      'Which requests came in this week that still have no quote?',
+      'What did we charge the Okafor family for gutters last spring?',
+      'Which quotes have been waiting more than a week for an answer?',
+      'Draft a quote for a gutter clean at this new client’s address.',
+    ],
+    faq: [
+      {
+        q: 'Can I connect ChatGPT or Claude to Jobber?',
+        a: 'Yes. Since September 2026 Jobber has an official connector for both. An owner or admin switches it on from Jobber’s App Marketplace, with no API key and no technical setup.',
+      },
+      {
+        q: 'What can Jobber’s AI connector do?',
+        a: 'As of December 2026 it can look up clients, properties, requests, quotes, jobs and invoices, add or edit clients, properties and requests, and create quotes.',
+      },
+      {
+        q: 'What can’t Jobber’s AI connector do?',
+        a: 'It cannot create or edit jobs or invoices, change the schedule, or delete or archive records. Quotes it creates cannot be edited through it afterwards.',
+      },
+      {
+        q: 'Can Claude or ChatGPT just log in to Jobber in a browser?',
+        a: 'No. Jobber blocks automated browser agents from signing in the way a person does. The connector is the supported route.',
+      },
+      {
+        q: 'What do you build beyond the connector?',
+        a: 'A private integration for your account on Jobber’s developer API, for the work the connector stops short of, as far as that API allows. It is scoped in a free Operations Audit first.',
+      },
+      NOT_PARTNER('Jobber'),
+    ],
+  },
+  'housecall-pro': {
+    title: 'AI for Housecall Pro: connect ChatGPT and Claude',
+    description:
+      'Connect ChatGPT or Claude to Housecall Pro. There is no official AI connector, and the API is MAX-plan only. Here is what that means and how I build the connection.',
+    lead: 'Housecall Pro has no official AI connector. On the MAX plan, I build one for your account on its API.',
+    asks: [
+      'Which jobs are on the schedule for tomorrow, and who is on each?',
+      'Which estimates have not been approved yet?',
+      'Which invoices are more than 30 days past due?',
+      'Which customers have not booked anything in a year?',
+    ],
+    faq: [
+      {
+        q: 'Does Housecall Pro have an API?',
+        a: 'Yes, but only on its top plan, MAX, as of December 2026. Only an admin can create API keys.',
+      },
+      {
+        q: 'Is there an official Housecall Pro connector for ChatGPT or Claude?',
+        a: 'Not that I could find in December 2026. A connection is built on Housecall Pro’s API instead.',
+      },
+      {
+        q: 'What about the free Housecall Pro MCP servers online?',
+        a: 'There are community-built ones, not affiliated with Housecall Pro. Anything that holds your API key holds your customer data, so I read the code before I would run one, or build the connection myself.',
+      },
+      {
+        q: 'I am not on MAX. Can I still use AI with Housecall Pro?',
+        a: 'Not through the API. I will tell you honestly whether upgrading is worth it for what you want done, or whether something else fits better.',
+      },
+      NOT_PARTNER('Housecall Pro'),
+    ],
+  },
+  servicetitan: {
+    title: 'AI for ServiceTitan: connect ChatGPT and Claude',
+    description:
+      'Connect ChatGPT or Claude to ServiceTitan. Its announced AI connector is undocumented, so I build a custom app for your company on ServiceTitan’s API.',
+    lead: 'ServiceTitan has announced an AI connector but not documented it. I build a custom app for your company on its API today.',
+    asks: [
+      'Which estimates from last week has nobody followed up on?',
+      'Which invoices are unpaid after 30 days, biggest first?',
+      'Which jobs are booked for tomorrow, by technician?',
+      'Give me a call list for this morning.',
+    ],
+    faq: [
+      {
+        q: 'Does ServiceTitan have an API?',
+        a: 'Yes. Developers request access through ServiceTitan’s developer portal, and an administrator on your account grants the permissions to create the app’s keys.',
+      },
+      {
+        q: 'Can I connect ChatGPT or Claude to ServiceTitan?',
+        a: 'ServiceTitan announced its own AI connector in October 2026 but had not documented it by December. Today the route is a custom app for your company on the API.',
+      },
+      {
+        q: 'What is a custom app on ServiceTitan?',
+        a: 'In ServiceTitan’s API terms, an app made available to a single ServiceTitan customer. Offering one app to many companies needs ServiceTitan’s written approval, which is why I build for one company at a time.',
+      },
+      NOT_PARTNER('ServiceTitan'),
+    ],
+  },
+}

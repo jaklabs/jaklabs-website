@@ -80,6 +80,18 @@ export const CARDS = {
     '/images/og-connect-ai.png',
     'keep your software — Put AI to work on Jobber, Housecall Pro or ServiceTitan.',
   ],
+  'connect-ai-jobber': [
+    '/images/og-connect-ai-jobber.png',
+    'AI for Jobber — Claude and ChatGPT on your Jobber account, set up around how you work.',
+  ],
+  'connect-ai-housecall-pro': [
+    '/images/og-connect-ai-housecall-pro.png',
+    'AI for Housecall Pro — Claude and ChatGPT on Housecall Pro, built on its API.',
+  ],
+  'connect-ai-servicetitan': [
+    '/images/og-connect-ai-servicetitan.png',
+    'AI for ServiceTitan — A custom AI app for your ServiceTitan account.',
+  ],
   jakstack: [
     '/images/og-jakstack.png',
     'My checks lied to me — So I build tools that catch a check lying. Released one at a time.',

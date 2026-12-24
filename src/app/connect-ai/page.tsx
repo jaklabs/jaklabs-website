@@ -156,6 +156,9 @@ export default function ConnectAiPage() {
                   <div className="mt-auto border-t border-white/10 pt-5">
                     <p className="text-sm text-white/45">What I do</p>
                     <p className="mt-1 leading-relaxed text-white/85">{p.mine}</p>
+                    <Link href={`/connect-ai/${p.id}`} className={`mt-4 inline-block font-medium ${linkClass}`}>
+                      More on AI for {p.name}
+                    </Link>
                   </div>
                 </article>
               </Reveal>
