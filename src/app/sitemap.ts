@@ -47,6 +47,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // The commercial framing of the same case: part-time, month-to-month.
     { url: `${BASE}/fractional`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/jakstack`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE}/connect-ai`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/showcase`, changeFrequency: 'monthly', priority: 0.7 },
     // The school. A different audience again — developers, not buyers — and the
     // only route from this site to hood.jaklabs.io.
