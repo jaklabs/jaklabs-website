@@ -351,7 +351,7 @@ export function Lanyard({
 
                         <div className="relative aspect-square overflow-hidden rounded-md md:aspect-[4/5]">
                             <Image
-                                src="/images/badge-jd-2026-12.jpg"
+                                src="/images/badge-jd.jpg"
                                 alt=""
                                 width={460}
                                 height={584}
