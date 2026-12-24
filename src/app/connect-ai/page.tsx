@@ -162,8 +162,7 @@ export default function ConnectAiPage() {
             I run a handyman company on software I wrote: $285K invoiced through it.
           </p>
           <p className="mt-5 max-w-3xl text-lg text-white/65">
-            I know what a quote that never gets chased costs, because I have lost them. If you would rather
-            build your own system than connect to one, I do that too.{' '}
+            If you would rather build your own system than connect to one, I do that too.{' '}
             <Link href="/work" className="rounded text-neon-purple hover:text-neon-pink active:text-neon-pink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-purple">
               See the work
             </Link>

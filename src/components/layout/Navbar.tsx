@@ -17,7 +17,16 @@ type NavLink = { name: string; href: string; dropdown?: { name: string; href: st
 const navLinks: NavLink[] = [
     { name: 'Home', href: '/' },
     { name: 'About', href: '/about' },
-    { name: 'Services', href: '/services' },
+    // A dropdown since 24 Dec 2026, when /connect-ai arrived: AI set up on the
+    // platform a business already runs. The parent still lands on /services.
+    {
+        name: 'Services',
+        href: '/services',
+        dropdown: [
+            { name: 'All services', href: '/services' },
+            { name: 'AI for Jobber & more', href: '/connect-ai' },
+        ],
+    },
     // The three free things, under one item.
     //
     // Listing them flat would have made a nine-item header, and the tools would
