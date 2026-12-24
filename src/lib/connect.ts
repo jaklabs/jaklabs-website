@@ -1,0 +1,151 @@
+/**
+ * The facts behind /connect-ai, in one place so the page, its FAQ and its
+ * structured data cannot disagree.
+ *
+ * ⚠️ CHECKED 24 Dec 2026 against Jobber's help center ("Connect Jobber to Claude
+ * and ChatGPT"), Housecall Pro's API overview and pricing page, and ServiceTitan's
+ * API terms and developer-portal guide. These change. Re-check the source before
+ * editing a line, and move CHECKED with it.
+ *
+ * ⚠️ Every example conversation stays inside what that platform allows: Jobber's
+ * connector reads records and creates quotes (it cannot create jobs or invoices
+ * or change the schedule); the Housecall Pro example assumes a connection built
+ * on its API, which is MAX-plan only; the ServiceTitan example is a custom app
+ * for one company. Names in the examples are invented, and the page says so.
+ */
+
+export const CHECKED = '24 December 2026'
+
+export type Ability = { label: string; ok: boolean }
+
+export type Platform = {
+  id: 'jobber' | 'housecall-pro' | 'servicetitan'
+  name: string
+  route: string
+  demoNote: string
+  chat: { who: 'owner' | 'assistant'; text: string }[]
+  today: string
+  abilities: Ability[] | null
+  limits: string
+  mine: string
+}
+
+export const PLATFORMS: Platform[] = [
+  {
+    id: 'jobber',
+    name: 'Jobber',
+    route: 'Jobber’s own connector, set up around your rules',
+    demoNote: 'Example on Jobber’s official connector. Names are invented.',
+    chat: [
+      { who: 'owner', text: 'Which quotes have been sitting unapproved for more than a week?' },
+      {
+        who: 'assistant',
+        text: 'Three. Deck repair for Dana Whitfield, 9 days. Gutter guards at the Okafor house, 12 days. Bathroom fan for Marcus Lee, 8 days.',
+      },
+      { who: 'owner', text: 'Draft a quote for the Okafor job like last spring’s, two more gutters.' },
+      {
+        who: 'assistant',
+        text: 'Done. It is in Jobber as a new quote with last spring’s line items and two more sections. Review it before it goes out.',
+      },
+    ],
+    today:
+      'An official connector for Claude and ChatGPT since September 2026. Any owner or admin can switch it on.',
+    abilities: [
+      { label: 'Look up clients, requests, quotes, jobs and invoices', ok: true },
+      { label: 'Add clients and requests', ok: true },
+      { label: 'Create quotes', ok: true },
+      { label: 'Create jobs', ok: false },
+      { label: 'Create invoices', ok: false },
+      { label: 'Change the schedule', ok: false },
+    ],
+    limits: 'The connector stops at quotes. Jobs, invoices and the schedule stay manual.',
+    mine:
+      'I set the connector up around how you quote and follow up. Where it stops, I build a private integration for your account on Jobber’s developer API, as far as that API allows.',
+  },
+  {
+    id: 'housecall-pro',
+    name: 'Housecall Pro',
+    route: 'A connection I build on Housecall Pro’s API',
+    demoNote: 'Example on a connection built on Housecall Pro’s API (MAX plan). Names are invented.',
+    chat: [
+      { who: 'owner', text: 'Which invoices are more than 30 days past due?' },
+      {
+        who: 'assistant',
+        text: 'Two. The water heater install for Priya Shah, 41 days. The fence repair for Tom Becker, 33 days.',
+      },
+      { who: 'owner', text: 'Write a friendly reminder for each. I’ll send them.' },
+      {
+        who: 'assistant',
+        text: 'Here are both, each with the invoice date and the amount owed. Nothing has been sent.',
+      },
+    ],
+    today: 'No official AI connector. The API is open only on the top plan, MAX.',
+    abilities: null,
+    limits: 'On the lower plans there is no door to build through.',
+    mine:
+      'On MAX, I connect Claude or ChatGPT to your account through the API. Below MAX, I tell you honestly whether the upgrade is worth it for what you want done.',
+  },
+  {
+    id: 'servicetitan',
+    name: 'ServiceTitan',
+    route: 'A custom app for your company, on ServiceTitan’s API',
+    demoNote: 'Example on a custom app for one company, on ServiceTitan’s API. Names are invented.',
+    chat: [
+      { who: 'owner', text: 'Which estimates from last week has nobody followed up on?' },
+      {
+        who: 'assistant',
+        text: 'Four. The biggest is the furnace replacement for the Novak family, estimated six days ago, no call logged since.',
+      },
+      { who: 'owner', text: 'Give me a call list for this morning, biggest first.' },
+      { who: 'assistant', text: 'Here it is: four names, numbers and what each estimate was for.' },
+    ],
+    today:
+      'An AI connector was announced in October 2026 and had not been documented when I checked. A developer can build a custom app for one company through ServiceTitan’s developer portal.',
+    abilities: null,
+    limits: 'Anything offered to more than one company needs ServiceTitan’s written approval.',
+    mine: 'I build a custom app for your company only, inside the integration paths ServiceTitan allows.',
+  },
+]
+
+/** One ordinary week. Examples of the work, not promises of results. */
+export const WEEK = [
+  { day: 'Monday', text: 'Every quote still waiting on an answer, oldest first, before the crew rolls out.' },
+  { day: 'Tuesday', text: 'Past-due invoices, each with a reminder drafted for you to send.' },
+  { day: 'Wednesday', text: 'New requests nobody has answered yet, so a lead does not go cold.' },
+  { day: 'Friday', text: 'What got quoted, won and invoiced this week, in plain words.' },
+]
+
+export const FAQ = [
+  {
+    q: 'Can I connect ChatGPT or Claude to Jobber?',
+    a: 'Yes. Since September 2026 Jobber has an official connector for both. An owner or admin switches it on from Jobber’s App Marketplace. It can look up clients, requests, quotes, jobs and invoices, add clients and requests, and create quotes.',
+  },
+  {
+    q: 'What can’t Jobber’s AI connector do?',
+    a: 'As of December 2026 it cannot create jobs or invoices, change the schedule, or delete records. Anything beyond the connector has to be built on Jobber’s developer API.',
+  },
+  {
+    q: 'Does Housecall Pro have an API?',
+    a: 'Yes, but only on its top plan, MAX. There was no official Housecall Pro connector for Claude or ChatGPT when I checked in December 2026, so an AI connection is built on that API.',
+  },
+  {
+    q: 'Can I connect AI to ServiceTitan?',
+    a: 'ServiceTitan announced its own AI connector in October 2026 but had not documented it by December. Today a developer can build a custom app for a single company through ServiceTitan’s developer portal. Offering one app to many companies needs ServiceTitan’s written approval.',
+  },
+  {
+    q: 'Do I have to leave Jobber, Housecall Pro or ServiceTitan to use AI?',
+    a: 'No. For most owners the better move is to keep the platform for the parts it does well and put AI to work on top of it. If you would rather own your system outright, I build that too.',
+  },
+  {
+    q: 'Is JAK Labs a Jobber, Housecall Pro or ServiceTitan partner?',
+    a: 'No. I am independent and not affiliated with any of them. I work through the connectors and APIs each platform offers its customers.',
+  },
+  {
+    q: 'What does it cost?',
+    a: 'It depends on your platform, your plan and what you want done, so I scope it in a free 30-minute Operations Audit first. Setup, then a monthly fee to keep it working as the platforms and AI tools change.',
+  },
+  {
+    q: 'Who is behind this?',
+    a: 'JD Kemp, the one engineer behind JAK Labs in Lansing, Michigan. I run a handyman company on software I wrote, with $285K invoiced through it.',
+  },
+]
