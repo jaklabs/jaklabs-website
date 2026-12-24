@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     'Keep the field-service software you run. I connect Claude and ChatGPT to Jobber, Housecall Pro '
     + 'or ServiceTitan, set it up around how you work, and keep it working as they change.',
   alternates: { canonical: '/connect-ai' },
-  ...social('services', {
+  ...social('connect-ai', {
     type: 'website',
     url: '/connect-ai',
     title: 'AI for Jobber, Housecall Pro and ServiceTitan | JAK Labs',

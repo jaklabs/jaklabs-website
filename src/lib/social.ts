@@ -74,6 +74,12 @@ export const CARDS = {
     '/images/og-fractional.png',
     'part-time, in production — Embedded month-to-month, on your real data. Cheaper than a hire.',
   ],
+  // Rendered 24 Dec 2026 with build() from marketing/scripts/make-page-cards.py,
+  // without adding it to that script's CARDS (another session's repo).
+  'connect-ai': [
+    '/images/og-connect-ai.png',
+    'keep your software — Put AI to work on Jobber, Housecall Pro or ServiceTitan.',
+  ],
   jakstack: [
     '/images/og-jakstack.png',
     'My checks lied to me — So I build tools that catch a check lying. Released one at a time.',
