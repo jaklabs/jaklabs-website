@@ -2,19 +2,22 @@
  * The facts behind /connect-ai, in one place so the page, its FAQ and its
  * structured data cannot disagree.
  *
- * ⚠️ CHECKED 24 Dec 2026 against Jobber's help center ("Connect Jobber to Claude
- * and ChatGPT"), Housecall Pro's API overview and pricing page, and ServiceTitan's
- * API terms and developer-portal guide. These change. Re-check the source before
+ * ⚠️ CHECKED 25 Dec 2026 against Jobber Academy ("Jobber MCP: AI assistants",
+ * 25 Nov 2026) and Claude's Jobber connector listing, Housecall Pro's API overview
+ * and pricing page, ServiceTitan's API terms, integration-paths article and
+ * developer-portal guide, and its Pantheon 2026 press release (no AI connector or
+ * MCP announced: Max, Atlas and Homh only). These change. Re-check the source before
  * editing a line, and move CHECKED with it.
  *
  * ⚠️ Every example conversation stays inside what that platform allows: Jobber's
- * connector reads records and creates quotes (it cannot create jobs or invoices
- * or change the schedule); the Housecall Pro example assumes a connection built
+ * connector reads records and adds clients, properties and requests (it cannot
+ * create jobs or invoices or change the schedule; Jobber says it drafts quotes,
+ * but Claude's listing shows no quote tool, so no example creates one); the Housecall Pro example assumes a connection built
  * on its API, which is MAX-plan only; the ServiceTitan example is a custom app
- * for one company. Names in the examples are invented, and the page says so.
+ * registered under that company's own account (The Works or Enterprise Plus). Names in the examples are invented, and the page says so.
  */
 
-export const CHECKED = '24 December 2026'
+export const CHECKED = '25 December 2026'
 
 export type Ability = { label: string; ok: boolean }
 
@@ -42,23 +45,23 @@ export const PLATFORMS: Platform[] = [
         who: 'assistant',
         text: 'Three. Deck repair for Dana Whitfield, 9 days. Gutter guards at the Okafor house, 12 days. Bathroom fan for Marcus Lee, 8 days.',
       },
-      { who: 'owner', text: 'Draft a quote for the Okafor job like last spring’s, two more gutters.' },
+      { who: 'owner', text: 'The Okafors want two more gutters done like last spring. Log it.' },
       {
         who: 'assistant',
-        text: 'Done. It is in Jobber as a new quote with last spring’s line items and two more sections. Review it before it goes out.',
+        text: 'Done. It is in Jobber as a new request for the Okafor house, with last spring’s job noted. Quote it when you are ready.',
       },
     ],
     today:
-      'An official connector for Claude and ChatGPT since September 2026. Any owner or admin can switch it on.',
+      'An official connector for Claude and ChatGPT since late 2026. An owner or admin on the Core plan or higher can switch it on.',
     abilities: [
       { label: 'Look up clients, requests, quotes, jobs and invoices', ok: true },
-      { label: 'Add clients and requests', ok: true },
-      { label: 'Create quotes', ok: true },
+      { label: 'Add clients, properties and requests', ok: true },
       { label: 'Create jobs', ok: false },
       { label: 'Create invoices', ok: false },
       { label: 'Change the schedule', ok: false },
     ],
-    limits: 'The connector stops at quotes. Jobs, invoices and the schedule stay manual.',
+    limits:
+      'The connector stops at clients and requests. Jobs, invoices and the schedule stay manual. Jobber says it can also draft quotes, but Claude’s version did not list that in December 2026.',
     mine:
       'I set the connector up around how you quote and follow up. Where it stops, I build a private integration for your account on Jobber’s developer API, as far as that API allows.',
   },
@@ -88,8 +91,8 @@ export const PLATFORMS: Platform[] = [
   {
     id: 'servicetitan',
     name: 'ServiceTitan',
-    route: 'A custom app for your company, on ServiceTitan’s API',
-    demoNote: 'Example on a custom app for one company, on ServiceTitan’s API. Names are invented.',
+    route: 'Your company’s own app, on ServiceTitan’s API',
+    demoNote: 'Example on one company’s own app, on ServiceTitan’s API. Names are invented.',
     chat: [
       { who: 'owner', text: 'Which estimates from last week has nobody followed up on?' },
       {
@@ -100,10 +103,11 @@ export const PLATFORMS: Platform[] = [
       { who: 'assistant', text: 'Here it is: four names, numbers and what each estimate was for.' },
     ],
     today:
-      'An AI connector was announced in October 2026 and had not been documented when I checked. A developer can build a custom app for one company through ServiceTitan’s developer portal.',
+      'No documented connector for Claude or ChatGPT as of December 2026. On The Works or Enterprise Plus, your company can have its own app on ServiceTitan’s API.',
     abilities: null,
-    limits: 'Anything offered to more than one company needs ServiceTitan’s written approval.',
-    mine: 'I build a custom app for your company only, inside the integration paths ServiceTitan allows.',
+    limits:
+      'Needs The Works or Enterprise Plus. Your company registers the app under its own login. Anything offered to more than one company needs ServiceTitan’s written approval.',
+    mine: 'I build your company’s own app, registered under your ServiceTitan account, inside the integration paths ServiceTitan allows.',
   },
 ]
 
@@ -118,7 +122,7 @@ export const WEEK = [
 export const FAQ = [
   {
     q: 'Can I connect ChatGPT or Claude to Jobber?',
-    a: 'Yes. Since September 2026 Jobber has an official connector for both. An owner or admin switches it on from Jobber’s App Marketplace. It can look up clients, requests, quotes, jobs and invoices, add clients and requests, and create quotes.',
+    a: 'Yes. Since late 2026 Jobber has an official connector for both. An owner or admin on the Core plan or higher switches it on from Jobber’s App Marketplace. It can look up clients, requests, quotes, jobs and invoices, and add clients and requests. Jobber says it can also draft quotes; Claude’s version did not list that in December 2026.',
   },
   {
     q: 'What can’t Jobber’s AI connector do?',
@@ -130,7 +134,7 @@ export const FAQ = [
   },
   {
     q: 'Can I connect AI to ServiceTitan?',
-    a: 'ServiceTitan announced its own AI connector in October 2026 but had not documented it by December. Today a developer can build a custom app for a single company through ServiceTitan’s developer portal. Offering one app to many companies needs ServiceTitan’s written approval.',
+    a: 'ServiceTitan had no documented connector for Claude or ChatGPT as of December 2026. Companies on The Works or Enterprise Plus can have their own app on its API: the company registers it in ServiceTitan’s developer portal under its own login, and a developer builds it for them. Offering one app to many companies needs ServiceTitan’s written approval.',
   },
   {
     q: 'Do I have to leave Jobber, Housecall Pro or ServiceTitan to use AI?',
@@ -156,7 +160,7 @@ export const FAQ = [
  * Each answers the questions people ask about THAT platform by name, which is
  * how they search ("Jobber ChatGPT", "Housecall Pro API"). Same dating and same
  * sources as above. The example asks stay inside what the route allows:
- * Jobber's connector reads records and creates quotes; the Housecall Pro and
+ * Jobber's connector reads records and adds requests; the Housecall Pro and
  * ServiceTitan routes read through their APIs.
  */
 export type PlatformPage = {
@@ -182,20 +186,20 @@ export const PLATFORM_PAGES: Record<Platform['id'], PlatformPage> = {
       'Which requests came in this week that still have no quote?',
       'What did we charge the Okafor family for gutters last spring?',
       'Which quotes have been waiting more than a week for an answer?',
-      'Draft a quote for a gutter clean at this new client’s address.',
+      'Add a request for a gutter clean at this new client’s address.',
     ],
     faq: [
       {
         q: 'Can I connect ChatGPT or Claude to Jobber?',
-        a: 'Yes. Since September 2026 Jobber has an official connector for both. An owner or admin switches it on from Jobber’s App Marketplace, with no API key and no technical setup.',
+        a: 'Yes. Since late 2026 Jobber has an official connector for both. An owner or admin on the Core plan or higher switches it on from Jobber’s App Marketplace, with no API key and no technical setup.',
       },
       {
         q: 'What can Jobber’s AI connector do?',
-        a: 'As of December 2026 it can look up clients, properties, requests, quotes, jobs and invoices, add or edit clients, properties and requests, and create quotes.',
+        a: 'As of December 2026 it can look up clients, properties, requests, quotes, jobs and invoices, and add or edit clients, properties and requests. Jobber says it can also draft quotes; Claude’s version did not list that tool.',
       },
       {
         q: 'What can’t Jobber’s AI connector do?',
-        a: 'It cannot create or edit jobs or invoices, change the schedule, or delete or archive records. Quotes it creates cannot be edited through it afterwards.',
+        a: 'It cannot create or edit jobs or invoices, change the schedule, or delete or archive records. It cannot send anything to customers or take payments.',
       },
       {
         q: 'Can Claude or ChatGPT just log in to Jobber in a browser?',
@@ -242,8 +246,8 @@ export const PLATFORM_PAGES: Record<Platform['id'], PlatformPage> = {
   servicetitan: {
     title: 'AI for ServiceTitan: connect ChatGPT and Claude',
     description:
-      'Connect ChatGPT or Claude to ServiceTitan. Its announced AI connector is undocumented, so I build a custom app for your company on ServiceTitan’s API.',
-    lead: 'ServiceTitan has announced an AI connector but not documented it. I build a custom app for your company on its API today.',
+      'Connect ChatGPT or Claude to ServiceTitan. It has no documented AI connector, so I build your company’s own app on ServiceTitan’s API.',
+    lead: 'ServiceTitan has no documented AI connector. On The Works or Enterprise Plus, I build your company’s own app on its API.',
     asks: [
       'Which estimates from last week has nobody followed up on?',
       'Which invoices are unpaid after 30 days, biggest first?',
@@ -253,11 +257,11 @@ export const PLATFORM_PAGES: Record<Platform['id'], PlatformPage> = {
     faq: [
       {
         q: 'Does ServiceTitan have an API?',
-        a: 'Yes. Developers request access through ServiceTitan’s developer portal, and an administrator on your account grants the permissions to create the app’s keys.',
+        a: 'Yes, for companies on The Works or Enterprise Plus. Your company requests an integration environment, registers the app in ServiceTitan’s developer portal under its own login, and gives its developer the app’s keys.',
       },
       {
         q: 'Can I connect ChatGPT or Claude to ServiceTitan?',
-        a: 'ServiceTitan announced its own AI connector in October 2026 but had not documented it by December. Today the route is a custom app for your company on the API.',
+        a: 'ServiceTitan had no documented connector for ChatGPT or Claude as of December 2026. Today the route is your company’s own app on its API.',
       },
       {
         q: 'What is a custom app on ServiceTitan?',
