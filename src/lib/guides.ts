@@ -5,8 +5,9 @@ import type { Platform } from '@/lib/connect'
  * owners type before they need one (25 Dec 2026).
  *
  * WHY THESE EXIST: all three platforms send owners outside for work their own
- * screens do not do. Jobber's own reporting playbook says to use Zapier, Sheets
- * and Looker Studio; Housecall Pro's API overview lists Upwork and Toptal;
+ * screens do not do. Jobber's own reporting playbook (Oct 2026) walks owners
+ * through Zapier into Sheets, Coefficient for QuickBooks, and Looker Studio;
+ * Housecall Pro's API overview lists Upwork and Toptal;
  * ServiceTitan's customer-built apps are "created, hosted, and maintained by
  * you". Each guide answers the question the owner was just sent away with, in
  * plain words, and says what I build. Research behind every line:
@@ -46,7 +47,7 @@ export const FEATURES: Record<Platform['id'], { needs: string | null; items: Fea
       },
       {
         name: 'Lead intake that fills every field',
-        problem: 'Zapier cannot fill Jobber’s custom fields, and each lead source has its own connector.',
+        problem: 'Requests made through Zapier arrive without Jobber’s custom fields, and each lead source has its own connector.',
         does: 'Leads from your website and lead services land as one Jobber request, custom fields filled.',
       },
       {
@@ -174,14 +175,14 @@ export const GUIDES: Guide[] = [
     platform: 'jobber',
     title: 'Why Zapier leaves Jobber custom fields blank',
     description:
-      'Zapier cannot fill Jobber custom fields. What Jobber’s API can do instead, and how leads from every source can land as one complete request.',
+      'Owners report that Zapier leaves Jobber custom fields blank. What Jobber’s API can do instead, and how leads from every source can land complete.',
     card: 'And how leads can land complete.',
-    lead: 'Zapier can create a Jobber request, but it cannot fill your custom fields. Jobber’s own API can.',
+    lead: 'Zapier can create a Jobber request, but owners report it arrives without your custom fields. Jobber’s own API can carry them.',
     sections: [
       {
         h: 'What Zapier can and cannot do',
         p: [
-          'Jobber’s Zapier integration has a fixed list of triggers and actions. Jobber staff have confirmed in its community that the list is the full scope, and it does not include custom fields or the on-site assessment section.',
+          'Jobber’s Zapier integration has a fixed list of triggers and actions. Owners in Jobber’s and Zapier’s communities report that a request created through it arrives without its custom fields, on-site assessment details or team assignment, and Zapier’s own experts point them to Jobber’s API instead.',
           'So a lead that arrives through Zapier lands half filled in, and someone in the office finishes it by hand.',
         ],
       },
@@ -203,7 +204,7 @@ export const GUIDES: Guide[] = [
     faq: [
       {
         q: 'Can Zapier fill custom fields in Jobber?',
-        a: 'Not as of December 2026. Jobber staff confirmed in its community that Zapier’s listed actions are the full scope, and custom fields are not among them.',
+        a: 'Owners report it does not. In threads on Jobber’s and Zapier’s communities, requests created through Zapier arrive without their custom fields, and Zapier’s experts point to Jobber’s API instead.',
       },
       {
         q: 'Can Jobber’s API set custom fields?',
