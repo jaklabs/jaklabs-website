@@ -178,9 +178,9 @@ const NOT_PARTNER = (name: string) => ({
 
 export const PLATFORM_PAGES: Record<Platform['id'], PlatformPage> = {
   jobber: {
-    title: 'AI for Jobber: connect ChatGPT and Claude',
+    title: 'Jobber custom features and AI: ChatGPT, Claude, API',
     description:
-      'Connect ChatGPT or Claude to Jobber. What Jobber’s official AI connector can and cannot do, and how I set it up around your business and build past its limits.',
+      'Custom features and AI for Jobber: QuickBooks match checks, lead intake that fills custom fields, and an assistant that goes past Jobber’s AI connector.',
     lead: 'Jobber already has an official connector for Claude and ChatGPT. I set it up around how you work, and build what it cannot do.',
     asks: [
       'Which requests came in this week that still have no quote?',
@@ -213,9 +213,9 @@ export const PLATFORM_PAGES: Record<Platform['id'], PlatformPage> = {
     ],
   },
   'housecall-pro': {
-    title: 'AI for Housecall Pro: connect ChatGPT and Claude',
+    title: 'Housecall Pro custom features and AI on its API',
     description:
-      'Connect ChatGPT or Claude to Housecall Pro. There is no official AI connector, and the API is MAX-plan only. Here is what that means and how I build the connection.',
+      'Custom features and AI for Housecall Pro on the MAX plan API: one search for everything, payroll exports, and reports checked against QuickBooks.',
     lead: 'Housecall Pro has no official AI connector. On the MAX plan, I build one for your account on its API.',
     asks: [
       'Which jobs are on the schedule for tomorrow, and who is on each?',
@@ -244,9 +244,9 @@ export const PLATFORM_PAGES: Record<Platform['id'], PlatformPage> = {
     ],
   },
   servicetitan: {
-    title: 'AI for ServiceTitan: connect ChatGPT and Claude',
+    title: 'ServiceTitan custom reports, automation and AI',
     description:
-      'Connect ChatGPT or Claude to ServiceTitan. It has no documented AI connector, so I build your company’s own app on ServiceTitan’s API.',
+      'Custom reports, accounting automation and AI for ServiceTitan, built as your company’s own app on its API. Independent, for The Works and Enterprise Plus.',
     lead: 'ServiceTitan has no documented AI connector. On The Works or Enterprise Plus, I build your company’s own app on its API.',
     asks: [
       'Which estimates from last week has nobody followed up on?',

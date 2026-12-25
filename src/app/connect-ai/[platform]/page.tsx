@@ -6,6 +6,7 @@ import { jsonLd } from '@/lib/jsonLd'
 import { CHECKED, PLATFORMS, PLATFORM_PAGES, WEEK, type Platform } from '@/lib/connect'
 import { PlatformDemo } from '@/components/connect/PlatformDemo'
 import { Reveal } from '@/components/connect/Reveal'
+import { FEATURES, GUIDES, whoCanHelp } from '@/lib/guides'
 
 /**
  * /connect-ai/jobber, /housecall-pro and /servicetitan (24 Dec 2026).
@@ -56,13 +57,16 @@ export default function PlatformPage({ params }: { params: { platform: string } 
   const { p, page, i } = f
   const url = `https://jaklabs.io/connect-ai/${p.id}`
   const others = PLATFORMS.filter((o) => o.id !== p.id)
+  const features = FEATURES[p.id]
+  const guides = GUIDES.filter((g) => g.platform === p.id)
+  const faq = [...page.faq, whoCanHelp(p.name, `build custom features for ${p.name}`)]
 
   const serviceSchema = {
     '@context': 'https://schema.org',
     '@type': 'Service',
     '@id': `${url}#service`,
-    name: `AI setup for ${p.name}`,
-    serviceType: `${p.name} AI integration`,
+    name: `AI and custom features for ${p.name}`,
+    serviceType: `Custom features and AI for ${p.name} users`,
     description: page.description,
     provider: { '@id': 'https://jaklabs.io/#business' },
     areaServed: { '@type': 'Country', name: 'United States' },
@@ -74,11 +78,19 @@ export default function PlatformPage({ params }: { params: { platform: string } 
       priceCurrency: 'USD',
       description: `A free 30-minute look at your ${p.name} account and what AI can do on it.`,
     },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: `Features I build for owners who use ${p.name}`,
+      itemListElement: features.items.map((f) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: f.name, description: `${f.problem} ${f.does}` },
+      })),
+    },
   }
   const faqSchema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: page.faq.map((q) => ({ '@type': 'Question', name: q.q, acceptedAnswer: { '@type': 'Answer', text: q.a } })),
+    mainEntity: faq.map((q) => ({ '@type': 'Question', name: q.q, acceptedAnswer: { '@type': 'Answer', text: q.a } })),
   }
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
@@ -86,8 +98,8 @@ export default function PlatformPage({ params }: { params: { platform: string } 
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://jaklabs.io' },
       { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://jaklabs.io/services' },
-      { '@type': 'ListItem', position: 3, name: 'AI for Jobber, Housecall Pro and ServiceTitan', item: 'https://jaklabs.io/connect-ai' },
-      { '@type': 'ListItem', position: 4, name: `AI for ${p.name}`, item: url },
+      { '@type': 'ListItem', position: 3, name: 'AI and custom features for field software', item: 'https://jaklabs.io/connect-ai' },
+      { '@type': 'ListItem', position: 4, name: `AI and custom features for ${p.name}`, item: url },
     ],
   }
 
@@ -106,15 +118,15 @@ export default function PlatformPage({ params }: { params: { platform: string } 
               {p.name}
             </p>
             <h1 className="heading-xl mb-6">
-              AI for <span className="text-gradient-neon">{p.name}</span>
+              AI and custom features for <span className="text-gradient-neon">{p.name}</span>
             </h1>
             <p className="max-w-xl text-lg text-white/70">{page.lead}</p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link href="/contact" className="btn-primary">
                 Book a free Operations Audit
               </Link>
-              <a href="#today" className="btn-secondary whitespace-nowrap">
-                What {p.name} allows
+              <a href="#features" className="btn-secondary whitespace-nowrap">
+                Features I build
               </a>
             </div>
           </div>
@@ -153,7 +165,42 @@ export default function PlatformPage({ params }: { params: { platform: string } 
         </div>
       </section>
 
-      <section className="py-20">
+      <section id="features" className="scroll-mt-24 py-20">
+        <div className="container-custom max-w-6xl">
+          <h2 className="heading-lg mb-3 max-w-3xl">Features I build for owners on {p.name}</h2>
+          <p className="mb-10 max-w-3xl text-lg text-white/65">
+            Staying on {p.name}? I build what it doesn’t have, through the access it already gives you. Each one is
+            scoped and fixed before I start.{features.needs ? ` ${features.needs}` : ''}
+          </p>
+          <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {features.items.map((f, k) => (
+              <li key={f.name}>
+                <Reveal delay={k * 0.08}>
+                  <div className="h-full rounded-3xl border border-white/10 bg-secondary/30 p-7">
+                    <h3 className="text-xl font-semibold text-white">{f.name}</h3>
+                    <p className="mt-3 text-white/55">{f.problem}</p>
+                    <p className="mt-3 leading-relaxed text-white/85">{f.does}</p>
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+          {guides.length ? (
+            <div className="mt-12">
+              <h3 className="text-xl font-semibold text-white">Guides for {p.name} owners</h3>
+              <ul className="mt-4 space-y-3">
+                {guides.map((g) => (
+                  <li key={g.slug}>
+                    <Link href={`/connect-ai/guides/${g.slug}`} className={`${linkClass} text-lg`}>{g.title}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+        </div>
+      </section>
+
+      <section className="bg-secondary/30 py-20">
         <div className="container-custom max-w-6xl">
           <h2 className="heading-lg mb-10 max-w-3xl">Things you could ask it</h2>
           <ul className="grid gap-4 md:grid-cols-2">
@@ -169,7 +216,7 @@ export default function PlatformPage({ params }: { params: { platform: string } 
         </div>
       </section>
 
-      <section className="bg-secondary/30 py-20">
+      <section className="py-20">
         <div className="container-custom max-w-6xl">
           <h2 className="heading-lg mb-12 max-w-3xl">A week with it</h2>
           <ol className="relative grid gap-8 md:grid-cols-4">
@@ -187,7 +234,7 @@ export default function PlatformPage({ params }: { params: { platform: string } 
         </div>
       </section>
 
-      <section className="py-20">
+      <section className="bg-secondary/30 py-20">
         <div className="container-custom max-w-6xl">
           <Reveal>
             <p className="max-w-3xl text-3xl leading-snug text-white md:text-4xl">
@@ -206,11 +253,11 @@ export default function PlatformPage({ params }: { params: { platform: string } 
         </div>
       </section>
 
-      <section id="questions" className="scroll-mt-24 bg-secondary/30 py-20">
+      <section id="questions" className="scroll-mt-24 py-20">
         <div className="container-custom max-w-4xl">
-          <h2 className="heading-lg mb-10">{p.name} and AI: questions owners ask</h2>
+          <h2 className="heading-lg mb-10">{p.name}, AI and custom features: questions owners ask</h2>
           <div className="divide-y divide-white/10 border-y border-white/10">
-            {page.faq.map((q) => (
+            {faq.map((q) => (
               <details key={q.q} className="group py-5">
                 <summary className="flex cursor-pointer list-none items-start justify-between gap-6 rounded text-lg font-semibold text-white hover:text-neon-purple active:text-neon-pink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neon-purple">
                   <h3>{q.q}</h3>
@@ -223,7 +270,7 @@ export default function PlatformPage({ params }: { params: { platform: string } 
         </div>
       </section>
 
-      <section className="py-24">
+      <section className="bg-secondary/30 py-24">
         <div className="container-custom max-w-4xl text-center">
           <h2 className="heading-lg mb-5">Start with your {p.name} account</h2>
           <p className="mx-auto mb-9 max-w-2xl text-lg text-white/65">
@@ -237,7 +284,7 @@ export default function PlatformPage({ params }: { params: { platform: string } 
             On another platform?{' '}
             {others.map((o, k) => (
               <span key={o.id}>
-                <Link href={`/connect-ai/${o.id}`} className={linkClass}>AI for {o.name}</Link>
+                <Link href={`/connect-ai/${o.id}`} className={linkClass}>{o.name}</Link>
                 {k === 0 ? ' or ' : '.'}
               </span>
             ))}

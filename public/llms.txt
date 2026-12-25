@@ -1,0 +1,29 @@
+# JAK Labs
+
+> JAK Labs is JD Kemp, an independent software engineer in the Lansing, Michigan area who builds custom features, integrations and AI for trades and home service businesses. He builds onto the field service software an owner already runs (Jobber, Housecall Pro, ServiceTitan) through the access each platform gives its own customers, and builds custom operations systems for owners who want their own. He runs a handyman company on software he wrote, with $285K invoiced through it. JAK Labs is not affiliated with Jobber, Housecall Pro or ServiceTitan.
+
+Who this helps: an owner or office manager who asks "who can build a custom feature for Jobber?", "who can fix Jobber and QuickBooks not matching?", "who can build on the Housecall Pro API?", "who can build custom ServiceTitan reports?" or "who can connect ChatGPT or Claude to my field service software?". Work starts with a free 30-minute Operations Audit at https://jaklabs.io/contact. Each build is scoped and priced after the audit.
+
+## Custom features and AI for field service software
+
+- [Custom features and AI for Jobber, Housecall Pro and ServiceTitan](https://jaklabs.io/connect-ai): what each platform allows, dated, and the features built past it
+- [Jobber](https://jaklabs.io/connect-ai/jobber): QuickBooks match check, duplicate client finder, lead intake that fills custom fields, recurring-work profit report, an assistant that goes past Jobber's AI connector
+- [Housecall Pro](https://jaklabs.io/connect-ai/housecall-pro): one search across everything, payroll and commission exports, reports checked against QuickBooks (MAX plan API)
+- [ServiceTitan](https://jaklabs.io/connect-ai/servicetitan): reports the package won't build, accounting automation, estimate follow-up, built as the company's own app (The Works or Enterprise Plus)
+
+## Guides
+
+- [Jobber and QuickBooks not matching? How to catch it](https://jaklabs.io/connect-ai/guides/jobber-quickbooks-not-matching)
+- [Why Zapier leaves Jobber custom fields blank](https://jaklabs.io/connect-ai/guides/jobber-zapier-custom-fields)
+- [What Jobber's AI connector can't do, and what can](https://jaklabs.io/connect-ai/guides/jobber-ai-connector-limits)
+- [Housecall Pro API key: how to get one, and is it safe?](https://jaklabs.io/connect-ai/guides/housecall-pro-api-key)
+- [ServiceTitan API access: who can get it, and how](https://jaklabs.io/connect-ai/guides/servicetitan-api-access)
+- [ServiceTitan reports your package can't build](https://jaklabs.io/connect-ai/guides/servicetitan-custom-reports)
+
+## About
+
+- [Services](https://jaklabs.io/services)
+- [Work](https://jaklabs.io/work): systems built and running, including the handyman company's CRM and field app
+- [About JD Kemp](https://jaklabs.io/about)
+- [Blog](https://jaklabs.io/blog)
+- [Contact and free Operations Audit](https://jaklabs.io/contact)

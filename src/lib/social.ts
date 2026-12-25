@@ -92,6 +92,32 @@ export const CARDS = {
     '/images/og-connect-ai-servicetitan.png',
     'AI for ServiceTitan — A custom AI app for your ServiceTitan account.',
   ],
+  // Guides, rendered 25 Dec 2026 with build() from marketing/scripts/make-page-cards.py
+  // (imported, not edited: another session's repo).
+  'connect-ai-guide-jobber-quickbooks-not-matching': [
+    '/images/og-connect-ai-guide-jobber-quickbooks-not-matching.png',
+    'jobber and quickbooks — Not matching? Catch the differences before month end.',
+  ],
+  'connect-ai-guide-jobber-zapier-custom-fields': [
+    '/images/og-connect-ai-guide-jobber-zapier-custom-fields.png',
+    'custom fields, filled — Why Zapier leaves them blank, and how leads land complete.',
+  ],
+  'connect-ai-guide-jobber-ai-connector-limits': [
+    '/images/og-connect-ai-guide-jobber-ai-connector-limits.png',
+    'past the connector — What Jobber’s AI connector can’t do, and what a private app can.',
+  ],
+  'connect-ai-guide-housecall-pro-api-key': [
+    '/images/og-connect-ai-guide-housecall-pro-api-key.png',
+    'your api key — Housecall Pro on MAX: how to get one, and hand it over safely.',
+  ],
+  'connect-ai-guide-servicetitan-api-access': [
+    '/images/og-connect-ai-guide-servicetitan-api-access.png',
+    'servicetitan api access — The Works, your own app, and the rules that shape it.',
+  ],
+  'connect-ai-guide-servicetitan-custom-reports': [
+    '/images/og-connect-ai-guide-servicetitan-custom-reports.png',
+    'reports, live — ServiceTitan reports your package can’t build, within its rules.',
+  ],
   jakstack: [
     '/images/og-jakstack.png',
     'My checks lied to me — So I build tools that catch a check lying. Released one at a time.',
@@ -284,4 +310,21 @@ export function social(name: CardName, og: OpenGraph): Pick<Metadata, 'openGraph
       images: [url],
     },
   }
+}
+
+
+/**
+ * The card for one guide under /connect-ai/guides. THROWS rather than falling
+ * back, like `industryCard`: a guide added to guides.ts without a card fails the
+ * build instead of shipping another page's card.
+ */
+export function guideCard(slug: string): CardName {
+  const key = `connect-ai-guide-${slug}`
+  if (!(key in CARDS)) {
+    throw new Error(
+      `No social card for guide "${slug}". Render og-${key}.png with build() from ` +
+      `marketing/scripts/make-page-cards.py into public/images, and add '${key}' to CARDS here.`,
+    )
+  }
+  return key as CardName
 }

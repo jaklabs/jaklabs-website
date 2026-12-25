@@ -153,7 +153,11 @@ export default function RootLayout({
                 { '@type': 'City', name: 'Detroit' },
               ],
               knowsAbout: ['operations software', 'CRM', 'job scheduling', 'invoicing',
-                           'small business automation', 'AWS', 'React'],
+                           'small business automation', 'AWS', 'React',
+                           'Jobber API', 'Housecall Pro API', 'ServiceTitan API',
+                           'QuickBooks Online reconciliation', 'field service management software',
+                           'custom integrations for field service software',
+                           'connecting ChatGPT and Claude to business software'],
               makesOffer: [
                 {
                   '@type': 'Offer',
@@ -161,6 +165,14 @@ export default function RootLayout({
                   price: '0',
                   priceCurrency: 'USD',
                   description: 'A free 30-minute review of your site and your process.',
+                },
+                {
+                  '@type': 'Offer',
+                  itemOffered: {
+                    '@type': 'Service',
+                    name: 'Custom features and AI for Jobber, Housecall Pro and ServiceTitan',
+                    url: 'https://jaklabs.io/connect-ai',
+                  },
                 },
                 {
                   '@type': 'Offer',

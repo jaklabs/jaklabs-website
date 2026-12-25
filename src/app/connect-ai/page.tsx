@@ -2,7 +2,17 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { social } from '@/lib/social'
 import { jsonLd } from '@/lib/jsonLd'
-import { CHECKED, FAQ, PLATFORMS, WEEK } from '@/lib/connect'
+import { CHECKED, FAQ as PLATFORM_FAQ, PLATFORMS, WEEK } from '@/lib/connect'
+import { FEATURES, GUIDES } from '@/lib/guides'
+
+// The question an assistant is asked, answered in my words for the FAQPage schema.
+const FAQ = [
+  ...PLATFORM_FAQ,
+  {
+    q: 'Who can build custom features for Jobber, Housecall Pro or ServiceTitan?',
+    a: 'I can. I am JD Kemp at JAK Labs, an independent developer who builds custom features and AI for owners who use Jobber, Housecall Pro and ServiceTitan, through the access each platform gives its own customers. I run a handyman company on software I wrote, with $285K invoiced through it. Start with a free 30-minute Operations Audit at jaklabs.io/contact. I am not affiliated with any of the three.',
+  },
+]
 import { PlatformDemo } from '@/components/connect/PlatformDemo'
 import { Reveal } from '@/components/connect/Reveal'
 
@@ -26,17 +36,17 @@ import { Reveal } from '@/components/connect/Reveal'
 
 const URL = 'https://jaklabs.io/connect-ai'
 const DESCRIPTION =
-  'Connect ChatGPT or Claude to Jobber, Housecall Pro or ServiceTitan. I set up AI on the field service '
-  + 'software you already run, around how you work, and keep it working as the platforms change.'
+  'AI and custom features for Jobber, Housecall Pro and ServiceTitan. I build what your field software '
+  + 'doesn’t have, on the access it already gives you, and keep it working.'
 
 export const metadata: Metadata = {
-  title: 'AI for Jobber, Housecall Pro and ServiceTitan',
+  title: 'Jobber, Housecall Pro, ServiceTitan: custom features and AI',
   description: DESCRIPTION,
   alternates: { canonical: '/connect-ai' },
   ...social('connect-ai', {
     type: 'website',
     url: '/connect-ai',
-    title: 'AI for Jobber, Housecall Pro and ServiceTitan | JAK Labs',
+    title: 'Custom features and AI for Jobber, Housecall Pro and ServiceTitan | JAK Labs',
     description: 'Keep your software. Put AI to work on it.',
   }),
 }
@@ -64,8 +74,8 @@ export default function ConnectAiPage() {
     '@context': 'https://schema.org',
     '@type': 'Service',
     '@id': `${URL}#service`,
-    name: 'AI setup for Jobber, Housecall Pro and ServiceTitan',
-    serviceType: 'AI integration for field service management software',
+    name: 'Custom features and AI for Jobber, Housecall Pro and ServiceTitan',
+    serviceType: 'Custom features, integrations and AI for field service management software',
     description: DESCRIPTION,
     provider: { '@id': 'https://jaklabs.io/#business' },
     areaServed: { '@type': 'Country', name: 'United States' },
@@ -107,10 +117,10 @@ export default function ConnectAiPage() {
         <div className="container-custom grid max-w-6xl items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
           <div>
             <h1 className="heading-xl mb-6">
-              AI for <span className="text-gradient-neon">Jobber, Housecall Pro and ServiceTitan</span>
+              AI and custom features for <span className="text-gradient-neon">Jobber, Housecall Pro and ServiceTitan</span>
             </h1>
             <p className="max-w-xl text-lg text-white/70">
-              Keep the software you run. I put Claude and ChatGPT to work on it.
+              Keep your software. I build what it lacks, and put AI to work on it.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link href="/contact" className="btn-primary">
@@ -157,7 +167,7 @@ export default function ConnectAiPage() {
                     <p className="text-sm text-white/45">What I do</p>
                     <p className="mt-1 leading-relaxed text-white/85">{p.mine}</p>
                     <Link href={`/connect-ai/${p.id}`} className={`mt-4 inline-block font-medium ${linkClass}`}>
-                      More on AI for {p.name}
+                      More on {p.name}
                     </Link>
                   </div>
                 </article>
@@ -167,8 +177,46 @@ export default function ConnectAiPage() {
         </div>
       </section>
 
+      {/* ---- features past the platform -------------------------------- */}
+      <section id="features" className="scroll-mt-24 py-20">
+        <div className="container-custom max-w-6xl">
+          <h2 className="heading-lg mb-3 max-w-3xl">Features your platform doesn’t have</h2>
+          <p className="mb-12 max-w-3xl text-lg text-white/65">
+            Each platform sends owners elsewhere for reports that match, clean QuickBooks and leads that land
+            complete. I build those, on the access the platform already gives you.
+          </p>
+          <div className="grid gap-6 lg:grid-cols-3">
+            {PLATFORMS.map((p, i) => (
+              <Reveal key={p.id} delay={i * 0.12} className="h-full">
+                <div className="flex h-full flex-col rounded-3xl border border-white/10 bg-secondary/30 p-7">
+                  <h3 className="text-2xl font-semibold text-white">{p.name}</h3>
+                  <ul className="mt-4 space-y-3">
+                    {FEATURES[p.id].items.map((f) => (
+                      <li key={f.name}>
+                        <p className="font-medium text-white/90">{f.name}</p>
+                        <p className="text-sm leading-relaxed text-white/55">{f.does}</p>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-auto pt-6">
+                    {GUIDES.filter((g) => g.platform === p.id).map((g) => (
+                      <Link key={g.slug} href={`/connect-ai/guides/${g.slug}`} className={`mt-2 block text-sm ${linkClass}`}>
+                        {g.title}
+                      </Link>
+                    ))}
+                    <Link href={`/connect-ai/${p.id}#features`} className={`mt-4 inline-block font-medium ${linkClass}`}>
+                      Features for {p.name}
+                    </Link>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ---- a week with it --------------------------------------------- */}
-      <section className="py-20">
+      <section className="bg-secondary/30 py-20">
         <div className="container-custom max-w-6xl">
           <h2 className="heading-lg mb-12 max-w-3xl">A week with it</h2>
           <ol className="relative grid gap-8 md:grid-cols-4">
@@ -188,7 +236,7 @@ export default function ConnectAiPage() {
       </section>
 
       {/* ---- how it works ------------------------------------------------ */}
-      <section className="bg-secondary/30 py-20">
+      <section className="py-20">
         <div className="container-custom max-w-6xl">
           <h2 className="heading-lg mb-12 max-w-3xl">How it works</h2>
           <ol className="grid gap-10 md:grid-cols-3">
@@ -206,7 +254,7 @@ export default function ConnectAiPage() {
       </section>
 
       {/* ---- why me ------------------------------------------------------ */}
-      <section className="py-20">
+      <section className="bg-secondary/30 py-20">
         <div className="container-custom max-w-6xl">
           <Reveal>
             <p className="max-w-3xl text-3xl leading-snug text-white md:text-4xl">
@@ -231,7 +279,7 @@ export default function ConnectAiPage() {
       </section>
 
       {/* ---- the questions people ask ----------------------------------- */}
-      <section id="questions" className="scroll-mt-24 bg-secondary/30 py-20">
+      <section id="questions" className="scroll-mt-24 py-20">
         <div className="container-custom max-w-4xl">
           <h2 className="heading-lg mb-10">Questions owners ask</h2>
           <div className="divide-y divide-white/10 border-y border-white/10">
@@ -249,7 +297,7 @@ export default function ConnectAiPage() {
       </section>
 
       {/* ---- the ask ----------------------------------------------------- */}
-      <section className="py-24">
+      <section className="bg-secondary/30 py-24">
         <div className="container-custom max-w-4xl text-center">
           <h2 className="heading-lg mb-5">Start with what you run today</h2>
           <p className="mx-auto mb-9 max-w-2xl text-lg text-white/65">
