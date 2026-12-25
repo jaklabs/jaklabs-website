@@ -198,6 +198,10 @@ export default function PlatformPage({ params }: { params: { platform: string } 
               So I build for the office and the truck, not for a demo.{' '}
               <Link href="/work" className={linkClass}>See the work</Link>
             </p>
+            <p className="mt-4 max-w-3xl text-lg text-white/65">
+              Thinking of building your own instead?{' '}
+              <Link href="/blog/build-your-own-crm-then-keep-building" className={linkClass}>Read this first</Link>
+            </p>
           </Reveal>
         </div>
       </section>
