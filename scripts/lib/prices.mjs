@@ -61,3 +61,24 @@ export function pricesFromSource(root = '.') {
  *  knows only one spelling passes on the other. */
 export const spellings = (price) =>
     [price, price.replace(/–/g, '&#x2013;'), price.replace(/–/g, '&ndash;')]
+
+// ── THE PUBLISHED SIX (JD, 2026-12-25) ─────────────────────────────────────
+// The managed-AI plans are the one exception to "no price reaches a visitor".
+// They live in their own file so nothing that imports them can reach
+// pricing.ts. Read with the same no-silent-pass rule as above: fewer than the
+// floor means the file changed shape, and that is a failure, not a pass.
+export const PUBLISHED_SOURCE = join('src', 'lib', 'published-prices.ts')
+export const PUBLISHED_FLOOR = 6
+
+/** Every published amount, as "$2,500". */
+export function publishedFromSource(root = '.') {
+    const src = readFileSync(join(root, PUBLISHED_SOURCE), 'utf8')
+    const out = new Set()
+    for (const m of src.matchAll(/\bamount:\s*(\d+)\b/g)) out.add(`$${Number(m[1]).toLocaleString('en-US')}`)
+    if (out.size < PUBLISHED_FLOOR) {
+        console.error(`\n  FAILED: found ${out.size} published amount(s) in ${PUBLISHED_SOURCE}, expected at least ${PUBLISHED_FLOOR}.`)
+        console.error('  The file changed shape; fix publishedFromSource() in scripts/lib/prices.mjs.\n')
+        process.exit(1)
+    }
+    return [...out]
+}

@@ -41,7 +41,7 @@
 
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
-import { pricesFromSource, spellings, SOURCE_OF_TRUTH } from './lib/prices.mjs'
+import { pricesFromSource, publishedFromSource, spellings, SOURCE_OF_TRUTH, PUBLISHED_SOURCE } from './lib/prices.mjs'
 
 const APP = '.next/server/app'
 const CHUNKS = '.next/static/chunks'
@@ -62,7 +62,18 @@ function walk(dir, exts, out = []) {
     return out
 }
 
-const PRICES = pricesFromSource()
+const PUBLISHED = publishedFromSource()
+// ⚠️ THE ONE CARVE-OUT, AND HOW NARROW IT IS (JD, 2026-12-25: "publish the
+// prices, option 1"). The managed-AI figures may appear on /managed-ai and
+// nowhere else. A published figure is ALSO searched for everywhere, because
+// three of them ($2,500, $5,000 is not, $7,500) collide with unpublished
+// quotes in pricing.ts, and "$2,500" on /services would be the unpublished
+// AI Reliability Audit price whatever the author meant. A chunk is never
+// allowed: the page is a server component, so a figure in client JS means
+// price data reached the browser bundle.
+const isManagedAi = (f) => /[/\\]managed-ai(\.(html|rsc|body)|[/\\]|$)/.test(f)
+const PRICES = [...new Set([...pricesFromSource(), ...PUBLISHED])]
+const allowed = (h) => h.label === 'page' && isManagedAi(h.file) && PUBLISHED.includes(h.price)
 
 const hits = []
 let scanned = 0
@@ -82,7 +93,7 @@ for (const [label, dir, exts] of [
     }
 }
 
-console.log(`\n  ${PRICES.length} price(s) from ${SOURCE_OF_TRUTH}, ${scanned} build artifact(s) scanned\n`)
+console.log(`\n  ${PRICES.length} price(s) from ${SOURCE_OF_TRUTH} + ${PUBLISHED_SOURCE}, ${scanned} build artifact(s) scanned\n`)
 
 // ⚠️ THE BLOG IS SPLIT OUT, AND IT IS A CARVE-OUT, NOT AN EXEMPTION.
 //
@@ -111,7 +122,8 @@ console.log(`\n  ${PRICES.length} price(s) from ${SOURCE_OF_TRUTH}, ${scanned} b
 // direct write to that table is a route that has been refused, and rightly.
 const isCms = (f) => /[/\\]blog([/\\.]|$)/.test(f)
 
-const covered = hits.filter((h) => h.label === 'chunk' || !isCms(h.file))
+const allowedHits = hits.filter(allowed)
+const covered = hits.filter((h) => !allowed(h) && (h.label === 'chunk' || !isCms(h.file)))
 const cms = hits.filter((h) => h.label !== 'chunk' && isCms(h.file))
 
 const BLOG_BASELINE = 2   // measured 2026-12-13 after the CMS pass: the code-sample
@@ -151,6 +163,17 @@ if (cmsRoutes.size > BLOG_BASELINE) {
     console.error('  or move the baseline down — never up — once the debt is paid.\n')
 }
 
-if (covered.length || cmsRoutes.size > BLOG_BASELINE) process.exit(1)
+// The carve-out must be seen to be USED: if /managed-ai stops carrying its
+// prices (route renamed, figures moved into a client chunk), a pass here would
+// say nothing about the page JD asked to publish. Fleet rule 5.
+const shown = new Set(allowedHits.map((h) => h.price))
+const notShown = PUBLISHED.filter((p) => !shown.has(p))
+if (notShown.length) {
+    console.error(`  FAIL  /managed-ai does not show ${notShown.join(', ')} from ${PUBLISHED_SOURCE}.`)
+    console.error('  JD chose to publish these (2026-12-25). Either the page stopped rendering')
+    console.error('  them or the route moved; the carve-out is keyed on /managed-ai.\n')
+}
+
+if (covered.length || cmsRoutes.size > BLOG_BASELINE || notShown.length) process.exit(1)
 
 console.log('  PASS  no published price reaches a visitor from this repo\n')

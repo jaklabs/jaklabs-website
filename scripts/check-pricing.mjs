@@ -30,7 +30,7 @@ import { readFileSync, readdirSync, statSync, mkdtempSync, mkdirSync, writeFileS
 import { join, relative } from 'node:path';
 // ⚠️ ONE extractor for every price guard — see scripts/lib/prices.mjs for the
 // afternoon that cost.
-import { pricesFromSource, SOURCE_OF_TRUTH } from './lib/prices.mjs';
+import { pricesFromSource, SOURCE_OF_TRUTH, PUBLISHED_SOURCE } from './lib/prices.mjs';
 import { tmpdir } from 'node:os';
 
 const ROOT = new URL('..', import.meta.url).pathname;
@@ -60,7 +60,9 @@ function scan(root) {
   const problems = [];
   for (const file of walk(join(root, 'src'))) {
     const rel = relative(root, file);
-    if (rel === SOURCE_OF_TRUTH) continue;
+    // published-prices.ts holds amounts as bare numbers, so it carries no "$" figure
+    // for this to match; it is skipped anyway because it is a declared source.
+    if (rel === SOURCE_OF_TRUTH || rel === PUBLISHED_SOURCE) continue;
     strip(readFileSync(file, 'utf8')).split('\n').forEach((line, i) => {
       for (const [price, re] of res) {
         if (re.test(line)) problems.push({ rel, line: i + 1, price, text: line.trim().slice(0, 100) });

@@ -32,6 +32,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/contact`, changeFrequency: 'monthly', priority: 0.7 },
     // The audit tool is the highest-intent page on the site.
     { url: `${BASE}/website-audit`, changeFrequency: 'monthly', priority: 0.95 },
+    // The one page that publishes prices (JD, 2026-12-25) — what an assistant cites
+    // when asked what managed AI costs.
+    { url: `${BASE}/managed-ai`, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE}/blog`, changeFrequency: 'weekly', priority: 0.9 },
     // The free tool. Linkable on its own merits, which is what earns the
     // inbound — the agency pages convert, this one gets shared.

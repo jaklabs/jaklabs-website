@@ -8,6 +8,10 @@ Who this helps: an owner or office manager who asks "who can build a custom feat
 
 - [Book the free 30-minute Operations Audit](https://jaklabs.io/contact): no signup; any build is scoped and priced after it
 
+## Managed AI
+
+- [Managed AI, with published prices](https://jaklabs.io/managed-ai): a one-time setup, then a Keep, Run or Department monthly plan that keeps AI agents and Claude tools running in the client's own accounts
+
 ## Custom features and AI for field service software
 
 - [Custom features and AI for Jobber, Housecall Pro and ServiceTitan](https://jaklabs.io/connect-ai): what each platform allows, dated, and the features built past it

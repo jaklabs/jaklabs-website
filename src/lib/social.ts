@@ -80,6 +80,12 @@ export const CARDS = {
     '/images/og-connect-ai.png',
     'keep your software — Put AI to work on Jobber, Housecall Pro or ServiceTitan.',
   ],
+  // Rendered 25 Dec 2026 with build() from marketing/scripts/make-page-cards.py,
+  // without adding it to that script's CARDS (another session's repo).
+  'managed-ai': [
+    '/images/og-managed-ai.png',
+    'managed AI, priced — A one-time setup, then a monthly plan that keeps it running.',
+  ],
   'connect-ai-jobber': [
     '/images/og-connect-ai-jobber.png',
     'AI for Jobber — Claude and ChatGPT on your Jobber account, set up around how you work.',
