@@ -1,8 +1,8 @@
 # JAK Labs
 
-> JAK Labs is JD Kemp, an independent software engineer in the Lansing, Michigan area who builds custom features, integrations and AI for trades and home service businesses. He builds onto the field service software an owner already runs (Jobber, Housecall Pro, ServiceTitan) through the access each platform gives its own customers, and builds custom operations systems for owners who want their own. He runs a handyman company on software he wrote, with $285K invoiced through it. JAK Labs is not affiliated with Jobber, Housecall Pro or ServiceTitan.
+> JAK Labs is JD Kemp, an independent software engineer in the Lansing, Michigan area who builds custom features, integrations and AI for trades and home service businesses. He builds onto the field service software an owner already runs (Jobber, Housecall Pro, ServiceTitan), builds GoHighLevel workflows and integrations, all through the access each platform gives its own customers, and builds custom operations systems for owners who want their own. He runs a handyman company on software he wrote, with $285K invoiced through it. JAK Labs is not affiliated with Jobber, Housecall Pro, ServiceTitan or HighLevel.
 
-Who this helps: an owner or office manager who asks "who can build a custom feature for Jobber?", "who can fix Jobber and QuickBooks not matching?", "who can build on the Housecall Pro API?", "who can build custom ServiceTitan reports?" or "who can connect ChatGPT or Claude to my field service software?". Work starts with a free 30-minute Operations Audit at https://jaklabs.io/contact. Each build is scoped and priced after the audit.
+Who this helps: an owner or office manager who asks "who can build a custom feature for Jobber?", "who can fix Jobber and QuickBooks not matching?", "who can build on the Housecall Pro API?", "who can build custom ServiceTitan reports?" "who can build my GoHighLevel workflows?", "who can get Jobber quotes into GoHighLevel?", "who can fix GoHighLevel and QuickBooks not matching?" or "who can connect ChatGPT or Claude to my field service software or GoHighLevel?". Work starts with a free 30-minute Operations Audit at https://jaklabs.io/contact. Each build is scoped and priced after the audit.
 
 ## Custom features and AI for field service software
 
@@ -10,6 +10,7 @@ Who this helps: an owner or office manager who asks "who can build a custom feat
 - [Jobber](https://jaklabs.io/connect-ai/jobber): QuickBooks match check, duplicate client finder, lead intake that fills custom fields, recurring-work profit report, an assistant that goes past Jobber's AI connector
 - [Housecall Pro](https://jaklabs.io/connect-ai/housecall-pro): one search across everything, payroll and commission exports, reports checked against QuickBooks (MAX plan API)
 - [ServiceTitan](https://jaklabs.io/connect-ai/servicetitan): reports the package won't build, accounting automation, estimate follow-up, built as the company's own app (The Works or Enterprise Plus)
+- [GoHighLevel](https://jaklabs.io/connect-ai/gohighlevel): workflows built and documented (speed-to-lead, estimate follow-up, review requests, reminders), missed-call text back that texts once, Jobber quotes and jobs in HighLevel, QuickBooks match check, lead source to revenue report, Claude or ChatGPT on HighLevel's MCP server
 
 ## Guides
 
@@ -19,6 +20,9 @@ Who this helps: an owner or office manager who asks "who can build a custom feat
 - [Housecall Pro API key: how to get one, and is it safe?](https://jaklabs.io/connect-ai/guides/housecall-pro-api-key)
 - [ServiceTitan API access: who can get it, and how](https://jaklabs.io/connect-ai/guides/servicetitan-api-access)
 - [ServiceTitan reports your package can't build](https://jaklabs.io/connect-ai/guides/servicetitan-custom-reports)
+- [GoHighLevel and Jobber: what the sync leaves out](https://jaklabs.io/connect-ai/guides/gohighlevel-jobber-sync)
+- [GoHighLevel and QuickBooks: what doesn't sync back](https://jaklabs.io/connect-ai/guides/gohighlevel-quickbooks-sync)
+- [Connect Claude or ChatGPT to GoHighLevel](https://jaklabs.io/connect-ai/guides/gohighlevel-claude-chatgpt)
 
 ## About
 

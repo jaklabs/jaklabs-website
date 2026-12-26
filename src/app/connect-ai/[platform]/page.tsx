@@ -9,12 +9,12 @@ import { Reveal } from '@/components/connect/Reveal'
 import { FEATURES, GUIDES, whoCanHelp } from '@/lib/guides'
 
 /**
- * /connect-ai/jobber, /housecall-pro and /servicetitan (24 Dec 2026).
+ * /connect-ai/jobber, /housecall-pro, /servicetitan (24 Dec 2026) and /gohighlevel (25 Dec 2026).
  *
  * One page per platform because that is how owners search: "Jobber ChatGPT",
  * "Housecall Pro API", "ServiceTitan AI". Each page leads with what THAT
  * platform allows today, answers its own questions in an FAQ, and links back to
- * /connect-ai and across to the other two.
+ * /connect-ai and across to the others.
  *
  * ⚠️ Every fact comes from src/lib/connect.ts, dated, so this page, the hub and
  * the structured data cannot disagree. ⚠️ No prices. ⚠️ Never imply a partnership.
@@ -65,7 +65,7 @@ export default function PlatformPage({ params }: { params: { platform: string } 
     '@context': 'https://schema.org',
     '@type': 'Service',
     '@id': `${url}#service`,
-    name: `AI and custom features for ${p.name}`,
+    name: `${page.heading ?? 'AI and custom features for'} ${p.name}`,
     serviceType: `Custom features and AI for ${p.name} users`,
     description: page.description,
     provider: { '@id': 'https://jaklabs.io/#business' },
@@ -99,7 +99,7 @@ export default function PlatformPage({ params }: { params: { platform: string } 
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://jaklabs.io' },
       { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://jaklabs.io/services' },
       { '@type': 'ListItem', position: 3, name: 'AI and custom features for field software', item: 'https://jaklabs.io/connect-ai' },
-      { '@type': 'ListItem', position: 4, name: `AI and custom features for ${p.name}`, item: url },
+      { '@type': 'ListItem', position: 4, name: `${page.heading ?? 'AI and custom features for'} ${p.name}`, item: url },
     ],
   }
 
@@ -118,7 +118,7 @@ export default function PlatformPage({ params }: { params: { platform: string } 
               {p.name}
             </p>
             <h1 className="heading-xl mb-6">
-              AI and custom features for <span className="text-gradient-neon">{p.name}</span>
+              {page.heading ?? 'AI and custom features for'} <span className="text-gradient-neon">{p.name}</span>
             </h1>
             <p className="max-w-xl text-lg text-white/70">{page.lead}</p>
             <div className="mt-8 flex flex-wrap gap-4">
@@ -285,7 +285,7 @@ export default function PlatformPage({ params }: { params: { platform: string } 
             {others.map((o, k) => (
               <span key={o.id}>
                 <Link href={`/connect-ai/${o.id}`} className={linkClass}>{o.name}</Link>
-                {k === 0 ? ' or ' : '.'}
+                {k === others.length - 1 ? '.' : k === others.length - 2 ? ' or ' : ', '}
               </span>
             ))}
           </p>

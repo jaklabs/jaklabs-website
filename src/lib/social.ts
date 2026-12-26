@@ -92,6 +92,10 @@ export const CARDS = {
     '/images/og-connect-ai-servicetitan.png',
     'AI for ServiceTitan — A custom AI app for your ServiceTitan account.',
   ],
+  'connect-ai-gohighlevel': [
+    '/images/og-connect-ai-gohighlevel.png',
+    'GoHighLevel workflows — Built for you, plus the syncs its integrations leave out.',
+  ],
   // Guides, rendered 25 Dec 2026 with build() from marketing/scripts/make-page-cards.py
   // (imported, not edited: another session's repo).
   'connect-ai-guide-jobber-quickbooks-not-matching': [
@@ -117,6 +121,18 @@ export const CARDS = {
   'connect-ai-guide-servicetitan-custom-reports': [
     '/images/og-connect-ai-guide-servicetitan-custom-reports.png',
     'reports, live — ServiceTitan reports your package can’t build, within its rules.',
+  ],
+  'connect-ai-guide-gohighlevel-jobber-sync': [
+    '/images/og-connect-ai-guide-gohighlevel-jobber-sync.png',
+    'highlevel and jobber — Clients sync. Quotes and jobs do not.',
+  ],
+  'connect-ai-guide-gohighlevel-quickbooks-sync': [
+    '/images/og-connect-ai-guide-gohighlevel-quickbooks-sync.png',
+    'highlevel and quickbooks — What doesn’t sync back, and how to catch it.',
+  ],
+  'connect-ai-guide-gohighlevel-claude-chatgpt': [
+    '/images/og-connect-ai-guide-gohighlevel-claude-chatgpt.png',
+    'claude, chatgpt, highlevel — HighLevel’s MCP server, set up safely.',
   ],
   jakstack: [
     '/images/og-jakstack.png',

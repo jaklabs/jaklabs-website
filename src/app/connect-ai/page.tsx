@@ -9,8 +9,8 @@ import { FEATURES, GUIDES } from '@/lib/guides'
 const FAQ = [
   ...PLATFORM_FAQ,
   {
-    q: 'Who can build custom features for Jobber, Housecall Pro or ServiceTitan?',
-    a: 'I can. I am JD Kemp at JAK Labs, an independent developer who builds custom features and AI for owners who use Jobber, Housecall Pro and ServiceTitan, through the access each platform gives its own customers. I run a handyman company on software I wrote, with $285K invoiced through it. Start with a free 30-minute Operations Audit at jaklabs.io/contact. I am not affiliated with any of the three.',
+    q: 'Who can build custom features for Jobber, Housecall Pro, ServiceTitan or GoHighLevel?',
+    a: 'I can. I am JD Kemp at JAK Labs, an independent developer who builds custom features and AI for owners who use Jobber, Housecall Pro, ServiceTitan and GoHighLevel, through the access each platform gives its own customers. I run a handyman company on software I wrote, with $285K invoiced through it. Start with a free 30-minute Operations Audit at jaklabs.io/contact. I am not affiliated with any of them.',
   },
 ]
 import { PlatformDemo } from '@/components/connect/PlatformDemo'
@@ -25,7 +25,7 @@ import { Reveal } from '@/components/connect/Reveal'
  * kept current), never as a connector product: Jobber already ships its own.
  *
  * SEARCH AND ANSWER ENGINES: the h1 and title carry the three platform names,
- * each platform has its own anchor (#jobber, #housecall-pro, #servicetitan),
+ * each platform has its own anchor (#jobber, #housecall-pro, #servicetitan, #gohighlevel),
  * and the FAQ answers the questions people type, in Service + FAQPage +
  * BreadcrumbList structured data built from the same data as the visible copy.
  *
@@ -142,7 +142,7 @@ export default function ConnectAiPage() {
           <p className="mb-12 max-w-2xl text-white/60">
             Checked {CHECKED}. These change, so I check again before I build.
           </p>
-          <div className="grid gap-6 lg:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2">
             {PLATFORMS.map((p, i) => (
               <Reveal key={p.id} delay={i * 0.12} className="h-full">
                 <article id={p.id} className="flex h-full scroll-mt-24 flex-col rounded-3xl border border-white/10 bg-background/60 p-7">
@@ -185,7 +185,7 @@ export default function ConnectAiPage() {
             Each platform sends owners elsewhere for reports that match, clean QuickBooks and leads that land
             complete. I build those, on the access the platform already gives you.
           </p>
-          <div className="grid gap-6 lg:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2">
             {PLATFORMS.map((p, i) => (
               <Reveal key={p.id} delay={i * 0.12} className="h-full">
                 <div className="flex h-full flex-col rounded-3xl border border-white/10 bg-secondary/30 p-7">
@@ -308,7 +308,7 @@ export default function ConnectAiPage() {
             Book a free Operations Audit
           </Link>
           <p className="mt-6 text-sm text-white/40">
-            Independent. Not affiliated with Jobber, Housecall Pro or ServiceTitan.
+            Independent. Not affiliated with Jobber, Housecall Pro, ServiceTitan or HighLevel.
           </p>
         </div>
       </section>

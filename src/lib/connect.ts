@@ -6,7 +6,12 @@
  * 25 Nov 2026) and Claude's Jobber connector listing, Housecall Pro's API overview
  * and pricing page, ServiceTitan's API terms, integration-paths article and
  * developer-portal guide, and its Pantheon 2026 press release (no AI connector or
- * MCP announced: Max, Atlas and Homh only). These change. Re-check the source before
+ * MCP announced: Max, Atlas and Homh only); ServiceTitan Integrations confirmed the
+ * customer-owned app route by email, 25 Dec 2026 (case 05000545). HighLevel: its MCP
+ * docs (marketplace.gohighlevel.com/docs/other/mcp) and help articles 155000005741
+ * (MCP), 48001060529 (API by plan), 155000005678 (premium workflow actions),
+ * 155000005429 (Jobber sync), 48001153903 (QuickBooks sync), 48001239140 (missed-call
+ * text back). Notes: ~/Claude Files/JAK Labs/research_notes/HighLevel workflows page/. These change. Re-check the source before
  * editing a line, and move CHECKED with it.
  *
  * ⚠️ Every example conversation stays inside what that platform allows: Jobber's
@@ -14,7 +19,8 @@
  * create jobs or invoices or change the schedule; Jobber says it drafts quotes,
  * but Claude's listing shows no quote tool, so no example creates one); the Housecall Pro example assumes a connection built
  * on its API, which is MAX-plan only; the ServiceTitan example is a custom app
- * registered under that company's own account (The Works or Enterprise Plus). Names in the examples are invented, and the page says so.
+ * registered under that company's own account (The Works or Enterprise Plus); the
+ * HighLevel example runs on HighLevel's own MCP server, one sub-account at a time. Names in the examples are invented, and the page says so.
  */
 
 export const CHECKED = '25 December 2026'
@@ -22,7 +28,7 @@ export const CHECKED = '25 December 2026'
 export type Ability = { label: string; ok: boolean }
 
 export type Platform = {
-  id: 'jobber' | 'housecall-pro' | 'servicetitan'
+  id: 'jobber' | 'housecall-pro' | 'servicetitan' | 'gohighlevel'
   name: string
   route: string
   demoNote: string
@@ -109,6 +115,31 @@ export const PLATFORMS: Platform[] = [
       'Needs The Works or Enterprise Plus. Your company registers the app under its own login. Anything offered to more than one company needs ServiceTitan’s written approval.',
     mine: 'I build your company’s own app, registered under your ServiceTitan account, inside the integration paths ServiceTitan allows.',
   },
+  {
+    id: 'gohighlevel',
+    name: 'GoHighLevel',
+    route: 'HighLevel’s own MCP server, plus the workflows I build',
+    demoNote: 'Example on HighLevel’s MCP server. Names are invented.',
+    chat: [
+      { who: 'owner', text: 'Which new leads from this week has nobody answered yet?' },
+      {
+        who: 'assistant',
+        text: 'Three. A roof inspection request from Carla Diaz, two days old. A gutter quote for Ben Ortiz and a deck repair for the Nguyen family, both from yesterday.',
+      },
+      { who: 'owner', text: 'Move Carla and Ben to Estimate Scheduled. Don’t message anyone.' },
+      {
+        who: 'assistant',
+        text: 'Done. Both are in Estimate Scheduled in your pipeline. Nothing was sent to either of them.',
+      },
+    ],
+    today:
+      'An official MCP server since July 2025. HighLevel is an official app in ChatGPT, and Claude connects to the same server as a custom connector, signed in with your HighLevel login.',
+    abilities: null,
+    limits:
+      'Each request reaches one sub-account, within your login’s permissions. Workflow steps that call outside HighLevel, like webhooks, custom code and Google Sheets, are premium actions billed per run.',
+    mine:
+      'I build the workflows you know you need, inside your account. Where HighLevel’s own Jobber and QuickBooks syncs stop, I build the connection on its API.',
+  },
 ]
 
 /** One ordinary week. Examples of the work, not promises of results. */
@@ -137,11 +168,15 @@ export const FAQ = [
     a: 'ServiceTitan had no documented connector for Claude or ChatGPT as of December 2026. Companies on The Works or Enterprise Plus can have their own app on its API: the company registers it in ServiceTitan’s developer portal under its own login, and a developer builds it for them. Offering one app to many companies needs ServiceTitan’s written approval.',
   },
   {
+    q: 'Can I connect ChatGPT or Claude to GoHighLevel?',
+    a: 'Yes. HighLevel has run an official MCP server since July 2025. It is an official app in ChatGPT, and Claude adds it as a custom connector. You sign in with your HighLevel login, and each request reaches one sub-account.',
+  },
+  {
     q: 'Do I have to leave Jobber, Housecall Pro or ServiceTitan to use AI?',
     a: 'No. For most owners the better move is to keep the platform for the parts it does well and put AI to work on top of it. If you would rather own your system outright, I build that too.',
   },
   {
-    q: 'Is JAK Labs a Jobber, Housecall Pro or ServiceTitan partner?',
+    q: 'Is JAK Labs a Jobber, Housecall Pro, ServiceTitan or HighLevel partner?',
     a: 'No. I am independent and not affiliated with any of them. I work through the connectors and APIs each platform offers its customers.',
   },
   {
@@ -164,6 +199,8 @@ export const FAQ = [
  * ServiceTitan routes read through their APIs.
  */
 export type PlatformPage = {
+  /** The h1 before the platform's name. Defaults to "AI and custom features for". */
+  heading?: string
   title: string
   description: string
   lead: string
@@ -268,6 +305,42 @@ export const PLATFORM_PAGES: Record<Platform['id'], PlatformPage> = {
         a: 'In ServiceTitan’s API terms, an app made available to a single ServiceTitan customer. Offering one app to many companies needs ServiceTitan’s written approval, which is why I build for one company at a time.',
       },
       NOT_PARTNER('ServiceTitan'),
+    ],
+  },
+  gohighlevel: {
+    heading: 'Workflows, integrations and AI for',
+    title: 'GoHighLevel workflow builder for service businesses',
+    description:
+      'GoHighLevel workflows built for you: follow-ups, missed-call text back, Jobber and QuickBooks syncs past the built-in ones, and AI on your account.',
+    lead: 'I build the HighLevel workflows you know you need, and the connections its own integrations leave out.',
+    asks: [
+      'Which new leads from this week has nobody answered yet?',
+      'Which opportunities have sat in Estimate Sent for more than a week?',
+      'Who has an appointment tomorrow and has not confirmed?',
+      'How many leads came from Google this month, and how many booked?',
+    ],
+    faq: [
+      {
+        q: 'Can you build my GoHighLevel workflows for me?',
+        a: 'Yes. I build them inside your own account: speed-to-lead, estimate follow-up, review requests, reminders and missed-call text back. Each one comes with a short note on what it does and when it fires.',
+      },
+      {
+        q: 'Does GoHighLevel have an API on every plan?',
+        a: 'Yes. HighLevel says OAuth and Private Integration tokens are available on Starter, Unlimited and Founder. Some higher-tier endpoints are blocked below Founder, and API v1 reached end of support on 31 December 2025.',
+      },
+      {
+        q: 'Is there an official GoHighLevel connector for ChatGPT or Claude?',
+        a: 'Yes. HighLevel runs an official MCP server. It is an official app in ChatGPT, and Claude connects to it as a custom connector. You sign in with your HighLevel login, with no API key to paste.',
+      },
+      {
+        q: 'Do premium workflow actions cost extra?',
+        a: 'Yes. Inbound and custom webhooks, custom code, Google Sheets, Slack and marketplace app steps are premium actions that HighLevel bills per run, after a small free allowance. I design workflows to use them only where they pay off.',
+      },
+      {
+        q: 'Does the GoHighLevel Jobber integration sync jobs and quotes?',
+        a: 'Not as of December 2026. HighLevel’s help centre describes a two-way sync of clients and contacts only, without Jobber custom fields, notes or attachments.',
+      },
+      NOT_PARTNER('HighLevel'),
     ],
   },
 }

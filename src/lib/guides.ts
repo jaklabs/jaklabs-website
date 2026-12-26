@@ -4,7 +4,7 @@ import type { Platform } from '@/lib/connect'
  * Features I build on each platform, and the guides that answer the searches
  * owners type before they need one (25 Dec 2026).
  *
- * WHY THESE EXIST: all three platforms send owners outside for work their own
+ * WHY THESE EXIST: all four platforms send owners outside for work their own
  * screens do not do. Jobber's own reporting playbook (Oct 2026) walks owners
  * through Zapier into Sheets, Coefficient for QuickBooks, and Looker Studio;
  * Housecall Pro's API overview lists Upwork and Toptal;
@@ -99,6 +99,41 @@ export const FEATURES: Record<Platform['id'], { needs: string | null; items: Fea
         name: 'Estimate follow-up and morning digest',
         problem: 'Estimates go quiet and nobody notices until the job is gone.',
         does: 'Every estimate nobody has chased, and the day’s numbers, each morning.',
+      },
+    ],
+  },
+  gohighlevel: {
+    needs: 'Steps that call outside HighLevel are premium actions, which HighLevel bills per run.',
+    items: [
+      {
+        name: 'Your workflows, built and written down',
+        problem: 'You know what should happen after a lead comes in. Building it in the workflow editor takes the evenings you do not have.',
+        does: 'Speed-to-lead, estimate follow-up, review requests and reminders in your account, each with a one-page note on what it does.',
+      },
+      {
+        name: 'Missed-call text back that texts once',
+        problem: 'HighLevel’s built-in text back fires on every missed call, repeat calls included.',
+        does: 'A workflow version that texts a caller once, in your words, and tags them for a callback.',
+      },
+      {
+        name: 'Jobber quotes and jobs in HighLevel',
+        problem: 'HighLevel’s Jobber sync carries clients only: no quotes, jobs, invoices or custom fields.',
+        does: 'Quote and job status from Jobber’s API into HighLevel, so a workflow can chase a quote nobody approved.',
+      },
+      {
+        name: 'QuickBooks match check',
+        problem: 'Invoices imported from QuickBooks do not sync back, and draft invoices do not sync at all.',
+        does: 'A list of what differs between HighLevel and QuickBooks, before month end finds it.',
+      },
+      {
+        name: 'Lead source to money collected',
+        problem: 'Each dashboard widget reads one object, so leads, appointments and payments never meet in one report.',
+        does: 'A weekly report from lead source to booked job to money collected.',
+      },
+      {
+        name: 'An assistant with the right keys',
+        problem: 'HighLevel’s MCP server can reach hundreds of actions, which is a lot to hand an assistant unsupervised.',
+        does: 'Claude or ChatGPT set up under a user whose permissions fit the job, with rules for what it may change.',
       },
     ],
   },
@@ -398,5 +433,140 @@ export const GUIDES: Guide[] = [
       whoCanHelp('ServiceTitan', 'build custom ServiceTitan reports'),
     ],
   },
+  {
+    slug: 'gohighlevel-jobber-sync',
+    platform: 'gohighlevel',
+    title: 'GoHighLevel and Jobber: what the sync leaves out',
+    description:
+      'HighLevel’s Jobber integration syncs clients and contacts both ways, and stops there. What it leaves out, and how to get quotes and jobs into your workflows.',
+    card: 'Clients sync. Quotes and jobs do not.',
+    lead: 'HighLevel’s Jobber integration keeps clients in step both ways. Quotes, jobs and invoices are not part of it.',
+    sections: [
+      {
+        h: 'What the sync carries',
+        p: [
+          'HighLevel’s help centre describes a two-way sync of clients and contacts: name, email, phone, address, lead source and tags, with a link back to the client in Jobber.',
+          'It does not carry Jobber custom fields, notes or attachments. Quotes, jobs and invoices are not listed. One HighLevel sub-account connects to one Jobber account, and the sync cannot be paused.',
+        ],
+      },
+      {
+        h: 'Why it matters for follow-up',
+        p: [
+          'The obvious follow-up is the quote nobody approved. If the quote lives only in Jobber, a HighLevel workflow cannot see it, so it cannot chase it.',
+        ],
+      },
+      {
+        h: 'What I build',
+        p: [
+          'A small connection, private to your accounts, that reads quote and job status from Jobber’s API and writes it to the matching contact in HighLevel. Then an ordinary workflow does the chasing: a text after three days, a call task after a week.',
+          'It reads from Jobber and never changes anything there, so your crew’s schedule is untouched.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Does the GoHighLevel Jobber integration sync quotes or jobs?',
+        a: 'Not as of December 2026. HighLevel describes a client and contact sync only.',
+      },
+      {
+        q: 'Does it sync Jobber custom fields?',
+        a: 'No. HighLevel’s help centre says custom fields, notes and attachments are not synced.',
+      },
+      {
+        q: 'Can I connect two HighLevel sub-accounts to one Jobber account?',
+        a: 'No. HighLevel allows one sub-account per Jobber account.',
+      },
+      whoCanHelp('HighLevel', 'get Jobber quotes into GoHighLevel workflows'),
+    ],
+  },
+  {
+    slug: 'gohighlevel-quickbooks-sync',
+    platform: 'gohighlevel',
+    title: 'GoHighLevel and QuickBooks: what doesn’t sync back',
+    description:
+      'HighLevel syncs contacts and new invoices to QuickBooks Online, with gaps: imported invoices do not sync back and drafts do not sync. How to catch the differences.',
+    card: 'Catch the differences before month end.',
+    lead: 'HighLevel’s QuickBooks integration covers contacts, new invoices and payments. A few gaps are enough to make the two disagree.',
+    sections: [
+      {
+        h: 'What syncs',
+        p: [
+          'Contacts and new invoices sync both ways, and payments taken in HighLevel post to QuickBooks as sales receipts.',
+        ],
+      },
+      {
+        h: 'Where they drift',
+        p: [
+          'Invoices imported from QuickBooks can be edited in HighLevel, but those changes do not sync back. Invoices that existed before you connected do not sync unless you import them. Draft invoices do not sync, and estimates do not create QuickBooks customers.',
+          'On HighLevel’s ideas board, a request for full two-way sync with QuickBooks and Xero is marked Planned, with no date.',
+        ],
+      },
+      {
+        h: 'What I build',
+        p: [
+          'A match check that reads both systems on a schedule and lists what differs: contacts, invoices and payments. It only reads, so it cannot make the books worse, and a person decides each fix.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Do invoice changes in GoHighLevel sync back to QuickBooks?',
+        a: 'Not for invoices imported from QuickBooks, according to HighLevel’s help centre.',
+      },
+      {
+        q: 'Do draft invoices sync to QuickBooks?',
+        a: 'No. HighLevel’s help centre says draft invoices do not sync.',
+      },
+      {
+        q: 'Is full two-way QuickBooks sync coming?',
+        a: 'HighLevel’s ideas board marks it Planned, with no date given as of December 2026.',
+      },
+      whoCanHelp('HighLevel', 'fix GoHighLevel and QuickBooks not matching'),
+    ],
+  },
+  {
+    slug: 'gohighlevel-claude-chatgpt',
+    platform: 'gohighlevel',
+    title: 'Connect Claude or ChatGPT to GoHighLevel',
+    description:
+      'HighLevel runs an official MCP server: an official app in ChatGPT and a custom connector in Claude. How it connects, what it reaches, and how to set it up safely.',
+    card: 'HighLevel’s MCP server, set up safely.',
+    lead: 'HighLevel runs its own MCP server, so Claude and ChatGPT can work on your account without a third-party bridge.',
+    sections: [
+      {
+        h: 'How it connects',
+        p: [
+          'In ChatGPT, HighLevel is an official app. In Claude, you add HighLevel’s server address as a custom connector. Either way you sign in with your HighLevel login and approve its permissions. There is no API key to paste.',
+        ],
+      },
+      {
+        h: 'What it reaches',
+        p: [
+          'HighLevel’s developer docs list 717 actions across 38 feature areas, limited by your login’s permissions and the features your account has on. Each request reaches one sub-account. An action can be previewed before it is sent.',
+        ],
+      },
+      {
+        h: 'Setting it up safely',
+        p: [
+          'An assistant signed in as an admin can do anything an admin can. Give it a user with only the permissions the job needs, decide what it may change without asking, and keep anything that messages a customer behind your approval.',
+          'That is the part I set up: the user, the rules, and the questions it answers for your business each week.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Does GoHighLevel have an official ChatGPT app?',
+        a: 'Yes. HighLevel’s developer docs say it is an official app in ChatGPT.',
+      },
+      {
+        q: 'How do I connect Claude to GoHighLevel?',
+        a: 'Add HighLevel’s MCP server address as a custom connector in Claude’s settings, then sign in with your HighLevel login. The address is in HighLevel’s MCP documentation.',
+      },
+      {
+        q: 'Do I need an API key for the HighLevel MCP server?',
+        a: 'No. The current version signs in with your HighLevel login.',
+      },
+      whoCanHelp('HighLevel', 'connect ChatGPT or Claude to GoHighLevel'),
+    ],
+  },
 ]
-

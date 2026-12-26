@@ -155,6 +155,7 @@ export default function RootLayout({
               knowsAbout: ['operations software', 'CRM', 'job scheduling', 'invoicing',
                            'small business automation', 'AWS', 'React',
                            'Jobber API', 'Housecall Pro API', 'ServiceTitan API',
+                           'GoHighLevel workflows', 'HighLevel API', 'HighLevel MCP server',
                            'QuickBooks Online reconciliation', 'field service management software',
                            'custom integrations for field service software',
                            'connecting ChatGPT and Claude to business software'],

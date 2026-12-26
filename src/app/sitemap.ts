@@ -52,6 +52,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/connect-ai/jobber`, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE}/connect-ai/housecall-pro`, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE}/connect-ai/servicetitan`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE}/connect-ai/gohighlevel`, changeFrequency: 'monthly', priority: 0.7 },
     ...GUIDES.map((g) => ({ url: `${BASE}/connect-ai/guides/${g.slug}`, changeFrequency: 'monthly' as const, priority: 0.6 })),
     { url: `${BASE}/showcase`, changeFrequency: 'monthly', priority: 0.7 },
     // The school. A different audience again — developers, not buyers — and the
