@@ -6,9 +6,7 @@ import { motion, useInView } from 'framer-motion'
 import { Mail, Phone, MapPin, Clock, CheckCircle, Send, Sparkles, Download } from 'lucide-react'
 import { captureCampaign, getCampaign } from '@/lib/campaign'
 import { HEARD_FROM_OPTIONS, captureArrival, sourceFields } from '@/lib/arrival'
-import { EMAIL, MAILTO, PHONE_DISPLAY, PHONE_HREF } from '@/lib/business'
-
-const CONTACT_API_URL = 'https://mfo28du4bj.execute-api.us-east-1.amazonaws.com/prod/contact'
+import { CONTACT_API_URL, EMAIL, MAILTO, PHONE_DISPLAY, PHONE_HREF } from '@/lib/business'
 
 export default function ContactPage() {
   const [formState, setFormState] = useState({

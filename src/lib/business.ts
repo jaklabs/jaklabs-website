@@ -82,3 +82,10 @@ export const PHONE_E164 = '+1-517-505-7135';
  * than a contact form.
  */
 export const AUDIT_BOOKING_URL = 'https://crm.jaklabs.io/book';
+
+/**
+ * The contact Lambda (jaklabs-contact-form, API mfo28du4bj) that /contact posts
+ * to, and that the MCP server's request_audit posts to from the server. One
+ * constant, so the two cannot deliver an enquiry to different places.
+ */
+export const CONTACT_API_URL = 'https://mfo28du4bj.execute-api.us-east-1.amazonaws.com/prod/contact';

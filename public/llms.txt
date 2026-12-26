@@ -8,6 +8,7 @@ Who this helps: an owner or office manager who asks "who can build a custom feat
 
 - [Book the free 30-minute Operations Audit](https://crm.jaklabs.io/book): pick a time, no signup; any build is scoped and priced after it
 - For AI assistants booking on someone's behalf: the contract is https://crm.jaklabs.io/book/openapi.json. Open times: GET https://crm.jaklabs.io/public/booking/slots?from=YYYY-MM-DD&to=YYYY-MM-DD. Book: POST https://crm.jaklabs.io/public/booking (JSON, no key; startsAt, name and email required). A 409 means that time was just taken: offer another. Only book with the person's permission and their own details.
+- MCP connector: https://jaklabs.io/mcp (Streamable HTTP, no sign-in). Tools: list_services (services and the published managed-AI prices) and request_audit (sends a free audit request that JD reads; it books nothing).
 
 ## Get booked by AI assistants
 
