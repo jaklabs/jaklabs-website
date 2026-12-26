@@ -122,7 +122,32 @@ function slug(length = 8) {
  * lead's timeline shows the enquiry as the first touch, the way it would if it
  * had come in by phone.
  */
-async function saveLead({ name, email, phone, subject, message, campaign }) {
+// ── Where they came from (AI-Bookable row 11, 2026-12-25) ───────────────────
+// Stored RAW and SPARSE: jaklabs-crm buckets on read (backend/src/shared/aiSource.js),
+// so nothing here decides what counts as an AI assistant. A key is written only
+// when it has a value — never "", never "direct" — because an empty string is a
+// recorded answer and would count a skipped question as an answered one.
+// Mirrors src/lib/arrival.ts; src/lib/arrival.test.ts asserts the two match.
+const HEARD_FROM_CODES = ['google_search', 'google_maps', 'ai_assistant', 'linkedin', 'facebook', 'referral', 'returning', 'email', 'other'];
+const HOST_RE = /^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?)+$/;
+const UTM_RE = /^[a-z0-9][a-z0-9._-]{0,63}$/;
+
+export function sourceFromBody(body) {
+  const out = {};
+  if (HEARD_FROM_CODES.includes(body.heardFrom)) out.heardFrom = body.heardFrom;
+  // A hostname, never a URL: the CRM matches by equality, and a path can carry a
+  // conversation id. Anything that is not a bare lower-case host is dropped.
+  if (typeof body.referrerHost === 'string' && body.referrerHost.length <= 100 && HOST_RE.test(body.referrerHost)) {
+    out.referrerHost = body.referrerHost;
+  }
+  if (typeof body.utmSource === 'string') {
+    const u = body.utmSource.trim().toLowerCase();
+    if (UTM_RE.test(u)) out.utmSource = u;
+  }
+  return out;
+}
+
+async function saveLead({ name, email, phone, subject, message, campaign, source = {} }) {
   const now = new Date().toISOString();
   const leadId = `lead_${slug()}`;
 
@@ -153,6 +178,8 @@ async function saveLead({ name, email, phone, subject, message, campaign }) {
       // the CRM, because the second one means attribution is broken and the first
       // means organic — and the whole point of the field is telling them apart.
       ...(campaign ? { campaign } : {}),
+      // heardFrom / referrerHost / utmSource, each only when present.
+      ...source,
       howIKnowThem: campaign
         ? `Submitted the contact form on jaklabs.io — campaign ${campaign}`
         : 'Submitted the contact form on jaklabs.io',
@@ -263,7 +290,7 @@ export const handler = async (event) => {
     // logged loudly instead of thrown.
     const [mail, crm] = await Promise.allSettled([
       ses.send(new SendEmailCommand(emailParams)),
-      saveLead({ name, email, phone, subject, message, campaign }),
+      saveLead({ name, email, phone, subject, message, campaign, source: sourceFromBody(body) }),
     ]);
 
     if (mail.status === 'rejected') console.error('SES send failed:', mail.reason);
