@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { motion, useInView } from 'framer-motion'
 import { Mail, Phone, MapPin, Clock, CheckCircle, Send, Sparkles, Download } from 'lucide-react'
 import { captureCampaign, getCampaign } from '@/lib/campaign'
+import { HEARD_FROM_OPTIONS, captureArrival, sourceFields } from '@/lib/arrival'
 import { EMAIL, MAILTO, PHONE_DISPLAY, PHONE_HREF } from '@/lib/business'
 
 const CONTACT_API_URL = 'https://mfo28du4bj.execute-api.us-east-1.amazonaws.com/prod/contact'
@@ -18,6 +19,8 @@ export default function ContactPage() {
     message: '',
   })
   const [agreedToTerms, setAgreedToTerms] = useState(false)
+  // Optional. Blank is a real answer ("didn't say"), sent as no key at all.
+  const [heardFrom, setHeardFrom] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [error, setError] = useState('')
@@ -34,6 +37,17 @@ export default function ContactPage() {
   // Someone can land straight here from an ad, so capture on this page too — not
   // only on the audit page the ads point at.
   useEffect(() => { captureCampaign() }, [])
+
+  /** What this tab arrived with; ArrivalCapture in the layout recorded the first touch. */
+  function arrival() {
+    try {
+      let store: Storage | null = null
+      try { store = window.sessionStorage } catch { /* private window */ }
+      return captureArrival({ referrer: document.referrer, search: window.location.search, host: window.location.hostname }, store)
+    } catch {
+      return { referrerHost: '', utmSource: '' }
+    }
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -54,7 +68,9 @@ export default function ContactPage() {
         },
         // The campaign rides along rather than being asked for. Null when the visitor
         // arrived directly, which is a real answer and gets stored as one.
-        body: JSON.stringify({ ...formState, campaign: getCampaign() }),
+        // So do where they came from and what they said brought them (lib/arrival.ts):
+        // sparse, a key only when there is a value.
+        body: JSON.stringify({ ...formState, campaign: getCampaign(), ...sourceFields({ heardFrom, ...arrival() }) }),
       })
 
       if (response.ok) {
@@ -468,6 +484,25 @@ export default function ContactPage() {
                               }`}
                               placeholder="What do you need built?"
                           />
+                        </div>
+
+                        {/* How did you find us — optional, for the AI-Bookable test */}
+                        <div>
+                          <label htmlFor="heardFrom" className="block text-sm text-white/70 mb-2 font-medium">
+                            How did you find me?
+                          </label>
+                          <select
+                              id="heardFrom"
+                              name="heardFrom"
+                              value={heardFrom}
+                              onChange={(e) => setHeardFrom(e.target.value)}
+                              className="w-full bg-white/5 border border-white/40 hover:border-white/60 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-neon-blue transition-all duration-300"
+                          >
+                            <option value="" className="bg-background">Prefer not to say</option>
+                            {HEARD_FROM_OPTIONS.map((o) => (
+                              <option key={o.value} value={o.value} className="bg-background">{o.label}</option>
+                            ))}
+                          </select>
                         </div>
 
                         {/* Message */}

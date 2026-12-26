@@ -7,6 +7,7 @@ import { Footer } from '@/components/layout/Footer'
 import { SiteChrome } from '@/components/layout/SiteChrome'
 import { jsonLd } from '@/lib/jsonLd'
 import { EMAIL, PHONE_E164 } from '@/lib/business'
+import { ArrivalCapture } from '@/components/layout/ArrivalCapture'
 
 /**
  * Facebook App ID, for fb:app_id.
@@ -198,6 +199,7 @@ export default function RootLayout({
       */}
       <body className="font-sans">
       <SiteChrome><Navbar /></SiteChrome>
+      <ArrivalCapture />
       <main>{children}</main>
       <SiteChrome><Footer /></SiteChrome>
       </body>
