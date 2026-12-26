@@ -423,7 +423,7 @@ export const CITIES: City[] = [
       },
       {
         q: 'We supply into regulated customers. Can AI be anywhere near our records?',
-        a: 'It can be near the retyping and it should stay away from the judgement, which is a '
+        a: 'It can be near the retyping and it should stay away from the judgment, which is a '
           + 'design decision rather than a policy I can wave at you. Extracting a value off a '
           + 'certificate and filing it against a job is safe when the system records what it '
           + 'read and sends anything ambiguous to a person; having a model decide whether a part '

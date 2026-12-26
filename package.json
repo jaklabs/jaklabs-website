@@ -15,6 +15,7 @@
     "check:no-prices": "node scripts/check-no-published-prices.mjs",
     "check:cities": "node scripts/check-cities.mjs",
     "check:hint": "node scripts/check-hint-clearance.mjs",
+    "check:spelling": "node scripts/check-spelling.mjs",
     "test": "node scripts/run-tests.mjs"
   },
   "dependencies": {

@@ -51,6 +51,12 @@ frontend:
         # missing card, so it needs the gate more, not less.
         - node scripts/check-cities.mjs --self-test
         - npm run check:cities
+        # US spelling in visitor-facing copy (JD, 26 Dec 2026, after a reader's
+        # grammar note). Reads source, so it could run preBuild; it sits here so
+        # "what gates a publish" stays one list. The self-test runs first, so a
+        # check that stopped matching anything fails instead of passing.
+        - node scripts/check-spelling.mjs --self-test
+        - npm run check:spelling
         # ⚠️ check:mobile is deliberately NOT here. It drives a headless browser
         # against a RUNNING server on :3999, so in a build phase with nothing
         # listening it fails every time — and a guard that always fails is worse

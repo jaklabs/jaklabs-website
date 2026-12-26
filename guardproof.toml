@@ -1,0 +1,24 @@
+# guardproof: the spelling check must be SEEN going red on a planted British word
+# (fleet rule 6: a correction becomes a check, and the check must be able to fail).
+# Run: ../guardproof/bin/guardproof run guardproof.toml
+#
+# Commands are split, not run by a shell, so the work lives in guardproof/*.sh.
+
+[[guard]]
+name = "check:spelling"
+guards = "visitor-facing copy on jaklabs.io is in US spelling"
+fixture = "."
+setup = "bash {fixture}/guardproof/setup.sh"
+run = "node scripts/check-spelling.mjs"
+  [[guard.plant]]
+  name = "enquiry-in-a-title"
+  run = "bash {fixture}/guardproof/plant.sh enquiry-in-a-title"
+  [[guard.plant]]
+  name = "programme-in-jsx-text"
+  run = "bash {fixture}/guardproof/plant.sh programme-in-jsx-text"
+  [[guard.plant]]
+  name = "licence-in-llms-txt"
+  run = "bash {fixture}/guardproof/plant.sh licence-in-llms-txt"
+  [[guard.plant]]
+  name = "judgement-capitalised"
+  run = "bash {fixture}/guardproof/plant.sh judgement-capitalised"

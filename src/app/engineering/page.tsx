@@ -86,7 +86,7 @@ const ARTIFACTS = [
         + 'bounds check — run against the guard rather than a local mock.',
     ],
     honest:
-      'Security judgement on a public endpoint is what an FDE gets trusted with on day one in '
+      'Security judgment on a public endpoint is what an FDE gets trusted with on day one in '
       + 'someone else\'s environment.',
   },
   {

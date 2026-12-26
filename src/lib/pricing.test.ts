@@ -192,9 +192,9 @@ test('every subtitle says whether the work ends or recurs', () => {
 test('an offer with no number does not render an empty price slot', () => {
   // offers.ts: "An offer with no number must not produce a line that LOOKS like
   // a price was meant to be there and is missing."
-  const frontOffice = Object.values(OFFERS).find((o) => o.cadence === 'enquire')
+  const frontOffice = Object.values(OFFERS).find((o) => o.cadence === 'enquire') // spelling-ok: the offers cadence value
   assert.ok(frontOffice, 'no enquire-priced offer left to check')
-  assert.equal(priceOf(frontOffice), '', 'Front Office is sold by enquiry and has no figure')
+  assert.equal(priceOf(frontOffice), '', 'Front Office is sold by enquiry and has no figure') // spelling-ok: the offers cadence value
   const line = subtitle(frontOffice)
   assert.doesNotMatch(line, /· *$|· *·/, `subtitle = "${line}" — a dangling middot`)
 })

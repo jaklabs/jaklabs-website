@@ -103,7 +103,7 @@ const PHASES = [
     meta: '10 min',
     body:
       'You accept the Work Order, or you do not. The track is generated from the findings, not from '
-      + 'a catalogue.',
+      + 'a catalog.',
   },
 ]
 
@@ -166,7 +166,7 @@ const RANKS = [
     star: true,
     req:
       'Your project shipped to production with real users · verified leak deltas on re-assessment · '
-      + 'a written scope doc · a 10-minute live defence of your own work',
+      + 'a written scope doc · a 10-minute live defense of your own work',
     unlocks: 'Bay Time — 1:1 with me on your project',
   },
   {

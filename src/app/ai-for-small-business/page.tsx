@@ -233,7 +233,7 @@ export default function AiForSmallBusinessPage() {
           <div className="max-w-3xl mb-10">
             <h2 className="heading-lg mb-4">Free workshop, or a build?</h2>
             <p className="text-white/70">
-              These answer different questions and you may well want both. Programmes like
+              These answer different questions and you may well want both. Programs like
               OpenAI&apos;s OpenWorks put a coach in a room and hand out ChatGPT Business seats;
               as of {OPENWORKS.asOf} that runs in {OPENWORKS.cityCount} US cities and{' '}
               <strong className="text-white">not one of them is in Michigan</strong>. Here is the

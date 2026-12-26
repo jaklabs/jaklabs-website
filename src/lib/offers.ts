@@ -18,7 +18,7 @@
 // (a figure outside the source of truth) and check-no-published-prices (a
 // figure in the build output) — but the reason is this paragraph, not them.
 
-export type Cadence = 'one-time' | 'monthly' | 'enquire'
+export type Cadence = 'one-time' | 'monthly' | 'enquire' // spelling-ok: the offers cadence value
 
 export interface Offer {
 
@@ -55,7 +55,7 @@ export const OFFERS: Record<string, Offer> = {
   frontOffice: {
     id: 'front-office', title: 'Front Office',
     // Never had a number, and now none of them do — see lib/pricing.ts.
-    cadence: 'enquire', terms: 'priced per business after the free Operations Audit',
+    cadence: 'enquire', terms: 'priced per business after the free Operations Audit', // spelling-ok: the offers cadence value
     fact: 'frontoffice-terms',
   },
 }
@@ -69,7 +69,7 @@ export const OFFERS: Record<string, Offer> = {
  * plainly how it is priced.
  */
 export function subtitle(o: Offer): string {
-  if (o.cadence === 'enquire') return `Monthly · ${o.terms}`
+  if (o.cadence === 'enquire') return `Monthly · ${o.terms}` // spelling-ok: the offers cadence value
   if (o.cadence === 'monthly') return `Per month · ${o.terms}`
   return `One-time · ${o.terms}`
 }

@@ -50,3 +50,4 @@ infrastructure/cdk.out/
 #
 # The build outputs above are what actually needed ignoring.
 graphify-out/
+.guardproof/

@@ -157,7 +157,7 @@ const VERDICTS = [
     kind: 'Insufficient',
     tone: 'var(--vk-slate)',
     body:
-      'Under 30 closed trades in that cohort, no judgement is offered at all. A 62% win rate over '
+      'Under 30 closed trades in that cohort, no judgment is offered at all. A 62% win rate over '
       + '11 trades is noise, and the product says so instead of congratulating you.',
   },
   {
