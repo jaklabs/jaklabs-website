@@ -78,7 +78,7 @@ export const SCREENS = {
   // Verdikt, from JAK Showcase's mobile capture (25 Dec 2026). SAMPLE DATA from a
   // generated journal, and only shots where the app's orange "SAMPLE DATA" band
   // is in frame: five of the fourteen in the pack are scrolled and lose it.
-  verdiktEdge: p('verdikt-edge', 1688, 'What’s your edge? Verdikt’s edge screen on sample data: no proven edge yet, and roughly how many trades it would take'),
+  verdiktEdge: p('verdikt-edge', 1688, 'The verdict is allowed to be: not settled. Verdikt’s edge screen on sample data, saying no edge is proven yet and how many more trades would settle it'),
   verdiktRewards: p('verdikt-rewards', 1688, 'Rewards that cannot be farmed by trading: leagues and XP on sample data'),
   verdiktLimits: p('verdikt-limits', 1688, 'The limits you set, watched for you: drawdown floor, daily loss limit and profit target on sample data'),
   verdiktPsychology: p('verdikt-psychology', 1688, 'A trading journal that grades the decision, not the outcome: emotions scored against the trader’s own sample record'),
