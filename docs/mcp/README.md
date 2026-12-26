@@ -1,26 +1,35 @@
 # The JAK Labs MCP server and its listings
 
 The server is `src/app/mcp/route.ts` + `src/lib/mcp.ts` (tests: `src/lib/mcp.test.ts`),
-live at `https://jaklabs.io/mcp` once merged. Two tools: `list_services` (services and the
-published managed-AI prices) and `request_audit` (an enquiry through the contact Lambda).
+live at `https://jaklabs.io/mcp` since 2026-12-26. Two tools: `list_services` (services and
+the published managed-AI prices) and `request_audit` (an enquiry through the contact Lambda).
 **Request only, by JD's choice (2026-12-26): it never books a time.**
 
-`server.json` is the MCP Registry manifest for **`io.jaklabs/audit`**. NOT PUBLISHED YET.
+## Listings
 
-## Before any listing
+- **MCP Registry:** `server.json` is published as **`io.jaklabs/audit`** (v0.1.0, 2026-12-26,
+  JD: "publish the MCP registry listing").
+  Search: https://registry.modelcontextprotocol.io/v0/servers?search=jaklabs
+- **Claude's connector directory:** submitted 2026-12-26, slug `jak-labs`, in review.
 
-- jaklabs.io needs a privacy policy and terms of service page; both directories require them.
-- Publishing to the Registry or Claude's directory is outward-facing: JD's OK each time.
+Both directories require the privacy policy and terms (`/privacy`, `/terms`, live 2026-12-26).
+Publishing to either is outward-facing: JD's OK each time.
 
-## Proving the namespace
+## How ownership is proved: DNS
 
-`jaklabs.io` serves the apex directly (no redirect to `www`, checked 2026-12-26), so either
-proof works, unlike Haslett's apex, which 301s and forced DNS:
+The namespace `io.jaklabs` is proved by a TXT value on the apex of `jaklabs.io`:
 
-- **DNS:** an apex TXT record `v=MCPv1; k=ed25519; p=<public key>`. The apex TXT set already
-  holds other values (SPF, verifications); an edit is an UPSERT of the WHOLE set.
-- **HTTP:** the same line served at `/.well-known/mcp-registry-auth`, which is a site change
-  that publishes on merge.
+    v=MCPv1; k=ed25519; p=CWputpR4C836MZ6agaRq7PrxddL8F9e2aiVlEpcXWeM=
 
-The private key lives only on the machine that publishes (chmod 600), never in git,
-never printed. Steps match `haslett-website/docs/mcp/README.md`.
+⚠️ The apex TXT set also holds the SES SPF record and the Google site verification. Any edit
+to it is an UPSERT of the WHOLE set; dropping either value breaks email sending or Search
+Console. (HTTP proof at `/.well-known/mcp-registry-auth` would also work, since the apex
+does not redirect, but it is a site change that publishes on merge.)
+
+## Republishing (a new version)
+
+1. Bump `version` here and validate: `cd docs/mcp && mcp-publisher validate`
+2. Log in with DNS proof: `mcp-publisher login dns --domain jaklabs.io --private-key <hex>`.
+   The private key lives only on the machine that publishes (chmod 600), never in git,
+   never printed.
+3. `mcp-publisher publish`, then confirm it in the search URL above.
