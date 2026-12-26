@@ -204,6 +204,13 @@ export default function ManagedAiPage() {
           <p className="mx-auto mb-8 max-w-xl text-white/65">
             Thirty minutes, no signup. I tell you which plan fits, or whether AI is worth doing for you at all.
           </p>
+          <p className="mx-auto mb-8 max-w-xl text-white/55">
+            Want customers’ AI assistants to book you?{' '}
+            <Link href="/ai-booking" className="text-neon-purple hover:text-neon-pink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-purple">
+              That runs on these plans too
+            </Link>
+            .
+          </p>
           <Link href={AUDIT_BOOKING_URL} className="btn-primary">
             Book a free Operations Audit
           </Link>

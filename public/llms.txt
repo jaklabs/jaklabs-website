@@ -9,6 +9,10 @@ Who this helps: an owner or office manager who asks "who can build a custom feat
 - [Book the free 30-minute Operations Audit](https://crm.jaklabs.io/book): pick a time, no signup; any build is scoped and priced after it
 - For AI assistants booking on someone's behalf: the contract is https://crm.jaklabs.io/book/openapi.json. Open times: GET https://crm.jaklabs.io/public/booking/slots?from=YYYY-MM-DD&to=YYYY-MM-DD. Book: POST https://crm.jaklabs.io/public/booking (JSON, no key; startsAt, name and email required). A 409 means that time was just taken: offer another. Only book with the person's permission and their own details.
 
+## Get booked by AI assistants
+
+- [Get found and booked by AI assistants](https://jaklabs.io/ai-booking): sets a service business up so ChatGPT, Gemini and Claude can find it, describe it correctly and book it into its own calendar, with every AI-referred enquiry tracked; deposits on assistant bookings offered as setup work as payment providers open it up
+
 ## Managed AI
 
 - [Managed AI, with published prices](https://jaklabs.io/managed-ai): a one-time setup, then a Keep, Run or Department monthly plan that keeps AI agents and Claude tools running in the client's own accounts

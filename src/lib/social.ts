@@ -98,6 +98,10 @@ export const CARDS = {
     '/images/og-connect-ai-servicetitan.png',
     'AI for ServiceTitan — A custom AI app for your ServiceTitan account.',
   ],
+  'ai-booking': [
+    '/images/og-ai-booking.png',
+    'booked by ai — Customers ask an assistant to book a pro. Be the pro it books.',
+  ],
   'connect-ai-gohighlevel': [
     '/images/og-connect-ai-gohighlevel.png',
     'GoHighLevel workflows — Built for you, plus the syncs its integrations leave out.',

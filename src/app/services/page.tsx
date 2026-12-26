@@ -575,6 +575,7 @@ export default function ServicesPage() {
                                 that page is written for — the owner who wants AI doing a job
                                 rather than a named engagement. */}
                             <Link href="/ai-for-small-business" className="btn-secondary group">AI for small business<ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" /></Link>
+                            <Link href="/ai-booking" className="btn-secondary group">Get booked by AI<ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" /></Link>
                         </motion.div>
                     </div>
                 </div>

@@ -25,6 +25,7 @@ const navLinks: NavLink[] = [
         dropdown: [
             { name: 'All services', href: '/services' },
             { name: 'AI for Jobber & more', href: '/connect-ai' },
+            { name: 'Get booked by AI', href: '/ai-booking' },
         ],
     },
     // The three free things, under one item.
