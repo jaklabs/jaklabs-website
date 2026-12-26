@@ -137,9 +137,10 @@ export function sourceFromBody(body) {
   if (HEARD_FROM_CODES.includes(body.heardFrom)) out.heardFrom = body.heardFrom;
   // A hostname, never a URL: the CRM matches by equality, and a path can carry a
   // conversation id. Anything that is not a bare lower-case host is dropped.
-  if (typeof body.referrerHost === 'string' && body.referrerHost.length <= 100 && HOST_RE.test(body.referrerHost)) {
-    out.referrerHost = body.referrerHost;
-  }
+  // Case folded BEFORE the test: /contact is public, and a direct POST of
+  // "ChatGPT.com" would otherwise be dropped and undercount the AI bucket.
+  const h = typeof body.referrerHost === 'string' ? body.referrerHost.trim().toLowerCase() : '';
+  if (h.length <= 100 && HOST_RE.test(h)) out.referrerHost = h;
   if (typeof body.utmSource === 'string') {
     const u = body.utmSource.trim().toLowerCase();
     if (UTM_RE.test(u)) out.utmSource = u;

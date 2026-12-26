@@ -75,6 +75,9 @@ test('the contact Lambda re-checks with the same list and patterns, and writes t
   assert.deepEqual(sourceFromBody({ heardFrom: '', referrerHost: 'https://chatgpt.com/c/1', utmSource: '' }), {})
   assert.deepEqual(sourceFromBody({ heardFrom: 'email', referrerHost: 'chatgpt.com', utmSource: 'ChatGPT.com' }),
     { heardFrom: 'email', referrerHost: 'chatgpt.com', utmSource: 'chatgpt.com' })
+  // A direct POST with a capitalised host is lower-cased, not dropped (found by jaklabs-crm
+  // running this function against its classifier): dropping it undercounts the AI bucket.
+  assert.deepEqual(sourceFromBody({ referrerHost: ' ChatGPT.com ' }), { referrerHost: 'chatgpt.com' })
   assert.match(LAMBDA, /\.\.\.source,/, 'the item no longer spreads the sparse source fields')
   const code = LAMBDA.split('\n').filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(l)).join('\n')
   assert.ok(!/aiSource|AI_ASSISTANT|'chatgpt\.com'/.test(code), 'bucketing crept into the Lambda — jaklabs-crm buckets on read')
