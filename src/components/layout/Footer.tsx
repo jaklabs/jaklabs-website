@@ -168,6 +168,10 @@ export function Footer() {
                 <div className="mt-10 pt-6 md:mt-16 md:pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
                     <p className="text-white/40 text-sm">
                         &copy; {new Date().getFullYear()} JAKLabs. All rights reserved.
+                        {' · '}
+                        <Link href="/privacy" className="hover:text-primary transition-colors">Privacy</Link>
+                        {' · '}
+                        <Link href="/terms" className="hover:text-primary transition-colors">Terms</Link>
                     </p>
 
                     <div className="flex items-center space-x-4">

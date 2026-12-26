@@ -26,7 +26,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const FLOOR = 6
+const FLOOR = 7
 
 function testFiles(dir) {
   if (!existsSync(dir)) return []

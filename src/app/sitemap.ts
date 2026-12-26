@@ -53,6 +53,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/jakstack`, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE}/connect-ai`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/ai-booking`, changeFrequency: 'monthly', priority: 0.8 },
+    // Linked from every footer; Claude's connector directory requires both.
+    { url: `${BASE}/privacy`, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${BASE}/terms`, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${BASE}/connect-ai/jobber`, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE}/connect-ai/housecall-pro`, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE}/connect-ai/servicetitan`, changeFrequency: 'monthly', priority: 0.7 },
