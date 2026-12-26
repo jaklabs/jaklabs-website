@@ -34,7 +34,7 @@ export const MCP_SERVICES: readonly ServiceIn[] = [
   },
   {
     name: 'Custom operations systems',
-    path: '/services',
-    summary: 'A CRM, field app and back office built for an owner who wants their own, like the one a Michigan handyman company runs on.',
+    path: '/operations-software',
+    summary: 'A CRM, scheduling, crew app and job costing built for a trades shop that wants its own, like the one a Michigan handyman company runs on. Invoices and payments sync to QuickBooks or Xero; the books stay where they are.',
   },
 ]

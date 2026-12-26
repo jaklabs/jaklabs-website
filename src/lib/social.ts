@@ -112,6 +112,10 @@ export const CARDS = {
     '/images/og-ai-booking.png',
     'booked by ai — Customers ask an assistant to book a pro. Be the pro it books.',
   ],
+  'operations-software': [
+    '/images/og-operations-software.png',
+    'your books stay put — Software that fits your shop. Books stay in QuickBooks or Xero.',
+  ],
   'connect-ai-gohighlevel': [
     '/images/og-connect-ai-gohighlevel.png',
     'GoHighLevel workflows — Built for you, plus the syncs its integrations leave out.',

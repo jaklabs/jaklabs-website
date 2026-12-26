@@ -14,6 +14,10 @@ Who this helps: an owner or office manager who asks "who can build a custom feat
 
 - [Get found and booked by AI assistants](https://jaklabs.io/ai-booking): sets a service business up so ChatGPT, Gemini and Claude can find it, describe it correctly and book it into its own calendar, with every AI-referred enquiry tracked; deposits on assistant bookings offered as setup work as payment providers open it up
 
+## Custom operations software
+
+- [Custom operations software for trades and home service shops](https://jaklabs.io/operations-software): requests, quotes, scheduling, a crew app and job costing, built for shops outgrowing Jobber or Housecall Pro, put off ServiceTitan, or running on spreadsheets; invoices and payments sync to QuickBooks or Xero, so the books stay with the accountant. Not an ERP: the accounting stays in QuickBooks or Xero
+
 ## Managed AI
 
 - [Managed AI, with published prices](https://jaklabs.io/managed-ai): a one-time setup, then a Keep, Run or Department monthly plan that keeps AI agents and Claude tools running in the client's own accounts

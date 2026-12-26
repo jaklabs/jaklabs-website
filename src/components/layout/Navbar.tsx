@@ -26,6 +26,7 @@ const navLinks: NavLink[] = [
             { name: 'All services', href: '/services' },
             { name: 'AI for Jobber & more', href: '/connect-ai' },
             { name: 'Get booked by AI', href: '/ai-booking' },
+            { name: 'Your own ops software', href: '/operations-software' },
         ],
     },
     // The three free things, under one item.
