@@ -75,6 +75,13 @@ export const SCREENS = {
   morrellSiteHome: p('morrell-site-home', 1365, 'The Morrell Ministries website on a phone'),
   morrellSiteVolunteer: p('morrell-site-volunteer', 1365, 'The volunteer form, which feeds the CRM'),
   morrellSiteContact: p('morrell-site-contact', 1365, 'The contact form, which feeds the CRM'),
+  // Verdikt, from JAK Showcase's mobile capture (25 Dec 2026). SAMPLE DATA from a
+  // generated journal, and only shots where the app's orange "SAMPLE DATA" band
+  // is in frame: five of the fourteen in the pack are scrolled and lose it.
+  verdiktEdge: p('verdikt-edge', 1688, 'What’s your edge? Verdikt’s edge screen on sample data: no proven edge yet, and roughly how many trades it would take'),
+  verdiktRewards: p('verdikt-rewards', 1688, 'Rewards that cannot be farmed by trading: leagues and XP on sample data'),
+  verdiktLimits: p('verdikt-limits', 1688, 'The limits you set, watched for you: drawdown floor, daily loss limit and profit target on sample data'),
+  verdiktPsychology: p('verdikt-psychology', 1688, 'A trading journal that grades the decision, not the outcome: emotions scored against the trader’s own sample record'),
 } as const satisfies Record<string, Screen>
 
 export type ScreenKey = keyof typeof SCREENS
@@ -83,3 +90,6 @@ export const PRIVACY_NOTE = 'Customer names, addresses and figures are changed f
 export const MORRELL_NOTE =
   'Every person’s name, email and phone number on these screens is a fake, and people in photos are blurred. '
   + 'The ministry’s name and branding are real, shown with its permission.'
+export const VERDIKT_NOTE =
+  'Every figure on these screens is sample data from a generated journal, not a real trading record. '
+  + 'The app says so in the band across the top of the screen.'

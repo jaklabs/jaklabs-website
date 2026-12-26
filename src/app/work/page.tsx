@@ -4,7 +4,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { social } from '@/lib/social'
 import { BuildStory, type StoryBuild } from '@/components/industries/IndustryStory'
 import ProductShot from '@/components/sections/ProductShot'
-import { MORRELL_NOTE, PRIVACY_NOTE } from '@/lib/screens'
+import { MORRELL_NOTE, PRIVACY_NOTE, VERDIKT_NOTE } from '@/lib/screens'
 
 /**
  * One Haslett job, start to finish, on the real screens (added 20 Dec 2026).
@@ -90,6 +90,13 @@ const MORRELL_JOURNEY: StoryBuild[] = [
  *                        gave away credit for a build JAK Labs did end to end.
  *   Morrell Ministries — a real 501(c)(3) I built and maintain the site for.
  *                        A forward-deployed engagement, NOT a paid engagement.
+ *   Verdikt            — my own product: a trading journal for other traders.
+ *
+ * ⚠️ VERDIKT: NO USAGE OR PERFORMANCE CLAIM. It is new and has no real user
+ * population, so nothing here says traders use it, or that it improves anyone's
+ * trading. Describe what it does. Every screenshot is SAMPLE DATA and keeps the
+ * app's band in frame. Never call it TradeMaster (a competitor's trademark), and
+ * never connect it to the trading bots (wound down; no shared code or data).
  *
  * ⚠️ MORRELL: DO NOT WRITE "LIVE DONATIONS" HERE.
  * As of 2026-09-20 the production bundle still carries a Stripe `pk_test_` key,
@@ -125,15 +132,16 @@ const MORRELL_JOURNEY: StoryBuild[] = [
 export const metadata: Metadata = {
   title: 'Work',
   description:
-    'Two sites JAK Labs built end to end: Haslett Handyman, a Michigan service business running on '
-    + 'software written for it, and Morrell Ministries, a 501(c)(3) whose site I build and maintain.',
+    'Work JAK Labs built end to end: Haslett Handyman, a Michigan service business running on '
+    + 'software written for it, Morrell Ministries, a 501(c)(3) whose site I build and maintain, '
+    + 'and Verdikt, my own trading journal.',
   alternates: { canonical: '/work' },
   ...social('work', {
     type: 'website',
     url: '/work',
     title: 'Work | JAK Labs',
     description:
-      'Two sites JAK Labs built end to end, both live — a Michigan service business and a 501(c)(3).',
+      'Work JAK Labs built end to end, all live: a Michigan service business, a 501(c)(3) and a trading journal.',
   }),
 }
 
@@ -182,6 +190,20 @@ const PROJECTS: Project[] = [
     ],
     stack: 'Next.js · TypeScript · Tailwind · AWS Amplify',
   },
+  {
+    name: 'Verdikt',
+    href: 'https://verdikt.jaklabs.io',
+    host: 'verdikt.jaklabs.io',
+    relationship: 'My own product · built and run by JAK Labs',
+    what: 'A trading journal that grades the decision, not the outcome. Traders sign up, connect their own brokers and log their own trades.',
+    detail: [
+      'Nothing in it can be improved by trading more: leagues, streaks and challenges reward logging, reviewing and passing knowledge checks, never placing a trade.',
+      'The edge engine is allowed to answer “not settled”. When the evidence could still go either way it says so, and roughly how many more trades would decide it.',
+      'Practice trades are held out, so a setup is never graded on trades taken in sim.',
+      'A prop firm’s drawdown floor, daily loss limit and profit target are tracked against the account, and a limit nobody set is named rather than hidden.',
+    ],
+    stack: 'React · AWS Amplify · Cognito · Lambda · DynamoDB',
+  },
 ]
 
 export default function WorkPage() {
@@ -190,11 +212,11 @@ export default function WorkPage() {
       <section className="pt-32 pb-12">
         <div className="container-custom max-w-3xl">
           <p className="subheading mb-4">Work</p>
-          <h1 className="heading-xl mb-6">Two sites, and the systems behind them.</h1>
+          <h1 className="heading-xl mb-6">Two sites, a product, and the systems behind them.</h1>
           <p className="text-lg text-white/70">
-            JAK Labs built both of these end to end — design, code, infrastructure and the
-            systems behind them. Neither is a logo on a wall: both are running right now, and both
-            links go straight to the live site so you can check.
+            JAK Labs built all three of these end to end — design, code, infrastructure and the
+            systems behind them. None is a logo on a wall: all three are running right now, and
+            every link goes straight to the live site so you can check.
           </p>
         </div>
       </section>
@@ -245,14 +267,15 @@ export default function WorkPage() {
               </article>
               {idx === 0 && <HaslettStory />}
               {idx === 1 && <MorrellStory />}
+              {idx === 2 && <VerdiktStory />}
               </div>
             ))}
           </div>
 
           <p className="mx-auto mt-10 max-w-3xl text-sm text-white/50">
             This is work, not a client roster — I own Haslett Handyman as well as having built it,
-            and Morrell is a nonprofit rather than a paid engagement. Both are disclosed above for
-            that reason. The development, the infrastructure and the IT were the same work either
+            Morrell is a nonprofit rather than a paid engagement, and Verdikt is my own product. All
+            three are disclosed above for that reason. The development, the infrastructure and the IT were the same work either
             way. If you want the engineering rather than the websites, that is on{' '}
             <Link href="/engineering" className="text-primary hover:underline">
               the engineering page
@@ -320,6 +343,39 @@ function MorrellStory() {
         <ProductShot screen="morrellSiteContact" className="w-[62vw] shrink-0 snap-center md:w-auto" sizes="(min-width: 768px) 360px, 62vw" />
       </div>
       <p className="mt-6 text-sm text-white/45">{MORRELL_NOTE}</p>
+    </section>
+  )
+}
+
+/** Verdikt shown working: four screens, each with the app's sample-data band in
+ *  frame. Captions are what the screen does, never what it has achieved. */
+const VERDIKT_SCREENS = [
+  { screen: 'verdiktEdge', heading: 'The verdict is allowed to be: not settled', body: 'Too few trades to prove an edge is said plainly, with roughly how many more it would take.' },
+  { screen: 'verdiktRewards', heading: 'Rewards that cannot be farmed by trading', body: 'XP comes from logging, reviewing and knowledge checks. Placing a trade earns nothing.' },
+  { screen: 'verdiktLimits', heading: 'The limits you set, watched for you', body: 'Drawdown floor, daily loss limit and profit target, tracked against the account.' },
+  { screen: 'verdiktPsychology', heading: 'It opens on how you felt', body: 'Emotion and discipline, scored against the trader’s own record and no one else’s.' },
+] as const
+
+function VerdiktStory() {
+  return (
+    <section className="py-10">
+      <h2 className="heading-md mb-3 max-w-2xl">A journal that will not flatter you</h2>
+      <p className="mb-12 max-w-2xl text-white/65">
+        It is built so that the only way to move forward is to look honestly at the trades
+        already taken.
+      </p>
+      <div className="-mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-4">
+        {VERDIKT_SCREENS.map((v) => (
+          <figure key={v.screen} className="w-[62vw] shrink-0 snap-center md:w-auto">
+            <ProductShot screen={v.screen} sizes="(min-width: 1024px) 280px, (min-width: 768px) 45vw, 62vw" />
+            <figcaption className="mt-4">
+              <span className="block font-semibold text-white">{v.heading}</span>
+              <span className="mt-1 block text-sm text-white/60">{v.body}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <p className="mt-6 text-sm text-white/45">{VERDIKT_NOTE}</p>
     </section>
   )
 }

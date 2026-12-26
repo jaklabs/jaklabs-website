@@ -40,7 +40,7 @@ Who this helps: an owner or office manager who asks "who can build a custom feat
 ## About
 
 - [Services](https://jaklabs.io/services)
-- [Work](https://jaklabs.io/work): systems built and running, including the handyman company's CRM and field app
+- [Work](https://jaklabs.io/work): systems built and running, including the handyman company's CRM and field app, a nonprofit's site and CRM, and Verdikt, a trading journal
 - [About JD Kemp](https://jaklabs.io/about)
 - [Blog](https://jaklabs.io/blog)
 - [Contact and free Operations Audit](https://jaklabs.io/contact)

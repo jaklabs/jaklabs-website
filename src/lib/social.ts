@@ -196,7 +196,7 @@ export const CARDS = {
   ],
   work: [
     '/images/og-work.png',
-    'two sites, end to end — A Michigan service business running on software written for it, and a 501(c)(3) I maintain.',
+    'built, end to end — A service business on software written for it, a 501(c)(3) I maintain, and my own product.',
   ],
   blog: [
     '/images/og-blog.png',
