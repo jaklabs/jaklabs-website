@@ -51,7 +51,7 @@ const READINGS = [
   { reaction: 'the water increases in volume', cat: 'Enhancer', jp: '強化系', code: 'force applied head-on' },
   { reaction: 'the taste changes', cat: 'Transmuter', jp: '変化系', code: 'glue, adapters, making things fit' },
   { reaction: 'impurities appear', cat: 'Conjurer', jp: '具現化系', code: 'types, schemas, structure declared first' },
-  { reaction: 'the water changes colour', cat: 'Emitter', jp: '放出系', code: 'async, queues, deploys, the edges' },
+  { reaction: 'the water changes color', cat: 'Emitter', jp: '放出系', code: 'async, queues, deploys, the edges' },
   { reaction: 'the leaf moves', cat: 'Manipulator', jp: '操作系', code: 'cron, pipelines, agents, control at distance' },
   { reaction: 'something else entirely', cat: 'Specialist', jp: '特質系', code: 'a reading that refuses the other five' },
 ]

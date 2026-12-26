@@ -62,7 +62,7 @@ const FAQ = [
   {
     q: 'What happens after the audit?',
     a: 'Nothing automatic. You get the results and the fixes. If you want someone to look at the '
-      + 'parts a tool cannot check — whether your booking flow completes, whether enquiries '
+      + 'parts a tool cannot check — whether your booking flow completes, whether inquiries '
       + 'reach you, where customers give up — that is the free 30-minute Operations Audit.',
   },
 ]

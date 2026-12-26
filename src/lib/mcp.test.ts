@@ -131,7 +131,7 @@ test('every service page the connector names is one llms.txt links to', () => {
 
 /* ---- request_audit ------------------------------------------------ */
 
-test('request_audit sends one enquiry with the AI-assistant source codes and returns no input back', async () => {
+test('request_audit sends one inquiry with the AI-assistant source codes and returns no input back', async () => {
   const { d, sent } = deps()
   const r = await call(d, 'request_audit', { ...GOOD, business: 'TEST Plumbing', software: 'Jobber' })
   assert.equal(r.isError, false)

@@ -119,7 +119,7 @@ export const CITIES: City[] = [
       detail:
         'Haslett Handyman is mine, and it was run the way most trade businesses are run: quotes '
         + 'in my head, jobs in a group chat, invoices going out when I remembered. I rebuilt it '
-        + 'so an enquiry becomes a ticket with the job details already attached, work orders are '
+        + 'so an inquiry becomes a ticket with the job details already attached, work orders are '
         + 'usable on a phone in a driveway, and invoices are raised off completed work instead of '
         + 'memory. That is where the figures on this site come from — not a case study somebody '
         + 'let me write, a company I still answer the phone for.',
@@ -128,7 +128,7 @@ export const CITIES: City[] = [
       'In person, same week, and it is a short drive wherever you are in the tri-county. This is '
       + 'the one city on this site where I can be standing in your shop the day after we talk.',
     nearestProgram:
-      'OpenAI\'s OpenWorks programme, which puts a paid AI coach into a city for free, has no '
+      'OpenAI\'s OpenWorks program, which puts a paid AI coach into a city for free, has no '
       + 'Michigan city at all. From Lansing the nearest pilot cities are South Bend and '
       + 'Cleveland, both in another state. If one ever lands here, go — and I will still be the '
       + 'person you call when you want it built rather than taught.',
@@ -199,7 +199,7 @@ export const CITIES: City[] = [
       + 'days rather than dropping in — which in practice works better for a shop floor anyway, '
       + 'because I see a whole shift rather than an hour of it.',
     nearestProgram:
-      'If you are waiting for one of the big free AI programmes to come to Detroit, as of '
+      'If you are waiting for one of the big free AI programs to come to Detroit, as of '
       + 'November 2026 none has: the OpenWorks pilot runs in 20 cities and Cleveland is the '
       + 'closest, in a different state. Michigan has none of them.',
     localBusiness: false,
@@ -267,7 +267,7 @@ export const CITIES: City[] = [
       'In person. Grand Rapids is about seventy minutes from me straight down I-96, which makes '
       + 'it the easiest place outside Lansing for me to be in the room on short notice.',
     nearestProgram:
-      'No free national AI programme currently runs in West Michigan. The nearest OpenWorks '
+      'No free national AI program currently runs in West Michigan. The nearest OpenWorks '
       + 'pilot cities to Grand Rapids are South Bend and Chicago, both outside the state, so an '
       + 'owner here who wants hands-on help has to either travel for it or pay somebody local.',
     localBusiness: false,
@@ -339,7 +339,7 @@ export const CITIES: City[] = [
       + 'into doing it over a call.',
     nearestProgram:
       'Ann Arbor has no shortage of people who will talk to you about AI, which makes it unlike '
-      + 'the rest of this list — but it still has no free national programme, with the nearest '
+      + 'the rest of this list — but it still has no free national program, with the nearest '
       + 'OpenWorks pilot cities being Cleveland and Chicago. What is scarce here is not advice, '
       + 'it is somebody who will build and then leave it working.',
     localBusiness: false,
@@ -408,9 +408,9 @@ export const CITIES: City[] = [
       + 'first conversation and for the week you start using what I built, and handle the rest '
       + 'between visits.',
     nearestProgram:
-      'Kalamazoo is, by geography, the closest Michigan city to one of these programmes: South '
+      'Kalamazoo is, by geography, the closest Michigan city to one of these programs: South '
       + 'Bend is an OpenWorks pilot city and it is roughly an hour and a half south. It is also '
-      + 'in Indiana, which is the whole point — the programme runs in 20 US cities and not one '
+      + 'in Indiana, which is the whole point — the program runs in 20 US cities and not one '
       + 'of them is in this state.',
     localBusiness: false,
     faq: [
@@ -431,7 +431,7 @@ export const CITIES: City[] = [
           + 'approach, I will tell you that rather than work around them.',
       },
       {
-        q: 'South Bend has one of the free programmes. Should I just go there?',
+        q: 'South Bend has one of the free programs. Should I just go there?',
         a: 'If you have never used any of this, genuinely yes — go, it is a good afternoon and it '
           + 'costs you a drive. What you will come back with is the ability to use a chat window, '
           + 'which is worth having and is not the same as having the job done. Come to me when '

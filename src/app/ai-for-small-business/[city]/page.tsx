@@ -229,7 +229,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
             </div>
             <div className="border-l-2 border-white/15 pl-6">
               <p className="text-xs uppercase tracking-wide text-white/40 mb-2">
-                The free programmes, from here
+                The free programs, from here
               </p>
               <p className="text-white/70">{c.nearestProgram}</p>
               <p className="text-xs text-white/30 mt-3">{INDEPENDENCE}</p>

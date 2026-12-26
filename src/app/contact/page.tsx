@@ -538,7 +538,7 @@ export default function ContactPage() {
                               type="button"
                               role="checkbox"
                               aria-checked={agreedToTerms}
-                              aria-label="I'm happy to be contacted about this enquiry"
+                              aria-label="I'm happy to be contacted about this inquiry"
                               onClick={() => setAgreedToTerms(!agreedToTerms)}
                               className={`mt-0.5 w-5 h-5 rounded border flex items-center justify-center flex-shrink-0 transition-all duration-300 ${
                                   agreedToTerms
@@ -559,7 +559,7 @@ export default function ContactPage() {
                             )}
                           </button>
                           <span className="text-sm text-white/60">
-                        I&apos;m happy for JAK Labs to contact me about this enquiry. Your
+                        I&apos;m happy for JAK Labs to contact me about this inquiry. Your
                         details are used to reply to you and nothing else.
                       </span>
                         </div>

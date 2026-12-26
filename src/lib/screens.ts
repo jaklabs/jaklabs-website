@@ -48,7 +48,7 @@ export const SCREENS = {
   crewWorkOrder: p('crew-work-order', 1343, 'A single work order: permission to enter, the tenant’s number and what it asks for'),
   crewCloseout: p('crew-closeout', 1274, 'The close-out form: what was done, materials, receipts and hours, which becomes the invoice'),
   crewJobPhotos: p('crew-job-photos', 1380, 'Job photos before, during and after, and the crew on the job'),
-  crewExamPrep: p('crew-exam-prep', 857, 'Exam prep inside the crew app: a BPI practice exam, a study deck and builder licence prep'),
+  crewExamPrep: p('crew-exam-prep', 857, 'Exam prep inside the crew app: a BPI practice exam, a study deck and builder license prep'),
 
   siteHome: p('site-home', 1365, 'The Haslett Handyman website on a phone'),
   siteHowWeWork: p('site-how-we-work', 1531, 'How we work: a written quote before anyone picks up a tool'),
@@ -68,7 +68,7 @@ export const SCREENS = {
   // Sadie's Place page (a face the blur missed). The counts and ages on the CRM
   // screens are blurred (22 Dec): they described the ministry's workload, not the
   // software, and the badges (overdue, blocked, signed) already show the feature.
-  morrellEnquiries: d('morrell-crm-enquiries', 995, 'The Morrell Ministries CRM: website enquiries, oldest unanswered first'),
+  morrellEnquiries: d('morrell-crm-enquiries', 995, 'The Morrell Ministries CRM: website inquiries, oldest unanswered first'),
   morrellVolunteers: d('morrell-crm-volunteers', 724, 'Volunteers: a role working with children or women in re-entry is blocked until a background check clears'),
   morrellSignatures: d('morrell-crm-esign', 449, 'Signatures: a board resolution out for e-signature, with how many directors have signed'),
   morrellGiving: d('morrell-crm-donations', 519, 'Giving: donors and gifts, showing nothing received because donations are not live yet'),

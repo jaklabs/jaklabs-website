@@ -106,7 +106,7 @@ export const PROOF: ProofPoint[] = [
   { value: '$285K', claim: 'invoiced through software I wrote and still operate', fact: 'haslett-invoiced' },
   { value: '$269K', claim: 'of that collected, with $2,906 more than 30 days late', fact: 'haslett-collected' },
   { value: '439', claim: 'jobs carried end to end — completed, billed or paid', fact: 'haslett-jobs' },
-  { value: '3,648', claim: 'transactions categorised without anyone touching them', fact: 'haslett-transactions' },
+  { value: '3,648', claim: 'transactions categorized without anyone touching them', fact: 'haslett-transactions' },
   { value: '~140 hours', claim: 'of admin taken out of my own week', fact: 'haslett-hours' },
   { value: 'one engineer', claim: 'start to production, including the infrastructure', fact: 'headcount' },
 ]
@@ -187,7 +187,7 @@ export const COMPARISON: CompareRow[] = [
   {
     question: 'What you get',
     workshop:
-      'Training, and a licence. You and your staff learn to use a chat window, and you have '
+      'Training, and a license. You and your staff learn to use a chat window, and you have '
       + 'seats to log into afterwards.',
     build:
       'Something that runs. A job that used to need a person doing it now happens without one, '
@@ -256,9 +256,9 @@ export const FAQ: Faq[] = [
   {
     q: 'Are you an OpenWorks partner?',
     a: `No. ${INDEPENDENCE} I am a single engineer in the Lansing area who builds operations `
-      + 'software, and I mention those programmes on this page only because a free workshop is '
+      + 'software, and I mention those programs on this page only because a free workshop is '
       + 'a sensible first step and you should know the difference between it and what I do. If '
-      + 'one of those programmes reaches your town, go.',
+      + 'one of those programs reaches your town, go.',
   },
   {
     q: 'What happens to my data?',
@@ -272,7 +272,7 @@ export const FAQ: Faq[] = [
     q: 'How long does it take?',
     a: `Two to four weeks for a first build, and the free half-hour can happen this week. `
       + 'The reason it is weeks rather than months is that I start with one job rather than '
-      + 'your whole operation — if somebody is quoting you a six-month programme for a business '
+      + 'your whole operation — if somebody is quoting you a six-month program for a business '
       + 'with eleven employees, that is a reason to ask what they are actually building.',
   },
   {

@@ -432,7 +432,7 @@ export default function VerdiktPage() {
             </p>
             <p>
               The language model gets the <span className="vk-fg font-medium">weekly review</span>{' '}
-              instead, where synthesising a week of your behaviour is genuinely the value and a few
+              instead, where synthesizing a week of your behavior is genuinely the value and a few
               seconds of latency costs nothing.
             </p>
           </div>

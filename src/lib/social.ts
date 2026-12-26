@@ -178,7 +178,7 @@ export const CARDS = {
   ],
   telehealth: [
     '/images/og-telehealth.png',
-    'be the platform — Multi-tenant telehealth with real tenant isolation. Licence it, or acquire it.',
+    'be the platform — Multi-tenant telehealth with real tenant isolation. License it, or acquire it.',
   ],
   quarry: [
     '/images/og-quarry.png',

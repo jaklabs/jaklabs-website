@@ -110,7 +110,7 @@ const MAILTO =
 const METRICS = [
   { n: '$285K', k: 'invoiced through it · $2,906 over 30 days late' },
   { n: '439', k: 'jobs carried to complete, billed or paid' },
-  { n: '3,648', k: 'bank transactions auto-categorised' },
+  { n: '3,648', k: 'bank transactions auto-categorized' },
   { n: '~140', unit: ' hrs', k: 'of admin removed from my week (my estimate)' },
 ]
 
@@ -119,7 +119,7 @@ const FEATURES = [
   ['One-click approve → auto-invoice', 'with a multi-rate crew billing engine'],
   ['Unified lead intake', 'Angi, website and email, spam-filtered into one queue'],
   ['QuickBooks + Plaid sync', 'and receipt OCR through Claude vision'],
-  ['Profit First accounting', 'transactions auto-categorised into envelopes'],
+  ['Profit First accounting', 'transactions auto-categorized into envelopes'],
   ['Crew mobile app', 'field close-outs and per-person hours, lead and helper rates'],
   ['ROI dashboard', 'plus contractor performance tracking'],
   ['AWS serverless', 'Lambda · DynamoDB · Cognito · SES · CloudFront, all Terraform'],
@@ -272,7 +272,7 @@ export default function OpsPlatformPage() {
           </div>
           <p className="hz-faint mt-4 text-xs">
             Real figures from the running system, not projections. The hours are my own estimate and
-            are labelled as one; the rest come out of the database and QuickBooks.
+            are labeled as one; the rest come out of the database and QuickBooks.
           </p>
         </div>
       </section>

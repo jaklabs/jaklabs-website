@@ -81,7 +81,7 @@ export default function PrivacyPage() {
 
       <H2>How we use it</H2>
       <UL>
-        <li>To reply to your enquiry, and to confirm and remind you of a call you booked</li>
+        <li>To reply to your inquiry, and to confirm and remind you of a call you booked</li>
         <li>To scope, price and deliver work you hire us for, and to invoice and keep records</li>
         <li>To understand which ways of finding us actually work, such as search, referrals or AI assistants</li>
         <li>To keep the website and our systems secure and free of spam</li>
@@ -119,7 +119,7 @@ export default function PrivacyPage() {
         </li>
         <li>
           <B>We never send your information back to the assistant.</B> It can see our services and published prices,
-          which are public. It can&rsquo;t see any client, enquiry or booking.
+          which are public. It can&rsquo;t see any client, inquiry or booking.
         </li>
         <li>
           <B>A request is not a booking or a price.</B> JD reads every request and replies by email.
@@ -140,7 +140,7 @@ export default function PrivacyPage() {
 
       <H2>How long we keep it</H2>
       <P>
-        We keep enquiries and client records for as long as we need them to reply, do and stand behind the work, and to
+        We keep inquiries and client records for as long as we need them to reply, do and stand behind the work, and to
         keep the business and tax records the law requires. We protect them with access controls, and only the people who
         need them can see them.
       </P>

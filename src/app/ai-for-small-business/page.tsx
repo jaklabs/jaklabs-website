@@ -278,7 +278,7 @@ export default function AiForSmallBusinessPage() {
               one of their partners. There is an FAQ entry saying so outright as
               well, because this line is small and that question is expensive. */}
           <p className="mt-10 max-w-3xl text-sm text-white/40">
-            {INDEPENDENCE} I mention these programmes because a free workshop is a sensible first
+            {INDEPENDENCE} I mention these programs because a free workshop is a sensible first
             step and you deserve to know the difference between it and what I sell.{' '}
             <a
               href={OPENWORKS.source}
@@ -286,7 +286,7 @@ export default function AiForSmallBusinessPage() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Their programme is described here
+              Their program is described here
             </a>
             ; details were read in {OPENWORKS.asOf} and theirs to change.
           </p>
@@ -383,13 +383,13 @@ export default function AiForSmallBusinessPage() {
             <p className="text-white/70 mb-8">
               Run the free website check first — thirty seconds, no signup, no email — and you
               will see what a customer on a phone actually experiences. Then book the half-hour,
-              where I look at the part a tool cannot see: whether enquiries arrive, whether the
+              where I look at the part a tool cannot see: whether inquiries arrive, whether the
               booking completes, and where people give up.
             </p>
             <div className="flex flex-wrap gap-4">
               <Link href="/website-audit" className="btn-primary">Run the free website check</Link>
               {/* ⚠️ Plain /contact, with NO campaign code. Attributing a pillar-page
-                  enquiry to Lansing because Lansing is where I live would be an
+                  inquiry to Lansing because Lansing is where I live would be an
                   invented answer to "which page produced this lead", and a wrong
                   attribution is worse than none: it survives in the CRM looking
                   exactly like a real one. Only the city pages carry a code. */}

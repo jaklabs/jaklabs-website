@@ -226,7 +226,7 @@ export default function AuraPage() {
             <p className="mb-2 font-mono text-lg font-semibold">revisit_ratio</p>
             <p className="text-muted-foreground">
               The share of files you touched in more than one calendar month. It separates
-              maintained work from dump-and-run, it is invisible to anyone optimising for stars, and
+              maintained work from dump-and-run, it is invisible to anyone optimizing for stars, and
               it cannot be faked without actually doing it.{' '}
               <span className="text-foreground">
                 Every vanity metric rewards volume. This one rewards coming back.
@@ -360,7 +360,7 @@ export default function AuraPage() {
 
           <p className="mt-8 max-w-2xl text-sm text-muted">
             Aura is free and permissively licensed, and it is here because auditability is the whole
-            point — a restrictive licence would defeat it. If you want the same standard applied to
+            point — a restrictive license would defeat it. If you want the same standard applied to
             software you actually depend on,{' '}
             <Link href="/contact" className="text-primary-light underline underline-offset-4">
               that is what JAK Labs does for a living

@@ -171,7 +171,7 @@ export default function AuditTool() {
           <div className="mt-10 rounded-xl border border-purple-400/30 bg-purple-500/5 px-6 py-6">
             <p className="text-white/80">
               This checks seven things automatically. It cannot tell you whether your booking
-              flow actually completes, whether enquiries reach your inbox, or where people
+              flow actually completes, whether inquiries reach your inbox, or where people
               give up — which is usually where the money is.
             </p>
             <p className="mt-3 text-white/60">

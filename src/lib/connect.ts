@@ -338,7 +338,7 @@ export const PLATFORM_PAGES: Record<Platform['id'], PlatformPage> = {
       },
       {
         q: 'Does the GoHighLevel Jobber integration sync jobs and quotes?',
-        a: 'Not as of December 2026. HighLevel’s help centre describes a two-way sync of clients and contacts only, without Jobber custom fields, notes or attachments.',
+        a: 'Not as of December 2026. HighLevel’s help center describes a two-way sync of clients and contacts only, without Jobber custom fields, notes or attachments.',
       },
       NOT_PARTNER('HighLevel'),
     ],

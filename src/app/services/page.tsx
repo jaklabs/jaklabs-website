@@ -41,11 +41,11 @@ const stats = [
  * are read as a RATE unless something in between forbids it.
  */
 const services = [
-    { id: 'ai-reliability', title: 'AI Reliability Audit', description: 'Your AI feature reviewed before it ships a wrong or unsafe answer. Eval harness, retrieval gates, a prioritised fix list.', href: '#ai-reliability' },
+    { id: 'ai-reliability', title: 'AI Reliability Audit', description: 'Your AI feature reviewed before it ships a wrong or unsafe answer. Eval harness, retrieval gates, a prioritized fix list.', href: '#ai-reliability' },
     { id: 'llm-sprint', title: 'LLM Integration Sprint', description: 'One production-ready AI feature, built end-to-end on your stack and your data — with the gates that keep it honest.', href: '#llm-sprint' },
     { id: 'ops-automation', title: 'Ops-Automation Build', description: 'One manual workflow automated: lead intake to ticketing to invoicing, receipt OCR, accounting sync. The Haslett build.', href: '#ops-automation' },
     { id: 'local-seo', title: 'Local SEO Audit', description: 'Why a local business does not show up, in priority order — technical, local pack and structure. Fixed price, no retainer.', href: '#local-seo' },
-    { id: 'front-office', title: 'Front Office', description: 'The follow-up happens without you remembering it — enquiries answered, quotes chased, invoices followed. You approve; you never write it.', href: '#front-office' },
+    { id: 'front-office', title: 'Front Office', description: 'The follow-up happens without you remembering it — inquiries answered, quotes chased, invoices followed. You approve; you never write it.', href: '#front-office' },
     { id: 'embedded', title: 'Embedded Engineering', description: 'I join your team for a stretch and ship on your real systems. Forward-deployed, monthly, no recruiter.', href: '#embedded' },
 ]
 
@@ -84,7 +84,7 @@ const pricingPlans = [
         color: 'neon-cyan',
         features: [
             { category: 'What I review', items: ['Prompts, retrieval and data flow end to end', 'Failure modes — where it breaks and how quietly', 'What reaches a user without being checked'] },
-            { category: 'What you get', items: ['An evaluation-harness design for your system', 'Retrieval-quality gate recommendations', 'A prioritised, plain-English fix list', 'A 45-minute walkthrough'] },
+            { category: 'What you get', items: ['An evaluation-harness design for your system', 'Retrieval-quality gate recommendations', 'A prioritized, plain-English fix list', 'A 45-minute walkthrough'] },
             { category: 'Why me', items: ['I built a PHI-grade reliability layer for a HIPAA telehealth platform', 'Eval + retrieval gates that verify output before it could reach a patient'] },
             { category: 'What happens next', items: ['The fix list is the scope for a build — priced separately, never assumed'] },
         ]
@@ -127,7 +127,7 @@ const pricingPlans = [
         color: 'neon-cyan',
         features: [
             { category: 'What I check', items: ['The technical floor — speed, mobile, whether Google can index you at all', 'Google Business Profile and the local pack, which is what actually ranks locally', 'Page structure and internal links — what your site says it is about', 'Whether a phone on a phone can tap to call you'] },
-            { category: 'What you get', items: ['A prioritised fix list, worst-first, in plain English', 'The specific pages and the specific lines to change', 'A 45-minute walkthrough of why each one matters', 'Everything written so your own developer could do it'] },
+            { category: 'What you get', items: ['A prioritized fix list, worst-first, in plain English', 'The specific pages and the specific lines to change', 'A 45-minute walkthrough of why each one matters', 'Everything written so your own developer could do it'] },
             { category: 'Why me', items: ['I swept 456 Michigan business sites with my own tooling and read every result', '154 of them had no tappable phone number on a mobile screen', 'I run a local service business, so I know which of these actually costs a call'] },
             { category: 'What this is not', items: ['Not a retainer, and not a ranking promise — nobody can sell you a position', 'The fixes are quoted separately if you want me to do them, never assumed'] },
         ]
@@ -161,11 +161,11 @@ const pricingPlans = [
         subtitle: subtitle(OFFERS.opsAutomation),
         description: 'Your team is drowning in manual work that a system should be doing. This is the build I did for my own business first.',
         depth:
-            'This is the build I did for my own company before I sold it to anybody. Enquiries arrive '
+            'This is the build I did for my own company before I sold it to anybody. Inquiries arrive '
             + 'by email, by form and by phone and become tickets with the job details already attached; '
             + 'work orders that no product has a name for get read and scheduled; invoices are raised '
             + 'from completed work rather than from somebody’s memory; receipts are read and filed; the '
-            + 'books reconcile. $285K invoiced and 3,648 transactions auto-categorised through it, and '
+            + 'books reconcile. $285K invoiced and 3,648 transactions auto-categorized through it, and '
             + 'about 140 hours of admin removed from my own week. The point is not the '
             + 'automation. It is that the business stops depending on one person being available.',
         products: ['opsPlatform', 'ballast', 'payments'] as ProductKey[],
@@ -173,7 +173,7 @@ const pricingPlans = [
         features: [
             { category: 'What gets automated', items: ['Lead intake → ticketing → scheduling → invoicing', 'Receipt and document OCR', 'QuickBooks / Plaid sync and clean books', 'The follow-up that only happens when someone remembers'] },
             { category: 'Built on your stack', items: ['Your tools where they work, replaced where they do not', 'AWS, Terraform-managed', 'Yours to keep — no platform lock-in'] },
-            { category: 'Why me', items: ['I built exactly this for Haslett Handyman and I still operate it', '$285K invoiced, 99% of it collected or not yet due', '3,648 transactions auto-categorised', '~140 hours of admin removed'] },
+            { category: 'Why me', items: ['I built exactly this for Haslett Handyman and I still operate it', '$285K invoiced, 99% of it collected or not yet due', '3,648 transactions auto-categorized', '~140 hours of admin removed'] },
             { category: 'Optional after', items: [`${subtitle(OFFERS.support)} — to keep it running, improved and supported`] },
             { category: 'Or have it run for you', items: ['Front Office, below — the follow-up happens without you remembering it'] },
         ]
@@ -186,16 +186,16 @@ const pricingPlans = [
         depth:
             'The follow-up is the work that only gets done when someone remembers, which means it '
             + 'gets done when things are quiet and not when they are busy — exactly backwards. '
-            + 'Enquiries answered, quotes chased, invoices followed up, review requests sent: it runs '
+            + 'Inquiries answered, quotes chased, invoices followed up, review requests sent: it runs '
             + 'whether or not anyone is thinking about it. You read every message before it goes; '
             + 'nothing is sent in your name that you have not seen. Priced per business rather than per '
-            + 'message, because a handyman fielding forty enquiries a month and a med spa fielding four '
+            + 'message, because a handyman fielding forty inquiries a month and a med spa fielding four '
             + 'hundred are not the same job, and a volume table prices the thing by message count when '
             + 'what you are actually buying is \u201cnobody gets missed\u201d.',
         products: ['payments'] as ProductKey[],
         color: 'neon-purple',
         features: [
-            { category: 'What gets handled', items: ['Every new enquiry picked up and answered', 'Every quote chased until there is an answer', 'Invoices followed up without you chasing them', 'Replies read and routed, not left sitting in an inbox'] },
+            { category: 'What gets handled', items: ['Every new inquiry picked up and answered', 'Every quote chased until there is an answer', 'Invoices followed up without you chasing them', 'Replies read and routed, not left sitting in an inbox'] },
             // ⚠️ THIS IS THE DIFFERENTIATOR AND IT IS A DECIDED POSITION, not copy.
             // JD, 2026-11-07: the approval gate stays whole, no auto-approve
             // (foundation-agent/DECISIONS.md). The commoditised tier of this market
@@ -314,9 +314,9 @@ function PricingCard({ plan, index }: { plan: typeof pricingPlans[0]; index: num
                     say what you GET; this says what the work actually is and
                     what failure it is aimed at, which is the thing a buyer is
                     trying to work out and the thing bullet lists are worst at.
-                    Left-aligned on purpose — centred prose at this length is
+                    Left-aligned on purpose — centered prose at this length is
                     unreadable, and `mobile-center` on the wrapper would
-                    otherwise centre it on a phone. */}
+                    otherwise center it on a phone. */}
                 <p className="mb-8 text-left text-sm leading-relaxed text-white/60">{plan.depth}</p>
                 <div className="space-y-6 mb-8">
                     {plan.features.map((feature, idx) => (

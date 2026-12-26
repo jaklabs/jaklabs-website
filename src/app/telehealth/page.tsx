@@ -101,7 +101,7 @@ const plexMono = localFont({
 
 const MAILTO =
   CONTACT_MAILTO + '?subject='
-  + encodeURIComponent('Telehealth platform — licence or acquire')
+  + encodeURIComponent('Telehealth platform — license or acquire')
   + '&body='
   + encodeURIComponent(
     'Hi JD,\n\nI read the telehealth page. Here is what we are building:\n\n'
@@ -142,7 +142,7 @@ const AUDIENCE = [
 
 const PATHS = [
   {
-    lab: 'Licence — run your own telehealth',
+    lab: 'License — run your own telehealth',
     h: 'For a clinic or brand',
     who: 'You want your own branded telehealth, owned for good.',
     feature: true,
@@ -176,7 +176,7 @@ const STEPS = [
 ]
 
 export const metadata: Metadata = {
-  title: 'Telehealth platform — licence it, or acquire it',
+  title: 'Telehealth platform — license it, or acquire it',
   description:
     'A multi-tenant, network-agnostic telehealth platform with PostgreSQL row-level tenant '
     + 'isolation, an LLM reliability layer and 608 passing tests. HIPAA-ready architecture. '
@@ -188,7 +188,7 @@ export const metadata: Metadata = {
     title: 'The platform for people who want to be the platform.',
     description:
       'Multi-tenant telehealth infrastructure with hard tenant isolation and a reliability layer '
-      + 'in front of the model. Licence it or acquire it.',
+      + 'in front of the model. License it or acquire it.',
   }),
 }
 
@@ -214,7 +214,7 @@ export default function TelehealthPage() {
             </h1>
             <p className="text-lg leading-relaxed">
               A multi-tenant, network-agnostic telehealth platform with hard tenant isolation, an LLM
-              reliability layer, and the legal starter set already drafted. Licence it to run your own
+              reliability layer, and the legal starter set already drafted. License it to run your own
               telehealth, or acquire it to become the provider.
             </p>
             <p
@@ -222,7 +222,7 @@ export default function TelehealthPage() {
               style={{ background: 'var(--tl-teal-ghost)', borderColor: 'var(--tl-line)' }}
             >
               <span className="h-1.5 w-1.5 rounded-full" style={{ background: 'var(--tl-teal)' }} />
-              Licence or acquire + deployment · you own the IP
+              License or acquire + deployment · you own the IP
             </p>
             <div className="mt-8 flex flex-wrap gap-3.5">
               <a href={MAILTO} className="tl-btn">Book a call</a>
@@ -327,7 +327,7 @@ export default function TelehealthPage() {
                 <b className="font-semibold">Said plainly, because it matters:</b> those documents are
                 starter drafts for a healthcare attorney to finalise. They are not compliant
                 as-written, and no software is &ldquo;HIPAA-compliant&rdquo; by itself — compliance is
-                a property of your whole programme, not of a codebase. Do not accept PHI on this or
+                a property of your whole program, not of a codebase. Do not accept PHI on this or
                 any platform until your attorney has finalised the BAA. Anyone selling you
                 &ldquo;compliant on day one&rdquo; is selling you a risk they will not be carrying.
               </p>
@@ -354,7 +354,7 @@ export default function TelehealthPage() {
       {/* Two ways in */}
       <section className="pb-14">
         <div className="container-custom max-w-4xl">
-          <Head eyebrow="Two ways in">Licence it, or acquire it.</Head>
+          <Head eyebrow="Two ways in">License it, or acquire it.</Head>
           <div className="grid gap-4 md:grid-cols-2 tl-stagger">
             {PATHS.map((p, i) => (
               <div

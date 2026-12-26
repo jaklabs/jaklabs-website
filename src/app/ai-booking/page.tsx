@@ -50,16 +50,16 @@ const OUTCOMES = [
   { h: 'Found', p: 'You show up when someone asks an assistant for your kind of work in your towns.' },
   { h: 'Understood', p: 'The assistant gets your services, area, hours and price ranges right, in your words.' },
   { h: 'Booked', p: 'The booking lands in the calendar you already run, with no platform fee per lead.' },
-  { h: 'Tracked', p: 'Every enquiry is marked with whether an AI assistant sent it, so you know what it is worth.' },
+  { h: 'Tracked', p: 'Every inquiry is marked with whether an AI assistant sent it, so you know what it is worth.' },
   { h: 'Paid, if you want it', p: 'A deposit or checkout can ride along with the booking, as payment providers open it up.' },
 ]
 
 const DELIVERABLES = [
   'Your business set up for AI assistants: services, towns, hours and price ranges, written with you.',
   'A way for assistants to book you directly, into the calendar or CRM you already use.',
-  'AI-referred enquiries labelled in your CRM, with a monthly count beside your other lead sources.',
+  'AI-referred inquiries labeled in your CRM, with a monthly count beside your other lead sources.',
   'A monthly check that the major assistants still describe and book you correctly.',
-  'Optional: deposits or checkout on bookings an assistant makes, set up on your payment provider’s own programme once it supports it.',
+  'Optional: deposits or checkout on bookings an assistant makes, set up on your payment provider’s own program once it supports it.',
 ]
 
 const FAQ = [
@@ -77,7 +77,7 @@ const FAQ = [
   },
   {
     q: 'How will I know if a job came from an AI assistant?',
-    a: 'Every enquiry is labelled with whether an assistant sent it, and you get a monthly count next to your other lead sources.',
+    a: 'Every inquiry is labeled with whether an assistant sent it, and you get a monthly count next to your other lead sources.',
   },
   {
     q: 'What does it cost?',
@@ -216,7 +216,7 @@ export default function AiBookingPage() {
             <div className="rounded-3xl border border-white/10 bg-secondary/30 p-7">
               <h3 className="text-xl font-semibold text-white">My handyman company</h3>
               <p className="mt-3 leading-relaxed text-white/70">
-                Set up so assistants can read its services, towns and price ranges. Every enquiry now records
+                Set up so assistants can read its services, towns and price ranges. Every inquiry now records
                 whether an AI assistant sent it. I run it on software I wrote, with $285K invoiced through it.
               </p>
             </div>

@@ -97,7 +97,7 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
           </p>
           <h1 className="heading-xl mb-6">{g.title}</h1>
           <p className="text-xl leading-relaxed text-white/80">{g.lead}</p>
-          <p className="mt-4 text-sm text-white/45">Checked {CHECKED} against {p.name}’s own help centre and terms. These change, so I check again before I build.</p>
+          <p className="mt-4 text-sm text-white/45">Checked {CHECKED} against {p.name}’s own help center and terms. These change, so I check again before I build.</p>
 
           {g.sections.map((s) => (
             <section key={s.h} className="mt-12">

@@ -87,7 +87,7 @@ const MAILTO =
   + encodeURIComponent(
     'Hi JD,\n\nI read the Quarry page. Here is how we grow:\n\n'
     + '- What we are: \n- Channels we use: \n- Where we are unsure of the line: \n'
-    + '- Free core / agency licence / embed: \n\n',
+    + '- Free core / agency license / embed: \n\n',
   )
 
 const VERDICTS = [
@@ -149,7 +149,7 @@ const TIERS = [
     ],
   },
   {
-    lab: 'Commercial licence',
+    lab: 'Commercial license',
     h: 'Agency',
     price: '$2,400',
     per: '/yr',
@@ -162,7 +162,7 @@ const TIERS = [
     ],
   },
   {
-    lab: 'Commercial licence',
+    lab: 'Commercial license',
     h: 'Embed / OEM',
     price: 'from $12,000',
     per: '/yr',
@@ -184,7 +184,7 @@ const TIERS = [
       'Hosted API — nothing to run',
       'Register updates as a live feed',
       'Retained audit log for your records',
-      'No licence needed; I host it',
+      'No license needed; I host it',
     ],
   },
 ]
@@ -443,7 +443,7 @@ export default function QuarryPage() {
 
           <p className="qy-faint mt-5 text-xs">
             What you are buying is speed, not exclusivity. Paid coverage reaches the public register
-            on the same open licence 90 days later — a compliance tool that hides its rules is not
+            on the same open license 90 days later — a compliance tool that hides its rules is not
             one worth trusting.
           </p>
         </div>
@@ -466,7 +466,7 @@ export default function QuarryPage() {
               <p>
                 It is not public yet, and the reason is the same discipline the product sells.{' '}
                 <b className="font-semibold">
-                  An attorney has not yet signed off on the GREEN/RED boundary cases or the licence
+                  An attorney has not yet signed off on the GREEN/RED boundary cases or the license
                   structure.
                 </b>{' '}
                 The brief is written and with counsel. Until it comes back, the register stays

@@ -192,7 +192,7 @@ export const GUIDES: Guide[] = [
     faq: [
       {
         q: 'Does Jobber sync with QuickBooks Desktop?',
-        a: 'No. Jobber’s help centre lists QuickBooks Online as the supported sync.',
+        a: 'No. Jobber’s help center lists QuickBooks Online as the supported sync.',
       },
       {
         q: 'Why does the Jobber QuickBooks sync fail on duplicate clients?',
@@ -313,7 +313,7 @@ export const GUIDES: Guide[] = [
         h: 'How to get a key',
         p: [
           'Your account has to be on MAX. An admin creates the key in Housecall Pro under My Apps, All Apps, API Key Management, and chooses full access or read-only.',
-          'Housecall Pro does not support the API itself. Its help centre points owners to freelance sites to find a developer.',
+          'Housecall Pro does not support the API itself. Its help center points owners to freelance sites to find a developer.',
         ],
       },
       {
@@ -334,7 +334,7 @@ export const GUIDES: Guide[] = [
     faq: [
       {
         q: 'Which Housecall Pro plan includes the API?',
-        a: 'MAX. Housecall Pro’s help centre says the API is available only to Pros on a MAX plan.',
+        a: 'MAX. Housecall Pro’s help center says the API is available only to Pros on a MAX plan.',
       },
       {
         q: 'Who can create a Housecall Pro API key?',
@@ -424,7 +424,7 @@ export const GUIDES: Guide[] = [
     faq: [
       {
         q: 'Which ServiceTitan package can build custom reports?',
-        a: 'The Works, according to ServiceTitan’s help centre. Rollups across locations need Enterprise Hub.',
+        a: 'The Works, according to ServiceTitan’s help center. Rollups across locations need Enterprise Hub.',
       },
       {
         q: 'Can I get ServiceTitan data into Power BI?',
@@ -445,7 +445,7 @@ export const GUIDES: Guide[] = [
       {
         h: 'What the sync carries',
         p: [
-          'HighLevel’s help centre describes a two-way sync of clients and contacts: name, email, phone, address, lead source and tags, with a link back to the client in Jobber.',
+          'HighLevel’s help center describes a two-way sync of clients and contacts: name, email, phone, address, lead source and tags, with a link back to the client in Jobber.',
           'It does not carry Jobber custom fields, notes or attachments. Quotes, jobs and invoices are not listed. One HighLevel sub-account connects to one Jobber account, and the sync cannot be paused.',
         ],
       },
@@ -470,7 +470,7 @@ export const GUIDES: Guide[] = [
       },
       {
         q: 'Does it sync Jobber custom fields?',
-        a: 'No. HighLevel’s help centre says custom fields, notes and attachments are not synced.',
+        a: 'No. HighLevel’s help center says custom fields, notes and attachments are not synced.',
       },
       {
         q: 'Can I connect two HighLevel sub-accounts to one Jobber account?',
@@ -511,11 +511,11 @@ export const GUIDES: Guide[] = [
     faq: [
       {
         q: 'Do invoice changes in GoHighLevel sync back to QuickBooks?',
-        a: 'Not for invoices imported from QuickBooks, according to HighLevel’s help centre.',
+        a: 'Not for invoices imported from QuickBooks, according to HighLevel’s help center.',
       },
       {
         q: 'Do draft invoices sync to QuickBooks?',
-        a: 'No. HighLevel’s help centre says draft invoices do not sync.',
+        a: 'No. HighLevel’s help center says draft invoices do not sync.',
       },
       {
         q: 'Is full two-way QuickBooks sync coming?',

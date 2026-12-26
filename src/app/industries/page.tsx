@@ -11,7 +11,7 @@ import { ThreeProblems, IndustryPicker, type Stage } from '@/components/industri
 const STAGES: Stage[] = [
   {
     title: 'Getting work in',
-    line: 'Every enquiry lands in one queue, sorted by whose move it is and how long it has waited.',
+    line: 'Every inquiry lands in one queue, sorted by whose move it is and how long it has waited.',
     screen: 'crmLeads',
   },
   {
@@ -105,7 +105,7 @@ export default function IndustriesPage() {
             <h2 className="heading-lg mb-4 max-w-2xl">Find your business</h2>
             <p className="mb-10 max-w-2xl text-white/60">
               Two of these I have shipped and can show you. The rest share one shape: a queue of
-              documents or enquiries that a person reads one at a time.
+              documents or inquiries that a person reads one at a time.
             </p>
           </Reveal>
           <IndustryPicker

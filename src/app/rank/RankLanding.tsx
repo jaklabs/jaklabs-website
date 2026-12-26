@@ -311,7 +311,7 @@ export default function RankLanding() {
             </h3>
             <p style={{ fontSize: 17 }}>
               The share of files you touched in more than one calendar month. It separates maintained
-              work from dump-and-run, it&rsquo;s invisible to anyone optimising for stars, and{' '}
+              work from dump-and-run, it&rsquo;s invisible to anyone optimizing for stars, and{' '}
               <strong>it can&rsquo;t be faked without actually doing it.</strong> Every vanity metric
               rewards volume. This one rewards coming back.
             </p>
@@ -588,7 +588,7 @@ $ `}<b>python3 -m aurarank.portfolio ~/code/*/</b>
             </div>
             <div className="muted" style={{ maxWidth: '44ch' }}>
               Open source, permissively licensed, forkable. Auditability is the whole point — a
-              restrictive licence would defeat it.
+              restrictive license would defeat it.
             </div>
           </div>
         </div>

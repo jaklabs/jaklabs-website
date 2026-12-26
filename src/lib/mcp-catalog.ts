@@ -25,7 +25,7 @@ export const MCP_SERVICES: readonly ServiceIn[] = [
   {
     name: 'Get found and booked by AI assistants',
     path: '/ai-booking',
-    summary: 'Sets a service business up so ChatGPT, Gemini and Claude can find it, describe it correctly and book it, with every AI-referred enquiry tracked.',
+    summary: 'Sets a service business up so ChatGPT, Gemini and Claude can find it, describe it correctly and book it, with every AI-referred inquiry tracked.',
   },
   {
     name: 'Managed AI',

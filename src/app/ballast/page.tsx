@@ -134,12 +134,12 @@ const MAILTO =
 const READOUT = [
   { n: '$285K', k: 'invoiced through it · $2,906 more than 30 days late' },
   { n: '439', k: 'jobs carried to complete, billed or paid' },
-  { n: '3,648', k: 'bank transactions categorised with nobody touching them' },
+  { n: '3,648', k: 'bank transactions categorized with nobody touching them' },
   { n: '93', k: 'scheduled automations running · 19 of them move real money' },
 ]
 
 const DOES = [
-  ['Email turns into a job', 'an enquiry lands and becomes a ticket without anyone opening it'],
+  ['Email turns into a job', 'an inquiry lands and becomes a ticket without anyone opening it'],
   ['Approve once, invoice itself', 'multi-rate crew billing, lead and helper rates'],
   ['Every lead in one queue', 'website, email and marketplaces, spam filtered out'],
   ['The books stay current', 'QuickBooks and bank sync, receipts read by camera'],

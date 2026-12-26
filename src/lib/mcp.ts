@@ -105,7 +105,7 @@ export const TOOLS = [
     title: 'Request a free Operations Audit',
     description:
       'Send a request for the free 30-minute Operations Audit to JAK Labs for the person, with their permission. '
-      + 'It arrives as an ordinary website enquiry that JD Kemp reads. It does NOT book a time, agree a price or take '
+      + 'It arrives as an ordinary website inquiry that JD Kemp reads. It does NOT book a time, agree a price or take '
       + 'payment: JD replies by email to arrange the call. Name, email and a description of what they want help with '
       + 'are required.',
     inputSchema: {

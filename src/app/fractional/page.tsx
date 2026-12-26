@@ -99,7 +99,7 @@ const GETTING = [
 // document got wrong.
 const NUMBERS = [
   { n: '$285K', k: 'invoiced through it · $2,906 over 30 days late' },
-  { n: '3,648', k: 'transactions auto-categorised' },
+  { n: '3,648', k: 'transactions auto-categorized' },
   { n: '93', k: 'scheduled automations — 19 of them moving real money' },
   { n: '~140', unit: ' hrs', k: 'of owner admin removed (my estimate)' },
 ]
@@ -338,7 +338,7 @@ export default function FractionalPage() {
           <p className="mt-8 border-l-2 border-white/15 pl-5 text-sm text-white/40">
             The invoiced, collection, transaction and automation figures are actual — from DynamoDB,
             QuickBooks and the scheduler itself. The ~140 hours is a conservative estimate and is
-            labelled as one. I also run a live agency CRM in AWS. I do not present trading or
+            labeled as one. I also run a live agency CRM in AWS. I do not present trading or
             investing results as a track record.
           </p>
         </div>

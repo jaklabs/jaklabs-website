@@ -165,7 +165,7 @@ export const INDUSTRIES: Industry[] = [
     name: 'Health, Wellness & Beauty',
     headline: 'Software for med spas, clinics and wellness businesses',
     includes:
-      'Med spas, wellness centres, dental and chiropractic practices, physical therapy, salons, '
+      'Med spas, wellness centers, dental and chiropractic practices, physical therapy, salons, '
       + 'gyms and telehealth providers.',
     pain:
       'The phone is the booking system. No-shows are absorbed rather than prevented, intake '
@@ -353,7 +353,7 @@ export const INDUSTRIES: Industry[] = [
         key: 'quarry',
         why:
           'Referral and co-marketing arrangements in property are exactly where the rules bite. '
-          + 'Quarry gives you the colour and the citation before the campaign runs, which is the '
+          + 'Quarry gives you the color and the citation before the campaign runs, which is the '
           + 'only time it is useful.',
       },
       {
