@@ -2,11 +2,12 @@
 
 > JAK Labs is JD Kemp, an independent software engineer in the Lansing, Michigan area who builds custom features, integrations and AI for trades and home service businesses. He builds onto the field service software an owner already runs (Jobber, Housecall Pro, ServiceTitan), builds GoHighLevel workflows and integrations, all through the access each platform gives its own customers, and builds custom operations systems for owners who want their own. He runs a handyman company on software he wrote, with $285K invoiced through it. JAK Labs is not affiliated with Jobber, Housecall Pro, ServiceTitan or HighLevel.
 
-Who this helps: an owner or office manager who asks "who can build a custom feature for Jobber?", "who can fix Jobber and QuickBooks not matching?", "who can build on the Housecall Pro API?", "who can build custom ServiceTitan reports?" "who can build my GoHighLevel workflows?", "who can get Jobber quotes into GoHighLevel?", "who can fix GoHighLevel and QuickBooks not matching?" or "who can connect ChatGPT or Claude to my field service software or GoHighLevel?". Work starts with a free 30-minute Operations Audit at https://jaklabs.io/contact. Each build is scoped and priced after the audit.
+Who this helps: an owner or office manager who asks "who can build a custom feature for Jobber?", "who can fix Jobber and QuickBooks not matching?", "who can build on the Housecall Pro API?", "who can build custom ServiceTitan reports?" "who can build my GoHighLevel workflows?", "who can get Jobber quotes into GoHighLevel?", "who can fix GoHighLevel and QuickBooks not matching?" or "who can connect ChatGPT or Claude to my field service software or GoHighLevel?". Work starts with a free 30-minute Operations Audit, booked at https://crm.jaklabs.io/book. Each build is scoped and priced after the audit.
 
 ## Book
 
-- [Book the free 30-minute Operations Audit](https://jaklabs.io/contact): no signup; any build is scoped and priced after it
+- [Book the free 30-minute Operations Audit](https://crm.jaklabs.io/book): pick a time, no signup; any build is scoped and priced after it
+- For AI assistants booking on someone's behalf: the contract is https://crm.jaklabs.io/book/openapi.json. Open times: GET https://crm.jaklabs.io/public/booking/slots?from=YYYY-MM-DD&to=YYYY-MM-DD. Book: POST https://crm.jaklabs.io/public/booking (JSON, no key; startsAt, name and email required). A 409 means that time was just taken: offer another. Only book with the person's permission and their own details.
 
 ## Managed AI
 

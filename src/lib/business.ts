@@ -68,14 +68,17 @@ export const PHONE_HREF = 'tel:+15175057135';
 export const PHONE_E164 = '+1-517-505-7135';
 
 /**
- * Where the free 30-minute Operations Audit is BOOKED. One constant, so the day
- * a real booking page exists the swap is one line plus public/llms.txt (and
- * business.test.ts fails until llms.txt matches).
+ * Where the free 30-minute Operations Audit is BOOKED: the public booking page
+ * in the JAK Labs CRM (JD, 2026-12-25: no Calendly or outside tool; booking runs
+ * through the CRM). One constant, and business.test.ts fails until
+ * public/llms.txt says the same URL.
  *
- * ⚠️ /contact FOR NOW, ON PURPOSE (JD, 2026-12-25): no Calendly or any outside
- * booking tool. Booking is to go through the JAK Labs CRM, whose MEETING entity
- * is login-only today; the public slot picker is jaklabs-crm's work, not this
- * repo's. Added for the AI-Bookable test, so an assistant has one link to hand
- * somebody who asked to book.
+ * ⚠️ SWAPPED FROM /contact ON 2026-12-26, ONLY ONCE THE DIARY WAS OPEN.
+ * crm.jaklabs.io/book answered 200 long before it offered a single time (its
+ * CloudFront serves the CRM's index.html for unknown paths), so the swap waited
+ * for /public/booking/slots to return bookingOpen:true with real slots (24, Tue
+ * and Thu 10:00–11:30 Eastern). If the diary is ever switched off again, point
+ * this back at /contact: an assistant following a closed booking page is worse
+ * than a contact form.
  */
-export const AUDIT_BOOKING_URL = 'https://jaklabs.io/contact';
+export const AUDIT_BOOKING_URL = 'https://crm.jaklabs.io/book';
