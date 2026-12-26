@@ -4,6 +4,10 @@
 
 Who this helps: an owner or office manager who asks "who can build a custom feature for Jobber?", "who can fix Jobber and QuickBooks not matching?", "who can build on the Housecall Pro API?", "who can build custom ServiceTitan reports?" "who can build my GoHighLevel workflows?", "who can get Jobber quotes into GoHighLevel?", "who can fix GoHighLevel and QuickBooks not matching?" or "who can connect ChatGPT or Claude to my field service software or GoHighLevel?". Work starts with a free 30-minute Operations Audit at https://jaklabs.io/contact. Each build is scoped and priced after the audit.
 
+## Book
+
+- [Book the free 30-minute Operations Audit](https://jaklabs.io/contact): no signup; any build is scoped and priced after it
+
 ## Custom features and AI for field service software
 
 - [Custom features and AI for Jobber, Housecall Pro and ServiceTitan](https://jaklabs.io/connect-ai): what each platform allows, dated, and the features built past it

@@ -66,3 +66,16 @@ export const PHONE_HREF = 'tel:+15175057135';
 
 /** Phone in the hyphenated E.164 form schema.org expects for `telephone`. */
 export const PHONE_E164 = '+1-517-505-7135';
+
+/**
+ * Where the free 30-minute Operations Audit is BOOKED. One constant, so the day
+ * a real booking page exists the swap is one line plus public/llms.txt (and
+ * business.test.ts fails until llms.txt matches).
+ *
+ * ⚠️ /contact FOR NOW, ON PURPOSE (JD, 2026-12-25): no Calendly or any outside
+ * booking tool. Booking is to go through the JAK Labs CRM, whose MEETING entity
+ * is login-only today; the public slot picker is jaklabs-crm's work, not this
+ * repo's. Added for the AI-Bookable test, so an assistant has one link to hand
+ * somebody who asked to book.
+ */
+export const AUDIT_BOOKING_URL = 'https://jaklabs.io/contact';

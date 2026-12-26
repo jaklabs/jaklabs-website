@@ -28,8 +28,10 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
 import {
-  NAME, LEGAL_NAME, EMAIL, MAILTO, PHONE_DISPLAY, PHONE_HREF, PHONE_E164,
+  NAME, LEGAL_NAME, EMAIL, MAILTO, PHONE_DISPLAY, PHONE_HREF, PHONE_E164, AUDIT_BOOKING_URL,
 } from './business'
 
 const digitsOf = (s: string) => s.replace(/\D/g, '')
@@ -104,4 +106,17 @@ test('the trading name and the registered entity stay separate', () => {
   // trading name on a contract.
   assert.notEqual(NAME, LEGAL_NAME, 'NAME and LEGAL_NAME have been collapsed into one value')
   assert.match(LEGAL_NAME, /LLC$/, `LEGAL_NAME = "${LEGAL_NAME}" — the registered entity, not the brand`)
+})
+
+test('llms.txt gives assistants the audit booking link from AUDIT_BOOKING_URL', () => {
+  /**
+   * public/llms.txt is a static file, so it cannot import the constant. This is
+   * what makes the constant swappable: change it to a real booking page and
+   * this fails until llms.txt says the same thing.
+   */
+  const llms = readFileSync(path.join(__dirname, '../../public/llms.txt'), 'utf8')
+  const line = llms.split('\n').find((l) => /Book the free 30-minute Operations Audit/.test(l))
+  assert.ok(line, 'llms.txt has no "Book the free 30-minute Operations Audit" line')
+  assert.ok(line.includes(`(${AUDIT_BOOKING_URL})`),
+    `llms.txt books the audit at a different URL from AUDIT_BOOKING_URL (${AUDIT_BOOKING_URL})`)
 })
