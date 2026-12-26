@@ -87,7 +87,7 @@ export const INDUSTRIES: Industry[] = [
       {
         title: 'Work comes in without you',
         detail:
-          'Email, form and phone enquiries become tickets automatically, with the job details '
+          'Email, form and phone inquiries become tickets automatically, with the job details '
           + 'already attached. Nothing sits in an inbox waiting for someone to notice it.',
       },
       {
@@ -107,7 +107,7 @@ export const INDUSTRIES: Industry[] = [
     ],
     proof:
       'I run Haslett Handyman on software I wrote: $285K invoiced, 3,648 transactions '
-      + 'auto-categorised, and about 140 hours of admin taken out of my week.',
+      + 'auto-categorized, and about 140 hours of admin taken out of my week.',
     products: [
       {
         key: 'opsPlatform',
@@ -174,7 +174,7 @@ export const INDUSTRIES: Industry[] = [
       {
         title: 'Booking that works on a phone',
         detail:
-          'Most enquiries arrive on a mobile. If booking means calling during business hours, '
+          'Most inquiries arrive on a phone. If booking means calling during business hours, '
           + 'the ones who will not call are simply lost — and they never tell you.',
       },
       {
@@ -524,7 +524,7 @@ export const INDUSTRIES: Industry[] = [
         title: 'An evaluation harness for what you already shipped',
         detail:
           'Your prompts, your retrieval and your failure modes reviewed, with an eval-harness '
-          + 'design and a prioritised fix list. Fixed price, about a week, no retainer after it.',
+          + 'design and a prioritized fix list. Fixed price, about a week, no retainer after it.',
       },
       {
         title: 'The reliability layer underneath the feature',
@@ -570,13 +570,13 @@ export const INDUSTRIES: Industry[] = [
       {
         q: 'What does the AI Reliability Audit actually deliver?',
         a: 'A review of your prompts, retrieval and failure modes, an eval-harness design you can '
-          + 'implement, and a prioritised fix list — in about a week, for a fixed one-time price '
+          + 'implement, and a prioritized fix list — in about a week, for a fixed one-time price '
           + 'agreed before I start. No retainer and no commitment past it.',
       },
       {
         q: 'We have engineers. Why bring in someone else?',
         a: 'Usually because they are busy shipping features and evaluation is the thing that '
-          + 'never gets prioritised until something goes wrong. An outside week spent solely on '
+          + 'never gets prioritized until something goes wrong. An outside week spent solely on '
           + '"how would we know if this were wrong" is cheap next to finding out from a customer.',
       },
       {

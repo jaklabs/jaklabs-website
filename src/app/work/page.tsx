@@ -14,7 +14,7 @@ import { MORRELL_NOTE, PRIVACY_NOTE, VERDIKT_NOTE } from '@/lib/screens'
  */
 const JOURNEY: StoryBuild[] = [
   {
-    title: 'An enquiry becomes a lead',
+    title: 'An inquiry becomes a lead',
     detail: 'Website, email, phone and marketplace leads land in one queue, sorted by whose move it is and how long they have waited. Nobody has to remember who is owed a call.',
     screen: 'crmLeads',
   },
@@ -110,7 +110,7 @@ const MORRELL_JOURNEY: StoryBuild[] = [
  * purpose of manipulating search rankings", and names "partner pages exclusively
  * for the sake of cross-linking". This page is the opposite of that by
  * construction: it exists to describe the work, the links are editorial and
- * carry the organisation's own name as the anchor, and there is no exchange
+ * carry the organization's own name as the anchor, and there is no exchange
  * behind any of them. Three rules follow, and they are cheap to keep:
  *
  *   · Anchor text is the ORGANISATION'S NAME, never a keyword phrase.
@@ -170,7 +170,7 @@ const PROJECTS: Project[] = [
     what: 'A handyman and property-maintenance business in Haslett, Michigan, and the software that runs it.',
     detail: [
       'Email arrives, a ticket is created, the job gets scheduled, the invoice goes out.',
-      '439 jobs processed through the system, and 3,648 transactions categorised by it.',
+      '439 jobs processed through the system, and 3,648 transactions categorized by it.',
       '93 scheduled automations, 19 of which move money without being asked.',
       'The public site replaced a Webflow build: 123 URLs, every existing post preserved.',
     ],
@@ -183,10 +183,10 @@ const PROJECTS: Project[] = [
     relationship: 'A Michigan 501(c)(3) — I build and maintain the site',
     what: 'A faith-based nonprofit running counseling, mentorship, re-entry housing and community outreach.',
     detail: [
-      'Eleven public pages, from pastoral services to the transitional housing programme.',
-      'Rebuilt on the organisation’s own brand rather than a template.',
+      'Eleven public pages, from pastoral services to the transitional housing program.',
+      'Rebuilt on the organization’s own brand rather than a template.',
       'Contact routed to real delivery — the form it replaced showed "sent" and discarded every message.',
-      'Behind it, a CRM the ministry runs on: enquiries, volunteers and background checks, board e-signatures and giving.',
+      'Behind it, a CRM the ministry runs on: inquiries, volunteers and background checks, board e-signatures and giving.',
     ],
     stack: 'Next.js · TypeScript · Tailwind · AWS Amplify',
   },
@@ -250,7 +250,7 @@ export default function WorkPage() {
                 <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
                   <span className="font-mono text-xs text-white/40">{p.stack}</span>
                   {/*
-                    Anchor text is the organisation's name. rel="noopener" and
+                    Anchor text is the organization's name. rel="noopener" and
                     deliberately not "noreferrer" — see the note at the top of
                     this file.
                   */}
@@ -273,14 +273,13 @@ export default function WorkPage() {
           </div>
 
           <p className="mx-auto mt-10 max-w-3xl text-sm text-white/50">
-            This is work, not a client roster — I own Haslett Handyman as well as having built it,
-            Morrell is a nonprofit rather than a paid engagement, and Verdikt is my own product. All
-            three are disclosed above for that reason. The development, the infrastructure and the IT were the same work either
-            way. If you want the engineering rather than the websites, that is on{' '}
+            To be clear about who these are for: I own Haslett Handyman as well as building it, Morrell
+            is a nonprofit rather than a paid engagement, and Verdikt is my own product. The design, code
+            and infrastructure were the same work either way. For the engineering itself, see{' '}
             <Link href="/engineering" className="text-primary hover:underline">
               the engineering page
             </Link>
-            , and the numbers behind Haslett are on{' '}
+            . For the numbers behind Haslett, see{' '}
             <Link href="/ops-platform" className="text-primary hover:underline">
               the ops platform page
             </Link>

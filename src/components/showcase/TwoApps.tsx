@@ -55,11 +55,11 @@ export function TwoApps() {
       <div className="container-custom">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-end lg:gap-16">
           <h2 id="two-apps-title" className="text-3xl font-bold leading-[1.08] tracking-tight md:text-5xl">
-            Two production apps. Showcased as one system.
+            Two production apps working as one system.
           </h2>
           <p className="text-lg leading-relaxed text-white/70">
-            The office CRM and the crew’s phone app I built for Haslett Handyman, my own company. 32 screens, all
-            passed. The same customer has the same fake name on every screen, so the story still holds together.
+            The office CRM and the crew’s phone app I built for Haslett Handyman, my own company. Every customer on all 32
+            screens is a fake, and each one keeps the same fake name across both apps, so the story still holds together.
           </p>
         </div>
 

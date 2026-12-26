@@ -121,9 +121,9 @@ export function Hero() {
                     </h1>
 
                     <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-white/55 sm:text-lg md:mt-6">
-                        Scheduling, quoting, invoicing and follow-up — the work that currently lives in a
-                        group chat and your head. I&apos;m JD Kemp, one senior engineer, and I built this
-                        for my own business first.
+                        Scheduling, quoting, invoicing and follow-up: the work that lives in a group chat
+                        and in your head today. I&apos;m JD Kemp, one senior engineer, and my own handyman
+                        company runs on the software I built.
                     </p>
 
                     <div className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center md:mt-9">
@@ -138,7 +138,7 @@ export function Hero() {
                             href="/website-audit"
                             className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/12 px-6 py-3.5 text-sm font-semibold text-white/75 transition-colors hover:border-white/25 hover:text-white"
                         >
-                            Check my website free
+                            Check my website for free
                         </Link>
                     </div>
 

@@ -9,8 +9,8 @@ const services = [
     {
         icon: ScanEye,
         title: 'AI Reliability Audit',
-        description: 'Your AI feature reviewed before it ships a wrong answer — eval harness, retrieval gates, a prioritised fix list. About a week, start to finish.',
-        features: ['Eval harness', 'Retrieval gates', 'Prioritised fix list'],
+        description: 'Your AI feature reviewed before it ships a wrong answer — eval harness, retrieval gates, a prioritized fix list. About a week, start to finish.',
+        features: ['Eval harness', 'Retrieval gates', 'Prioritized fix list'],
         gradient: 'from-neon-purple to-neon-pink',
         glowColor: 'shadow-[0_0_30px_rgba(168,85,247,0.3),0_0_60px_rgba(168,85,247,0.1)]',
         activeGlow: 'shadow-[0_0_40px_rgba(168,85,247,0.4),0_0_80px_rgba(168,85,247,0.2)]',
@@ -197,13 +197,13 @@ export function Services() {
                     </motion.span>
 
                     <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-                        Services That{' '}
-                        <span className="text-gradient-neon">Drive Results</span>
+                        What I build,{' '}
+                        <span className="text-gradient-neon">and how we start</span>
                     </h2>
 
                     <p className="text-lg text-white/50 max-w-xl mx-auto">
-                        Four service areas, no price tags. Start with the free Operations Audit — thirty minutes, no charge, and I will
-                        tell you if you do not need me. We scope the work on that call and talk numbers once I know what the job is.
+                        Four ways to work with me, and every one starts with a free 30-minute Operations Audit. If you do not
+                        need me, I will say so on that call. If you do, you get a written scope and one fixed price before any work starts.
                     </p>
                 </motion.div>
 

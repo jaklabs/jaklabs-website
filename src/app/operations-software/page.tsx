@@ -89,6 +89,21 @@ const WHO = [
   },
 ]
 
+const WHY = [
+  {
+    h: 'Built around your steps',
+    p: 'An off-the-shelf app makes your shop work its way. Custom software follows how you already quote, schedule and bill, so nobody works around it.',
+  },
+  {
+    h: 'Proven on a real company first',
+    p: 'What I build for you starts from the software that runs my own handyman company every day. You are not the test.',
+  },
+  {
+    h: 'You talk to the person building it',
+    p: 'No account manager and no support queue. The engineer on the call is the one writing the code and keeping it running.',
+  },
+]
+
 const BUILD = [
   'Requests and leads coming into one place, from your website, phone and lead services.',
   'Quotes that follow up on their own, and turn into jobs when the customer says yes.',
@@ -238,12 +253,30 @@ export default function OperationsSoftwarePage() {
       </section>
 
       <section className="py-20">
+        <div className="container-custom max-w-6xl">
+          <h2 className="heading-lg mb-10 max-w-3xl">Why custom software beats another app</h2>
+          <ol className="grid gap-5 md:grid-cols-3">
+            {WHY.map((w, i) => (
+              <li key={w.h}>
+                <Reveal delay={i * 0.08} className="h-full">
+                  <div className="h-full border-l-2 border-neon-purple/60 pl-6">
+                    <h3 className="text-xl font-semibold text-white">{w.h}</h3>
+                    <p className="mt-3 leading-relaxed text-white/70">{w.p}</p>
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="bg-secondary/30 py-20">
         <div className="container-custom max-w-5xl">
           <h2 className="heading-lg mb-6 max-w-3xl">Your books stay where they are</h2>
           <div className="max-w-3xl space-y-4 text-lg leading-relaxed text-white/75">
             <p>
               Most shops do not suffer from their accounting software. They suffer from everything before it: the
-              request that got lost, the quote nobody followed up, the job that was done and never billed.
+              request that got lost, the quote nobody followed up on, the job that was done and never billed.
             </p>
             <p>
               That is the part I build: a custom CRM, scheduling, a crew app and job costing, made for how your shop
@@ -254,7 +287,7 @@ export default function OperationsSoftwarePage() {
         </div>
       </section>
 
-      <section className="bg-secondary/30 py-20">
+      <section className="py-20">
         <div className="container-custom grid max-w-6xl gap-12 lg:grid-cols-2">
           <div>
             <h2 className="heading-lg mb-6">What your contractor software can do</h2>
@@ -281,7 +314,7 @@ export default function OperationsSoftwarePage() {
         </div>
       </section>
 
-      <section className="py-20">
+      <section className="bg-secondary/30 py-20">
         <div className="container-custom max-w-5xl">
           <h2 className="heading-lg mb-6 max-w-3xl">I run my own company on it</h2>
           <div className="max-w-3xl space-y-4 text-lg leading-relaxed text-white/75">

@@ -48,7 +48,7 @@ const reasons = [
     {
         icon: HeartHandshake,
         title: 'I will tell you to buy nothing',
-        description: 'If your problem is a reminder and a template, you do not need a platform. Software should be the last resort, not the first. I have said this more than once.',
+        description: 'If your problem is a reminder and a template, you do not need a platform. Software should be the last resort, not the first, and I will tell you when it is not needed.',
     },
 ]
 
