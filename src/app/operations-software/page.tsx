@@ -3,6 +3,9 @@ import Link from 'next/link'
 import { social } from '@/lib/social'
 import { jsonLd } from '@/lib/jsonLd'
 import { AUDIT_BOOKING_URL } from '@/lib/business'
+import { BooksFlow } from '@/components/ops/BooksFlow'
+import { Reveal } from '@/components/connect/Reveal'
+import { SignedToPaid } from '@/components/sections/SignedToPaid'
 
 /**
  * /operations-software: the operations layer, sold to the shop owner (26 Dec
@@ -36,14 +39,29 @@ import { AUDIT_BOOKING_URL } from '@/lib/business'
  */
 
 const URL = 'https://jaklabs.io/operations-software'
-const TITLE = 'Custom operations software for trades and home service shops'
+// Search terms this page is written for (JD, 26 Dec 2026: "optimize for keywords"):
+// custom field service software, contractor software that syncs with QuickBooks,
+// Jobber / Housecall Pro / ServiceTitan alternative, job costing software, custom
+// CRM for contractors. Competitor names appear only as comparisons the owner is
+// already making, never as a partnership (see the FAQ).
+const TITLE = 'Custom Field Service Software That Syncs to QuickBooks'
 const DESCRIPTION =
-  'I build the software your shop runs on: requests, quotes, scheduling, a crew app and job costing, synced to QuickBooks or Xero so your books stay where they are.'
+  'Custom field service software for trades shops: CRM, scheduling, a crew app and job costing, synced to QuickBooks or Xero. Built around how your shop works.'
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: '/operations-software' },
+  keywords: [
+    'custom field service software',
+    'contractor software QuickBooks integration',
+    'Jobber alternative',
+    'Housecall Pro alternative',
+    'ServiceTitan alternative',
+    'job costing software for contractors',
+    'custom CRM for contractors',
+    'handyman business software',
+  ],
   ...social('operations-software', {
     type: 'website',
     url: '/operations-software',
@@ -98,6 +116,14 @@ const FAQ = [
     a: 'No. I build the operations side: requests, quotes, scheduling, the crew app, job costing and invoicing. The accounting stays in QuickBooks or Xero, on purpose. That is how my own company runs.',
   },
   {
+    q: 'Is custom software a real alternative to Jobber, Housecall Pro or ServiceTitan?',
+    a: 'It can be, once the app you started on no longer fits how your shop works. Custom field service software is built around your own steps, your crew and your reports, and it syncs to QuickBooks or Xero the same way. If your current app mostly works, building the missing pieces onto it is often the better call.',
+  },
+  {
+    q: 'Does it work with QuickBooks Online?',
+    a: 'Yes. My own company syncs invoices and payments to QuickBooks Online every day. For shops on Xero, I build the same sync against Xero.',
+  },
+  {
     q: 'Can I keep Jobber or Housecall Pro and just fix what is missing?',
     a: 'Often, yes. If your field service software mostly works, I can build the missing features onto it instead of replacing it. See AI and custom features for Jobber, Housecall Pro and ServiceTitan at jaklabs.io/connect-ai.',
   },
@@ -127,7 +153,8 @@ export default function OperationsSoftwarePage() {
     '@context': 'https://schema.org',
     '@type': 'Service',
     '@id': `${URL}#service`,
-    name: 'Custom operations software for trades and home service businesses',
+    name: 'Custom field service software for trades and home service businesses',
+    alternateName: ['Custom operations software', 'Contractor software that syncs with QuickBooks'],
     serviceType: 'Custom operations software: CRM, scheduling, field app and job costing, synced to QuickBooks or Xero',
     description: DESCRIPTION,
     url: URL,
@@ -168,8 +195,9 @@ export default function OperationsSoftwarePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema) }} />
 
       <section className="pt-28 pb-16 md:pt-32">
-        <div className="container-custom max-w-5xl">
-          <h1 className="heading-xl mb-6">
+        <div className="container-custom grid max-w-6xl items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+          <div className="min-w-0">
+          <h1 className="heading-xl mb-6 [overflow-wrap:break-word]">
             Software that fits your shop. <span className="text-gradient-neon">Your books stay put.</span>
           </h1>
           <p className="max-w-2xl text-lg text-white/70">
@@ -183,17 +211,26 @@ export default function OperationsSoftwarePage() {
               Is this you?
             </a>
           </div>
+          <p className="mt-6 text-sm text-white/50">Custom field service software for trades and home service shops.</p>
+          </div>
+          <div className="flex min-w-0 justify-center lg:justify-end">
+            <BooksFlow />
+          </div>
         </div>
       </section>
 
       <section id="who" className="scroll-mt-24 bg-secondary/30 py-20">
         <div className="container-custom max-w-6xl">
-          <h2 className="heading-lg mb-10 max-w-3xl">Who I build it for</h2>
+          <h2 className="heading-lg mb-10 max-w-3xl">Who I build custom field service software for</h2>
           <ul className="grid gap-5 md:grid-cols-2">
-            {WHO.map((w) => (
-              <li key={w.h} className="rounded-3xl border border-white/10 bg-background/60 p-7">
-                <h3 className="text-xl font-semibold text-white">{w.h}</h3>
-                <p className="mt-3 leading-relaxed text-white/70">{w.p}</p>
+            {WHO.map((w, i) => (
+              <li key={w.h}>
+                <Reveal delay={i * 0.08} className="h-full">
+                  <div className="h-full rounded-3xl border border-white/10 bg-background/60 p-7 motion-safe:transition-[transform,border-color] motion-safe:duration-300 hover:-translate-y-1 hover:border-neon-purple/40">
+                    <h3 className="text-xl font-semibold text-white">{w.h}</h3>
+                    <p className="mt-3 leading-relaxed text-white/70">{w.p}</p>
+                  </div>
+                </Reveal>
               </li>
             ))}
           </ul>
@@ -209,8 +246,9 @@ export default function OperationsSoftwarePage() {
               request that got lost, the quote nobody followed up, the job that was done and never billed.
             </p>
             <p>
-              That is the part I build. Invoices and payments flow into QuickBooks or Xero, so your accountant keeps
-              the ledger they already trust, and nobody has to learn new books.
+              That is the part I build: a custom CRM, scheduling, a crew app and job costing, made for how your shop
+              actually works. Invoices and payments flow into QuickBooks or Xero, so your accountant keeps the ledger
+              they already trust, and nobody has to learn new books.
             </p>
           </div>
         </div>
@@ -219,12 +257,14 @@ export default function OperationsSoftwarePage() {
       <section className="bg-secondary/30 py-20">
         <div className="container-custom grid max-w-6xl gap-12 lg:grid-cols-2">
           <div>
-            <h2 className="heading-lg mb-6">What I build</h2>
+            <h2 className="heading-lg mb-6">What your contractor software can do</h2>
             <ul className="space-y-4">
-              {BUILD.map((b) => (
-                <li key={b} className="flex gap-3 text-lg leading-relaxed text-white/80">
-                  <span aria-hidden className="text-neon-purple">✓</span>
-                  <span>{b}</span>
+              {BUILD.map((b, i) => (
+                <li key={b}>
+                  <Reveal delay={i * 0.05} className="flex gap-3 text-lg leading-relaxed text-white/80">
+                    <span aria-hidden className="text-neon-purple">✓</span>
+                    <span>{b}</span>
+                  </Reveal>
                 </li>
               ))}
             </ul>
@@ -257,14 +297,21 @@ export default function OperationsSoftwarePage() {
         </div>
       </section>
 
+      <SignedToPaid />
+
       <section className="bg-secondary/30 py-20">
         <div className="container-custom max-w-6xl">
           <h2 className="heading-lg mb-10 max-w-3xl">How it works</h2>
           <ol className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {STEPS.map((s) => (
-              <li key={s.h} className="rounded-3xl border border-white/10 bg-background/60 p-7">
-                <h3 className="text-xl font-semibold text-white">{s.h}</h3>
-                <p className="mt-3 leading-relaxed text-white/70">{s.p}</p>
+            {STEPS.map((s, i) => (
+              <li key={s.h}>
+                <Reveal delay={i * 0.1} className="h-full">
+                  <div className="h-full rounded-3xl border border-white/10 bg-background/60 p-7">
+                    <span className="text-sm text-neon-purple">Step {i + 1}</span>
+                    <h3 className="mt-2 text-xl font-semibold text-white">{s.h}</h3>
+                    <p className="mt-3 leading-relaxed text-white/70">{s.p}</p>
+                  </div>
+                </Reveal>
               </li>
             ))}
           </ol>
@@ -273,7 +320,7 @@ export default function OperationsSoftwarePage() {
 
       <section id="questions" className="scroll-mt-24 py-20">
         <div className="container-custom max-w-4xl">
-          <h2 className="heading-lg mb-10">Operations software: questions owners ask</h2>
+          <h2 className="heading-lg mb-10">Custom field service software: questions owners ask</h2>
           <div className="divide-y divide-white/10 border-y border-white/10">
             {FAQ.map((q) => (
               <details key={q.q} className="group py-5">
